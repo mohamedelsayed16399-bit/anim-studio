@@ -22,7 +22,6 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:"
 button{font-family:inherit;cursor:pointer;border:none;color:var(--txt)}
 input,select,textarea{font-family:inherit}
 #app{display:flex;flex-direction:column;height:100dvh;max-width:1100px;margin:0 auto}
-/* top bar */
 #topbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--bg2);border-bottom:1px solid #3b1d6e;flex-wrap:wrap}
 #topbar .logo{font-weight:900;font-size:18px;background:linear-gradient(90deg,#f472b6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 #projName{background:transparent;border:1px solid transparent;color:var(--txt);font-size:15px;font-weight:700;border-radius:8px;padding:4px 8px;width:130px}
@@ -33,7 +32,6 @@ input,select,textarea{font-family:inherit}
 .tbtn:disabled{opacity:.35}
 select.tbtn{appearance:none}
 .spacer{flex:1}
-/* stage */
 #stageWrap{flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#241047 0%,var(--bg) 75%);overflow:hidden;position:relative;padding:8px;min-height:180px}
 #stage{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,.6);touch-action:none;background:#000}
 #stageTools{display:flex;gap:6px;padding:5px 8px;background:var(--bg2);overflow-x:auto;flex:none}
@@ -45,14 +43,12 @@ select.tbtn{appearance:none}
 #choiceOverlay h3{margin:0 0 12px;font-size:20px}
 #choiceOverlay .choiceBtn{display:block;width:100%;margin:8px 0;padding:14px;border-radius:13px;background:linear-gradient(90deg,#c2187a,var(--acc2));font-size:17px;font-weight:800;min-height:52px}
 #choiceOverlay .choiceSkip{background:var(--card2);font-size:14px;font-weight:700}
-/* transport */
 #transport{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--bg2)}
 #playBtn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#c2187a,var(--acc2));font-size:22px;flex:none}
 #timeLbl{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut);white-space:nowrap}
 #scrub{flex:1;accent-color:var(--acc);height:40px}
 .iconBtn{background:var(--card);border-radius:10px;width:44px;height:44px;font-size:18px;flex:none}
 .iconBtn.on{background:#c2187a}
-/* scenes strip */
 #sceneStrip{display:flex;gap:8px;padding:8px 10px;overflow-x:auto;background:var(--bg2);border-top:1px solid #3b1d6e;align-items:stretch}
 .sceneCard{flex:none;width:122px;background:var(--card);border:2px solid transparent;border-radius:12px;padding:6px;text-align:center;position:relative}
 .sceneCard.sel{border-color:var(--acc)}
@@ -61,7 +57,6 @@ select.tbtn{appearance:none}
 .sceneCard .sbtns{display:flex;gap:3px;justify-content:center;margin-top:3px}
 .sceneCard .sbtns button{background:var(--card2);border-radius:7px;font-size:13px;padding:4px 7px}
 #addScene{flex:none;width:64px;border-radius:12px;background:var(--card);font-size:26px;color:var(--acc)}
-/* tabs + panel */
 #tabs{display:flex;gap:4px;padding:6px 8px 0;background:var(--bg);overflow-x:auto}
 #tabs button{flex:1;background:var(--card);border-radius:12px 12px 0 0;padding:10px 4px;font-size:13px;font-weight:700;white-space:nowrap;min-height:44px;color:var(--mut)}
 #tabs button.on{background:var(--card2);color:#fff;box-shadow:inset 0 3px 0 var(--acc)}
@@ -81,12 +76,10 @@ select.tbtn{appearance:none}
 .chip:active{background:#45257c}
 .hint{font-size:12.5px;color:var(--mut);line-height:1.7}
 h3.pt{margin:2px 0 8px;font-size:15px}
-/* layers */
 .layer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--card);border-radius:11px;padding:7px 9px;margin-bottom:6px;font-size:14px}
 .layer.sel{outline:2px solid var(--acc)}
 .layer .nm{flex:1;min-width:96px;text-align:start;background:none;font-size:14px;padding:4px}
 .layer button{font-size:15px}
-/* جلسة ١١:*/
 .tileWrap{position:relative;display:flex}
 .tileWrap .tile{flex:1}
 .favStar{position:absolute;top:2px;inset-inline-end:2px;background:none;font-size:15px;opacity:.45}
@@ -101,7 +94,6 @@ h3.pt{margin:2px 0 8px;font-size:15px}
 .capBlk149{position:absolute;top:7px;height:30px;background:#7c3aed;border-radius:8px;display:flex;align-items:center;overflow:hidden;cursor:grab;touch-action:none}
 .capBlk149 b{flex:1;font-size:11px;white-space:nowrap;overflow:hidden;text-align:center;pointer-events:none}
 .capBlk149 span{width:14px;align-self:stretch;background:rgba(255,255,255,.28);cursor:ew-resize;flex:none}
-/* projects screen */
 #projects{position:fixed;inset:0;background:var(--bg);z-index:50;overflow-y:auto;padding:18px 14px}
 #projects h1{font-size:26px;margin:6px 0 2px;background:linear-gradient(90deg,#f472b6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
 .projCard{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;display:flex;align-items:center;gap:10px;content-visibility:auto;contain-intrinsic-size:auto 96px}
@@ -111,7 +103,6 @@ h3.pt{margin:2px 0 8px;font-size:15px}
 .projCard button{background:var(--card2);border-radius:10px;padding:10px 13px;font-size:14px;min-height:44px}
 .projCard button.open{background:linear-gradient(90deg,#c2187a,var(--acc2));font-weight:800}
 #newProj{width:100%;padding:16px;border-radius:16px;background:linear-gradient(90deg,#c2187a,var(--acc2));font-size:18px;font-weight:900;margin-top:8px}
-/* modal */
 .modal{position:fixed;inset:0;background:rgba(8,2,20,.82);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal .box{background:var(--bg2);border:1px solid #4c2a8a;border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:88dvh;overflow-y:auto}
 .modal h2{margin:0 0 12px;font-size:19px}
@@ -223,7 +214,6 @@ h3.pt{font-size:16px;font-weight:900;border-inline-start:4px solid var(--acc);pa
 .modal .box{background:linear-gradient(180deg,#2a1450,var(--bg2));border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.6)}
 @media (max-width:400px){.sceneCard{width:134px}#addScene{width:62px}}
 body.oneHand #topbar{border-top:1px solid var(--line)}
-/* جلسة ٤٦: شارة*/
 .tileWrap .artBadge{position:absolute;top:3px;inset-inline-start:3px;z-index:2;
   background:linear-gradient(135deg,#c2187a,var(--acc2));border:1px solid #e0409a;
   border-radius:999px;font-size:11px;line-height:1;padding:3px 5px;
@@ -335,7 +325,6 @@ body.oneHand #transport{order:5}
 #stageTools::-webkit-scrollbar,#tabs::-webkit-scrollbar{display:block;height:4px}
 #stageTools::-webkit-scrollbar-thumb,#tabs::-webkit-scrollbar-thumb{background:var(--acc2);border-radius:2px}
 
-/* جلسة ٩٤: إتاحة*/
 .sr94{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #skip94{position:fixed;top:-64px;inset-inline-start:10px;z-index:200;background:#fbbf24;color:#1b0b2e;font-weight:900;padding:12px 16px;border-radius:0 0 12px 12px;text-decoration:none}
 #skip94:focus{top:0}
@@ -576,7 +565,6 @@ function easeFn(name,t){t=c148(t,1);
     return n1*(t-=2.625/d1)*t+.984375;}
   if(name==="back"){var c=1.70158;return 1+(c+1)*pw165(t-1,3)+c*pw165(t-1,2)}
   return t;}
-/* كي فريم متعدد*/
 function normBez(v){
   if(!ia173(v)||v.length!==4)return null;
   var out=[];
@@ -630,7 +618,6 @@ function easeAtPoint(q,t){
 function kfPoints(kf){
   if(!obj137(kf))return null;
   if(ia173(kf.points)&&kf.points.length>=2){
-    /* مرتّبة أصلًا*/
     var sorted=true;
     for(var i=1;i<kf.points.length;i++)
       if(kf.points[i].t<kf.points[i-1].t){sorted=false;break;}
@@ -1957,7 +1944,6 @@ function normalizeBrush(br){
     shape:io144(SHAPE_KINDS,br.shape)>=0?br.shape:"rect",
     shapeFill:br.shapeFill!==false,
     fillColor:nh165(br.fillColor,Y208)};}
-/* رسم ذاتي*/
 function normalizeDrawOn(v){
   if(!obj137(v))return null;
   return{dur:cf141(v.dur,2,0.3,15),
@@ -2067,7 +2053,6 @@ function rasterizeBarriers(list,grid){
         st.points[1].x,st.points[1].y);
       markPoly(sp,rad,st.shape!=="line");
       if(st.fill&&st.shape!=="line"){
-        /* الشكل الممتلئ*/
         var bb=pointsBBox(sp);
         if(bb)for(var gy=0;gy<gh;gy++)for(var gx=0;gx<gw;gx++){
           if(++work>600000)return;
@@ -2113,7 +2098,6 @@ function floodFillCells(cov,gw,gh,sx,sy,tol){
       var at=ny*gw+nx;
       if(!mask[at]&&cov[at]<=tol){mask[at]=1;stack.push([nx,ny]);}});}
   return mask;}
-/* ضربة تعبئة من*/
 function makeFillStroke(list,tap,brush){
   var br=normalizeBrush(brush),grid=FILL_GRID;
   var sx=fl139((f148(tap&&tap.x)-grid.x0)/grid.cell);
@@ -2149,7 +2133,6 @@ function mirrorCopies(st,mode){
         cp.cells=packCells(out,cp.gw,cp.gh);}}
     if(cp.kind==="spray")cp.seed=fl139(fin(cp.seed,1))+fi*101;
     return cp;});}
-/* ممحاة متجهية:*/
 function eraseFromStrokes(list,eraserPts,radius){
   var rad=cf141(radius,2,0.3,12),changed=false,out=[];
   function hitDist(q){
@@ -2251,7 +2234,6 @@ function partialPoints(pts,frac,closed){
       return out;}
     acc+=seg;out.push(all[i]);}
   return out;}
-/* تطبيع الضربات:*/
 function normalizeStrokes(list,budget){
   if(!ia173(list))return[];
   var out=[],left=cl156(fl139(fin(budget,6000)),0,20000);
@@ -2344,7 +2326,6 @@ function svgAttrs(tag){
   return out;}
 function svgNum(v,fallback){
   var n=pf139(v);return iF170(n)?n:f148(fallback);}
-/* تحويلات SVG*/
 function svgTransform(str){
   var m=[1,0,0,1,0,0];
   if(!isS167(str))return m;
@@ -2516,7 +2497,6 @@ function presetOffsetY(preset,lt){
     var s2=lt-0.8;
     return -7*Math.exp(-3*s2)*ab139(sn162(s2*9));}
   return 0;}
-/* مطاطية*/
 function squashFactors(el,t,lt,vx,vy){
   var amt=c148(el&&el.squash,1);
   if(amt<=0)return{sx:1,sy:1};
@@ -2559,7 +2539,6 @@ function rawPosAt(el,t){
     var dt=(t+0.05)-m156(t-0.05);
     base.vx=(s2.x-s1.x)/dt;base.vy=(s2.y-s1.y)/dt;}
   return base;}
-/* حرفة التحريك:*/
 function craftOffset(el,t){
   var ant=c148(el&&el.anticip,1),
       fol=c148(el&&el.followThru,1);
@@ -2697,9 +2676,7 @@ function normalizeElement(el){
   o.opacity=cf141(el.opacity,1,0,1);
   o.flip=!!el.flip;o.visible=el.visible!==false;o.locked=!!el.locked;
   o.groupId=normRefId(el.groupId);
-  /* اسم حر للعنصر؛*/
   o.name=cut143(isS167(el.name)?tr144(el.name):"",40);
-  /* قفل لكل خاصية*/
   o.locks=normLocks(el.locks);
   o.shadow=(el.shadow==null
     ?(o.type==="char"||(o.type==="prop"&&propGrounded(o.kind)))
@@ -2744,12 +2721,10 @@ function normalizeElement(el){
   o.bubbleTail=normBubbleTail(el.bubbleTail);
   o.textArc=cf141(el.textArc,0,-120,120);
   o.gen=io144(["dialogue","title","credits"],el.gen)>=0?el.gen:null;
-  /* فقاعة بتتبع*/
   o.followId=(o.type==="text"&&normRefId(el.followId)
     &&el.followId!==o.id)?normRefId(el.followId):null;
   o.followDx=cf141(el.followDx,0,-70,70);
   o.followDy=cf141(el.followDy,-27,-70,70);
-  /* نظرة/تشاور:*/
   o.lookId=(o.type==="char"&&normRefId(el.lookId)
     &&el.lookId!==o.id)?normRefId(el.lookId):null;
   o.lookMode=normLookMode(el.lookMode);
@@ -2759,7 +2734,6 @@ function normalizeElement(el){
   o.entrance=io144(["none","fade","slide","pop","type"],el.entrance)>=0?el.entrance:"none";
   o.exit=io144(["none","fade","slide","pop"],el.exit)>=0?el.exit:"none";/*٢٥٠*/
   o.preset=io144(["in-right","in-left","in-top","in-bottom","out-right","out-left","out-top","out-bottom","shake","spin","pulse","float","bounce","drop"],el.preset)>=0?el.preset:null;
-  /* جلسة٨٥: صورة*/
   o.src=(o.type==="image"&&isS167(el.src)
     &&io144(el.src,"data:image/")===0
     &&el.src.length<=3000000)?el.src:null;
@@ -2783,7 +2757,6 @@ function normalizeElement(el){
   o.kf=normalizeKf(el.kf,o);
   o.pk=normalizePk108(el.pk);
   return o;}
-/* تثبيت أوقات*/
 function clampElementTimes(el,dur){
   if(!el)return el;
   clampKfToScene(el,dur);
@@ -2824,7 +2797,6 @@ function normalizeCapStyle(cs){
     karaoke:!!cs.karaoke, /* تظليل كلمة-كلمة*/
     font:normFont(cs.font),fontWeight:normFontWeight(cs.fontWeight),
     color:nh165(cs.color,W208)};}
-/* وزن كلمة*/
 function captionWordWeight(w){
   var s=sr144(w||"").replace(/[!؟?؛،:.«»"()\[\]…\-]/g,"");
   if(!s)return 0.2;
@@ -2838,7 +2810,6 @@ function captionWordIndex(text,start,end,t){
   for(var i=0;i<words.length;i++){acc+=captionWordWeight(words[i])/total;
     if(u<acc)return i;}
   return words.length-1;}
-/* الكاريوكي على*/
 function karaokeDisplayIndex(lines,start,end,t){
   return captionWordIndex((lines||[]).join(" "),start,end,t);}
 function shiftCaps196(caps,delta,dur){
@@ -2856,7 +2827,6 @@ function captionAt(caps,t){
   for(var i=0;i<caps.length;i++){var c=caps[i];
     if(t>=c.start&&t<=c.end&&(!best||c.start>=best.start))best=c;}
   return best;}
-/* تقسيم نص كامل*/
 function splitCaptions(text,dur){
   dur=c148(dur,3600); 
   var raw=tr144(sr144(text||"").replace(/\s+/g," "));
@@ -2924,7 +2894,6 @@ function wrapCaptionLines(measure,text,maxW,maxLines){
     while(last.length>1&&measure(last+"…")>maxW)last=sl144(last,-1);
     lines[maxLines-1]=last+"…";}
   return lines;}
-/* مؤثرات صوتية*/
 var SFX_IDS=["pop","whoosh","ding","applause","boing",
   "laugh","rain","birds","bell","boom",
   "meow","bark","rooster","bells","cheer"];
@@ -2954,13 +2923,11 @@ function normalizeScene(sc){
   o.elements.forEach(el=>{
     if(seenEl[el.id])el.id=uid();seenEl[el.id]=1;
     clampElementTimes(el,o.duration);});
-  /* groupId قديم*/
   o.groups=normalizeGroups(sc.groups,o.elements);
   clearDanglingRefs(o); 
   var a=(obj137(sc.audio))?sc.audio:{};
   var voice=(isS167(a.voice)&&io144(a.voice,"data:audio/")===0
     &&a.voice.length<=6000000)?a.voice:null;
-  /* قص صوت المشهد:*/
   var vStart=voice?c148(a.voiceStart,3599):0;
   var vDur=voice?c148(a.voiceDur,3600):0;
   if(vDur>0)vStart=cl156(vStart,0,m156(vDur-0.1));
@@ -2987,7 +2954,6 @@ function normalizeScene(sc){
       ?sl144(a.env,1200).map(v=>{return c148(v,1)}):null,
     envHop:cf141(a.envHop,0.05,0.01,2),
     envPeak:(voice&&f148(a.envPeak)>0)?c148(a.envPeak,1):null,
-    /* مسارات حوار*/
     tracks:normalizeTracks(a.tracks,o.duration,
       AUDIO_SRC_BUDGET-(voice?voice.length:0)),
     amb:normalizeAmbience(a.amb,o.duration),
@@ -3057,7 +3023,6 @@ function voiceTrimLength(audio){
   var start=f148(audio.voiceStart);
   var end=(audio.voiceEnd==null?Infinity:fin(audio.voiceEnd,Infinity));
   if(audio.voiceDur>0)end=n156(end,audio.voiceDur);
-  /* الطول بثواني*/
   return end===Infinity?Infinity:m156(end-start)/voiceRateOf(audio);}
 var PARALLAX_NEAR={"city-day":"roofs","city-night":"roofs","street-eg":"roofs",
   "market":"roofs","rain":"roofs","desert":"dunes","beach":"dunes",
@@ -3097,14 +3062,12 @@ function wheelAngle112(kind,dx,scale,flip,aspect){
   var w=WHEEL112[kind];if(!w)return 0;
   var a=cf141(aspect,1,.2,4),sc=cf141(scale,1,.05,5);
   return (flip?-1:1)*f148(dx)*a/(30*w.r*sc);}
-/* منزلق بمفاتيح*/
 function pkSliderMode112(el,prop,autoKey){
   return (autoKey||pkTrack108(el,prop))?"key":"base";}
 function pkGestureT114(captured,now){
   return captured==null?f148(now):f148(captured);}
 function pkDragMode114(el,prop,autoKey){
   return (autoKey||pkTrack108(el,prop))?"key":"base";}
-/* مسار/فقاعة:*/
 function pkPosBlocked114(el,prop){
   if(prop!=="x"&&prop!=="y")return "";
   if(el&&el.followId)return "follow";
@@ -3114,7 +3077,6 @@ function pkPosBlocked114(el,prop){
 function pkLockOf114(prop){
   return {x:"pos",y:"pos",scale:"size",rot:"rot",
     opacity:"opacity"}[prop]||null;}
-/* المفاصل يحميها*/
 function pkPropLocked114(el,prop){
   var l=pkLockOf114(prop);
   return l?pl173(el,l):!!(el&&el.locked);}
@@ -3126,7 +3088,6 @@ function bgParallax112(cam,enabled,amt){
 function rotatedBox(w,h,rotDeg){
   var r=f148(rotDeg)*PI142/180,cs=ab139(cs148(r)),sn=ab139(sn162(r));
   return{w:w*cs+h*sn,h:w*sn+h*cs};}
-/* قرص مجموعة:*/
 function pinchMemberPos(cx,cy,x,y,factor,dAngDeg,aspect){
   var ar=aspect>0?aspect:1,r=f148(dAngDeg)*PI142/180;
   var X=(x-cx)*ar*fin(factor,1),Y=(y-cy)*fin(factor,1);
@@ -3182,7 +3143,6 @@ function normalizeProject(p){
     if(ph168!=null)a.musicPhase=ph168;if(bp168)a.musicBpm=bp168;});
   if(!o.customMusic)o.scenes.forEach(sc=>{
     if(sc.audio.music==="custom")sc.audio.music="none";});
-  /* ميزانية صوت*/
   (()=>{
     var budget=12000000-(o.customMusic?o.customMusic.src.length:0);
     o.scenes.forEach(sc=>{
@@ -3222,7 +3182,6 @@ function elementTimingAlpha(tm,t,dur){
   t=f148(t);dur=fin(dur,30);
   var tin=f148(tm.in),tout=(tm.out==null?Infinity:fin(tm.out,Infinity));
   var fade=cf141(tm.fade,0.3,0,2);
-  /* تلاشي أطول من*/
   var sides=(tin>0?1:0)+(tout<dur?1:0);
   if(sides&&fade>0){
     var avail=(tout===Infinity?dur:tout)-tin;
@@ -3244,7 +3203,6 @@ function sfxEventsBetween(scenes,prevIdx,prevLocal,at){
     push(at.idx,0,at.local);}
   else push(at.idx,0,at.local);
   return out;}
-/* تخزين v2 */
 var LS_KEY="animstudio_projects_v1",LS_INDEX="animstudio_index_v2",LS_PROJ="animstudio_proj_",LS_VER="animstudio_versions_";
 function projectMeta(p){return{id:p.id,name:p.name,aspect:p.aspect,updated:p.updated,
   scenes:p.scenes.length,series:normalizeSeries(p.series),
@@ -3280,7 +3238,6 @@ function sanitizeMeta(meta){
       series:normalizeSeries(m.series),
       duration:c148(m.duration,1800)};});
   return out;}
-/* جلسة٨٥: مشاريع*/
 function recoverOrphans85(storage,meta,projects){
   var recovered=0;
   try{
@@ -3373,7 +3330,6 @@ function amplitudeEnvelope(samples,sampleRate,hop,gPeak156){
   var pk156=gPeak156>0?gPeak156:peak;
   if(pk156<0.0035)return env.map(()=>{return 0}); 
   return env.map(v=>{return rnd137(c148(v/pk156,1)*100)/100;});}
-/* ستيريو: القناة*/
 function amplitudeEnvelopeMulti(channels,sampleRate,hop){
   var list=(ar180(channels))
     .filter(c=>{return c&&c.length;});
@@ -3680,7 +3636,6 @@ function ta163(music,vol){return{voice:null,voiceStart:0,voiceEnd:null,voiceDur:
   musicStart:0,musicEnd:null,musicLoop:true,voiceFx:"none",voiceReverb:"none",voiceWet:0,duck:true,ttsText:"",env:null,
   envHop:0.05,tracks:[],amb:{type:"none",vol:0.35,fadeIn:0.6,fadeOut:0.8},markers:[]};}
 
-/* الدروس بنفس*/
 var AR_LETTERS=[
  ["أ","الألف","أسد","🦁"],["ب","الباء","بطة","🦆"],["ت","التاء","تفاح","🍎"],
  ["ث","الثاء","ثعلب","🦊"],["ج","الجيم","جمل","🐪"],["ح","الحاء","حصان","🐴"],
@@ -3777,7 +3732,6 @@ function countingScene(from,to,emoji,thing,plural){
   var steps=countStepTimes(from,to),total=to-from+1;
   var dur=n156(30,0.6+total*0.55+2.2);
   var els=[tc179("kid",{x:12,y:82,scale:0.85,action:"point"})];
-  /* جلسة١٠١: اللي*/
   for(var pre=0;pre<from-1;pre++){var pp=countGridPos(pre,to);
     els.push(tplEl("sticker",emoji,{x:pp.x,y:pp.y,scale:pp.scale,
       timing:tm216(0,null,0.1)}));}
@@ -3889,7 +3843,6 @@ function ttsVoiceStatus(voices){
   var v=pickArVoice(voices);if(!v)return "none";
   return lc144(sr144(v.lang||"")).replace(/_/g,"-")==="ar-eg"?"eg":"ar";}
 
-/* جلسة٣٤: قناة*/
 var CH_NAME="حكايات من الأرشيف";
 var CH_GOLD=G208,CH_GOLD2=C208,CH_DARK="#160a2e";
 var CH_BG="gradient";
@@ -3920,7 +3873,6 @@ function histCap(texts){return{capStyle:{size:"m",pos:"safe",bg:true,
 function histAudio(music,vol,tts){return kidAudio(music,vol,tts);}
 function chText(txt,x,y,o){var e=tplText(txt,x,y,o||{});
   if(!o||!o.font)e.font="serif";return e;}
-/* شريط اسم سفلي:*/
 function lowerThirdEls(name,sub,at){
   name=sl144((st180(name)?tr144(name):"اسم الشخصية"),60);
   sub=sl144((isS167(sub)?tr144(sub):""),80);
@@ -4132,7 +4084,6 @@ function endScreenCta(platform){
     :platform==="facebook"
     ?{main:"تابع الصفحة 👍",sub:"حكاية تاريخية جديدة كل يوم"}
     :{main:"اشترك في القناة 🔔",sub:"وفعّل الجرس عشان توصلك الحكاية الجاية"};}
-/* شاشة نهاية:*/
 function endScreenScene(nextTitle,platform,tts){
   nextTitle=sl144((st180(nextTitle)
     ?tr144(nextTitle):"سر جديد من الأرشيف"),80);
@@ -5031,7 +4982,6 @@ function buildTemplate(id){
         "إزاي كنز كامل يختفي؟ استنى للآخر!"),
       endScreenScene("سر جديد من الأرشيف","youtube")];
   }else if(id==="sea-life"){name="بحر وتحت المية 🐙";
-    /* جلسة٨٣: الستة*/
     var diver83=tc179("diver",{x:26,y:54,action:"walk",
       kf:tplKF(26,54,44,48,0.3,4.4)});
     scenes=[
@@ -5447,7 +5397,6 @@ function cloneElementForPaste(el,dx,dy){
     cp.kf=kfPts100(cp.kf,pts);}
   if(cp.path&&cp.path.points)cp.path.points.forEach(q=>{
     q.x=cl156(q.x+(dx||0),-30,130);q.y=cl156(q.y+(dy||0),-30,130);});
-  /* فقاعة تابعة:*/
   if(cp.followId){cp.followDx=cl156(f148(cp.followDx)+(dx||0),-70,70);
     cp.followDy=cl156(fin(cp.followDy,-27)+(dy||0),-70,70);}
   pkShift120(cp,dx,dy); /* ١٢٠ */
@@ -5470,7 +5419,6 @@ function applyAnimation(el,anim){
   if((dx202||dy202)&&a.path&&ia173(a.path.points))
     a.path.points.forEach(q=>{if(q){q.x=cl156(fin(q.x,50)+dx202,-30,130);
       q.y=cl156(fin(q.y,62)+dy202,-30,130);}});
-  /* أقفال الخصائص:*/
   if(pl173(el,"pos")){a.kf=null;a.preset=null;a.path=null;}
   else if(a.kf){
     var pts=kfPoints(a.kf);
@@ -5525,7 +5473,6 @@ function applyAnimation(el,anim){
      &&!(pl173(el,"size")&&ex250==="pop"))
     el.exit=ex250;
   return el;}
-/* مشاركة ملف*/
 function canShareFiles(nav,file){
   try{return !!(nav&&nav.canShare&&nav.share&&file
     &&nav.canShare({files:[file]}));}catch(e){return false;}}
@@ -5544,11 +5491,9 @@ var TOUR_STEPS=[
   text:"من 🧅 طبقات رتّب العناصر وحدّد كذا عنصر وجمّعهم، ومن 📖 قصة الصق حكايتك فتتقسم مشاهد بحوار، ومن 🎞️ المشهد ظبّط الخلفية والطقس وساعة اليوم. وعلى شاشة المشاريع ٤٣ قالب جاهز — أطفال وقناة «حكايات من الأرشيف» وغيرها."},
  {sel:"#exportBtn",tab:null,title:"📤 صدّر وشارك",
   text:"من هنا تصدّر فيديو بالموسيقى والصوت وتشاركه واتساب أو يوتيوب، أو تنزّل نسخة احتياطية من المشروع. كل شغلك بيتحفظ تلقائيًا على جهازك. و❓ مساعدة فيها دروس وأسئلة شائعة، و⚙️ إعدادات الجهاز فيها خط كبير وتباين عالي ويد واحدة وحركة هادية."}];
-/* == تجميع*/
 function shiftElement(el,dx,dy){
   if(!el||pl173(el,"pos"))return el; 
   dx=f148(dx);dy=f148(dy);
-  /* فقاعة تابعة:*/
   if(el.followId){el.followDx=cl156(f148(el.followDx)+dx,-70,70);
     el.followDy=cl156(fin(el.followDy,-27)+dy,-70,70);}
   el.x=cl156(fin(el.x,50)+dx,-30,130);el.y=cl156(fin(el.y,62)+dy,-30,130);
@@ -5576,7 +5521,6 @@ function groupShiftClamp(elements,dx,dy){
   if(minX===Infinity)return (elements||[]).length
     ?{dx:cl156(dx,-140,140),dy:cl156(dy,-140,140)}:{dx:0,dy:0};
   return{dx:cl156(dx,-30-minX,130-maxX),dy:cl156(dy,-30-minY,130-maxY)};}
-/* محاذاة*/
 function saneBoxItems(items){
   return (ar180(items)).map(i=>{
     i=(i&&ob210(i))?i:{};
@@ -5597,7 +5541,6 @@ function alignOffsets(items,mode){
     if(mode==="bottom")return{dx:0,dy:(maxY-i.h/2)-i.y};
     if(mode==="middle")return{dx:0,dy:((minY+maxY)/2)-i.y};
     return{dx:0,dy:0};});}
-/* توزيع متساوي*/
 function distributeOffsets(items,axis){
   items=saneBoxItems(items);
   var zero=items.map(()=>{return{dx:0,dy:0}});
@@ -5638,13 +5581,11 @@ function parseVersions(text){
         return v&&isS167(v.json);})
       .map(v=>{return{at:f148(v.at),json:v.json};});
   }catch(e){return[];}}
-/* هل جه وقت لقطة*/
 function versionDue(list,now,json){
   if(!json||json.length>1200000)return false; /* مشروع ضخم:*/
   if(!list||!list.length||!list[0])return true;
   if(list[0].json===json)return false;
   return now-f148(list[0].at)>=180000;}
-/* == فحص الجهاز:*/
 var EXPORT_MIMES=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4",
   "video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
 function pickExportMime(isSupported){
@@ -5657,7 +5598,6 @@ function fb165(n){
   if(n<1024)return rnd137(n)+" بايت";
   if(n<1048576)return f144((n/1024))+" كيلوبايت";
   return g144((n/1048576))+" ميجا";}
-/* إعدادات تصدير*/
 var EXPORT_PRESETS=[
  {id:"shorts",n:"▶️ يوتيوب شورتس",aspect:"9:16",q:1080,br:"high",safe:true,cap:"safe",
   hint:"عمودي 9:16 — الشورتس لحد ٣ دقائق، خليك في أول ثانيتين هوك قوي، والكابشن بقى في المنطقة الآمنة فوق أزرار الشورتس"},
@@ -5682,7 +5622,6 @@ function exportDims(aspect,q){
 function bitrateForQuality(q,aspect,level,fps){
   var dims=exportDims(aspect||"9:16",q);
   return bitrateForDims(dims[0],dims[1],level||"balanced",fps||30);}
-/* حجم متوقع قبل*/
 function estimateExportBytes(dur,q,aspect,level,hasAudio,fps){
   var audio=hasAudio===false?0:128000;
   return rnd137((bitrateForQuality(q,aspect,level,fps)+audio)
@@ -5692,7 +5631,6 @@ function diagSummary(results){
   list.forEach(r=>{
     if(r&&r.state==="pass")pass++;else if(r&&r.state==="warn")warn++;else fail++;});
   return{pass:pass,warn:warn,fail:fail,total:list.length};}
-/* نغمة WAV صغيرة*/
 function makeToneWav(sampleRate,seconds,freq){
   sampleRate=sampleRate||8000;seconds=seconds||0.25;freq=freq||440;
   var n=fl139(sampleRate*seconds),buf=new ArrayBuffer(44+n*2),
@@ -5714,7 +5652,6 @@ function tourCardTop(rTop,rBottom,vh,cardH){
   else top=(vh-cardH)/2;
   return cl156(top,8,m156(8,vh-cardH-8));}
 
-/* جلسة ٧ */
 var SHORTCUTS=[
  {k:"Space",n:"تشغيل / إيقاف المعاينة"},
  {k:"Ctrl+Z",n:"تراجع"},
@@ -5738,7 +5675,6 @@ var SHORTCUTS=[
  {k:"Ctrl+P",n:"طباعة لوحة القصة (مشاهد + حوار)"},
  {k:"؟ (Shift+/)",n:"فتح المساعدة دي"},
  {k:"Esc",n:"قفل النافذة المفتوحة، أو الخروج من وضع تكبير الشاشة، أو إلغاء تحديد العنصر"}];
-/* قرار الاختصار:*/
 function shortcutAction(ev){
   if(!ev||ev.alt)return null;
   var key=sr144(ev.key||""),code=sr144(ev.code||"");
@@ -5818,7 +5754,7 @@ var DEVICE_CHECKLIST=[
  {t:"١١) جديد: بحث قوالب وقصة وموبايل 🔍",d:"دوّر في القوالب بـ«بحر» وبـ«بيت» (من غير زوم شاشة مع الكيبورد) وافتح «في البيت». وفي 📖 الصق فقرة فيها «في البيت» و«تحت المية» ودوس «👀 معاينة قبل التقسيم»، وجرّب «🔄 أعد توليد المشهد ده». وافتح نافذة: شيت سفلي تحت صباعك مش متغطي بالكيبورد؟ ودوس «⛶ ملء الشاشة» وارجع.",
   ok:"«بحر» بيطلّع قوالب البحر بس و«بيت» بيطلّع «في البيت»، والمعاينة بتقول خلفية كل مشهد وسببها قبل التنفيذ، وإعادة التوليد بتظبط الخلفية من غير مسح العناصر، والنافذة فوق الكيبورد، وملء الشاشة بيخفي كروم المتصفح أو بيرجع للتكبير لو اترفض.",
   bad:"صوّر الشاشة وقول البحث طلّع إيه والمعاينة قالت خلفية إيه والنافذة كانت فين."},
- {t:"١٢) تخصيص وMP4 ومفاتيح ◆ وقرار q72 🎨",d:"ضيف «🦴 فيكتور بمفاصل» وحرّك مفاصلها، شغّل التسجيل التلقائي واسحب ◆، بدّل انتقالًا، حرّك عربية وشوف عجلها، وصدّر MP4 لواتساب واسمع المزامنة. وبعدين: قالب «بحر وتحت المية»: السمكة والقرش والسلحفاة والأخطبوط والغواص بيسبحوا (مشي = سباحة) وفقاعات طالعة، و«حديقة وفراشة»: الفراشة بترفرف وهي طايرة. وخلفيتا «صالة البيت» و«غرفة نوم الأطفال»: صدّر مشهد قصير من كل قالب. وأخيرًا قارن صور q72-sample.html بعينك (عيّنة قرار، الضغط لسه ما اتطبّقش): قول «اعتمد q72» أو «سيبه». وفحص دفعة ١١٣–١٢٠: (١) خصّص شخصية 🎨 بشرة غامقة/شعر أشقر/عيون زرقا/جسم ١٣٥٪ وارجع بالتراجع وبـ«رجوع الشكل الأصلي». (٢) صدّر MP4 وGIF: التخصيص زي المعاينة؟ وMP4 متزامن في واتساب، ولو فشل البديل WebM برسالة عربي؟ (٣) تسجيل تلقائي 🔴: حرّك وهي بتتشغل، اسحب مجموعة بمفاتيح ◆، وانسخ عنصر بمفاتيح مكان — النسخة جنب الأصل؟ (٤) قالب «مهن المدينة» متنوع؟ (٥) قسّم قصة 📖 بشخصيتك: الشكل واصل وثابتة؟ (٦) كود مشاركة 📤 واستورده: زي ما كان؟ وفحص دفعة ١٢١–١٢٧: (١) 🎨 شكل جاهز ثم «👥 طبّق شكله على باقي ظهوره» — الكل اتغيّر والتراجع بيرجعهم؟ وحقول الهدوم مقفولة في المرسومة بسبب؟ (٢) MP4: لو المسرّع وقع بيظهر «🔁 جرّب MP4 بالترميز البرمجي» والإلغاء منك مبيعيدش؟ (٣) 📖 قصة فيها «رد عليه كريم:» و«نور شاف سارة وقالت:» و«قالها:» — الفقاعات على أصحابها؟ (٤) 🎵 سجّل وشوف مؤشر مستوى المايك (واطي/كويس/عالي) واسحب على موجة صوتك للقص. (٥) قوالب: دوّر بـ«عيال» و«فرعونى» ودوس شرائح التصنيف. (٦) خط مفاتيح ◆ بدايته عند اليمين، والاندماج عند الإفلات بس. (٧) شغّل وبدّل لتطبيق تاني وارجع — بيكمل من مكانك؟ وفحص دفعة ١٣٧–١٤٤: (١) 🎨 «🎲 شكل عشوائي» على شخصية مرسومة ثم «طبّق شكله» وكود مشاركة — الشكل ثابت ومفيش حقل مستخبي اتغيّر؟ (٢) صدّر MP4 وافتحه في واتساب: بيفتح من أول فريم والصوت متزامن حتى لو بدأ متأخر؟ (٣) 📖 قصة فيها «وقال كريم:» و«مشي كريم وقال:» و«قالوا: يلا» — الفقاعات والكابشن على أصحابها من غير الإسناد؟ (٤) 🎵 سجّل و«✖️ إلغاء من غير حفظ» — صوتك القديم زي ما هو؟ وحاول تفتح نافذة وانت بتسجل: لازم يرفض بدل ما يحبس زر الوقف. (٥) قوالب: دوّر «٩:١٦» و«عمودي» و«يوتيوب» وشوف عدّادات الشرائح على قد البحث وزر «امسح البحث». (٦) ❓ الجولة التعريفية رجعت تشتغل، وEscape على اختيار 🔀 بيكمّل عادي. (٧) الصق كود مشاركة جاي من شات أو استورد JSON فيه قمامة قبل شغلك — بيفتح كامل بتقرير صادق؟ وفحص دفعة ١٤٥–١٥٢: (١) من المشاريع علّم ☑️ مشروعين و«📦 صدّر المختار» — الشاشة صاحية؟ نزّل كل ملف بزرّه، وجرّب إلغاء الكل وEsc، وانت بتخلص في آخر مشروع. (٢) المصغّرات و«آخر تعديل منذ…» باينة، وامسح مشروع معلّم — الاختيار اتنضف؟ (٣) من 📖 «🎬 حكاية جديدة بشكله» لعضو طاقم مخصّص — الشكل كامل؟ (٤) سجّل صوتك و«🎙️ زامِن الكابشن (VAD)» واسحب كتلة كابشن وحوافها، وحاول تخطفها بإصبع تاني. (٥) موسيقى «مصرية شعبية (مقسوم)» معاينة وتصدير. (٦) الصق كود مشاركة في رسالة فيها كلام إنجليزي بعده، وافتح رابط #p= والتطبيق مفتوح. (٧) اسحب مفتاح ◆ وحاول تحركه أو ترفع إصبع تاني وسط السحبة. وفحص دفعة ١٥٣–١٦٠: (١) 🎨 احفظ تنسيق راجل وطبّقه على قطة وروبوت — الجسم والإكسسوار بس، فرو القطة ومعدن الروبوت زي ما هما، وجرّب شكل فرو جاهز للقطة. (٢) حرّك عنصر بكي فريم لفّ ذهاب وعودة وبعدين سجّل مفتاح ◆ أو اسحبه — الحركة تكمّل لآخر المشهد، و«امسح كل مفاتيح الخاصية» يرجعها. (٣) 📖 قصة فيها «يلا، قال كريم» و«وردت سارة» و«هو قال» — الفقاعات والكابشن على أصحابها من غير الإسناد، وأعد توليد مشهد شرطة وشوف الفقاعة راحت لمين. (٤) 🎵 سجّل صوتك: النطق الآلي ميتكلمش فوقه، وحط أغنيتك وظبط «إيقاع أغنيتك» وشوف نبض 🥁 عليها. (٥) 🔍 دوّر «عيال» و«قطط» في الكتالوج و«مربع» في مشاريعي، وبطاقة المشروع كاملة على شاشتك من غير زر بره. (٦) الصق قصة طويلة أو استورد ملف كبير — يفتح من غير تجميد ويقولك لو حاجة اتقصت. وفحص دفعة ١٦١–١٦٨: (١) 🎨 قطة/بطة فيكتور بشكل «أسود غامض» و«💾 احفظ شكلي» وطبّقه على ظهور تاني — الجسم نفس الفرو ومكانه ثابت؟ (٢) ◆ اخبز ارتداد/دوران في مشهد طويل وصدّر MP4 — الحركة عايشة لآخر المشهد و«⧉ انسخ عند الوقت الحالي» شغال؟ (٣) 📖 قصة «كريم شاف سارة وقال: أهلًا، وردت سارة: حاضر» — مشهدين والفقاعة والكابشن على أصحابهم وبيخلصوا مع النطق؟ (٤) 🎵 مقسوم شعبي وأغنيتك عبر مشهدين: ظبط «أول ضربة» في مشهد واحد — نبض 🥁 ثابت عبر الحد؟ (٥) 🔍 دوّر «العيال» و«عايز قطة» ورتّب مشاريعك «الأطول». (٦) 🔊 «وصف» في مشهد كابشن بس، وTab في نافذة الاستيراد و«📋 الصق من الحافظة» وكود مكسور ملصوق مع كلام — رسالة واضحة من غير تجميد؟ وفحص دفعة ١٦٩–١٧٥: (١) 🎨 علّم ⭐ على قالب ودوّر «هدية» واحفظ شكلك بنفس الاسم مرتين — المفضل فوق والشكل اتحدّث مش اتكرر و✓ على المطبّق؟ وطبّق شكل راجل على قطة وروبوت: الفرو والمعدن زي ما هما وسواشات الروبوت معدن؟ (٢) ◆ حرّك عنصر لفّ ذهاب وعودة بتسريع وبعدين سجّل مفتاح ◆ — رجوعه بنفس التوقيت؟ وجرّب «خروج لفوق/لتحت» وصدّر MP4. (٣) 📖 الصق «**كريم:** يلا / **سارة:** حاضر» و«ماما قالت: يلا يا عيال» و«١. كريم: يلا» — الفقاعات والكابشن على أصحابها من غير نجوم ولا ترقيم؟ (٤) 🎵 حط صدى مكان «كهف» ومؤثر «صدى» على صوتك الأساسي واسمعهم سوا في المعاينة وملف مصدّر، وقصّ أغنيتك ٦٠–٦٢ واسمع العلوّ. (٥) 🧅 حدّد عنصرين و«⬆️ لقدام» وCtrl+↑، احذف خط إرشادي وضيف غيره، ودوس سهم وانت عند الحافة وبعدين تراجع — تراجعك زي ما هو؟ (٦) 🔊 دوس «📜 نص» واقفز لمشهد، وشوف شريحة «من جهازك» لو جهازك على تقليل حركة. (٧) 📥 من 📤 استورد ملف SRT/VTT من ملفاتك — الكابشن اتوزعت على المشاهد، وملف كله بره مدة المشروع بيقول مفيش حاجة اتغيّرت من غير ما ياكل التراجع؟ وفحص دفعة ١٧٧–١٨٤: (١) 🎨 افتح مشروع قديم فيه قطة وبدّل ستايلها مرسومة/فيكتور — فروها لون واحد؟ و✏️ سمّي شكلك المحفوظ وشوف نقط ألوانه. (٢) 📤 صدّر مشهد آخره صدى كهف واسمع الذيل كامل، وشوف مدة الملف والحجم المتوقع، واعمل GIF بـ⏯️ من مكان التشغيل. (٣) 📖 الصق «كريم قال يا سارة يلا، وسارة قالت حاضر» و«كريم: يلا، وسارة: حاضر» — مشهدين وفقاعات وكابشن على أصحابها؟ (٤) 🎵 بحر في مشهدين ورا بعض: بيغوص عند الحد؟ وشعبي مع كلام في ملف مصدّر من غير تشويش، وسجّل أطول من المشهد وشوف التحذير. (٥) 🔍 دوّر «اعملي فيديو عيال» و«قالب فرعون» وشريحة ⭐ المفضلة، احذف مشهد قبل الحالي وبعدين تراجع — فضلت على مشهدك ولحظتك؟ ورتّب حلقاتك بالاسم ١، ٢، ١٠. (٦) ⚙️ فعّل وضع الموبايل الضعيف ودوس 🧹 فضّي الصور المفكوكة، وافتح الجولة من ❓ وحاول تدوس وراها. (٧) 📥 استورد ملف كبير أو الصق كود طويل — من غير تجميد، وحجم المستورد باين في المعاينة قبل الفتح؟ وفحص دفعة ١٩٣–٢٠٠: (١) انتقال «انزلاق من تحت» في مشهد قصير ثانية — بيكمل ويبان المشهد كامل؟ (٢) كي فريم بيلف 🔁 عدّل نقطة وانت في اللفة التانية وجرّب «🪞 اعكس الحركة» على عنصر له مسار مرسوم — المسار اتعكس معاه؟ (٣) اقفل عنصر 🔒 وجرّب ⏫ للمقدمة/⏬ للخلفية من الطبقات — المقفول ثابت والباقي بيتحرك؟ (٤) «⏮️ الكل بدري/الكل متأخر ⏭️» على كابشن المشهد — بيتحركوا مع بعض وبيقفوا عند الطرف؟ (٥) كارت مسلسل ناقصه حلقة أو فيه رقم مكرر — التحذير باين؟ واستورد نسخة JSON من حلقة محذوفة من مسلسل عندك — رجعت لمكانها برقمها؟ (٦) قبعة حصان ونضارة بطريق في الفيكتور وشكل جاهز للروبوت والمومياء — بيبانوا فعلًا؟ (٧) اخفي شخصية عندها فقاعة وصدّر SRT واطبع الستوري بورد والسكربت — كلامها اختفى من الكل والسكربت فيه اسم المتكلم؟ وجرّب SRT لمشهد فقاعات بس من غير كابشن — الحوار وصل الترجمة؟ وفحص دفعة ٢٠١–٢٠٨: (١) ابحث واستبدل اسم شخصية — الفقاعات التابعة ومفاتيح المكان اتظبطت؟ ومقترحات الغلاف فيها لحظات حوار؟ (٢) انسخ حركة وطبّقها على محددين — كل واحد من مكانه؟ (٣) سولو مسار مكتوم وزر «⏭️ بعده»، وقصّر مشهد — الحوار ما بقاش براه؟ (٤) تلج ورياح و«طبّق الطقس على الكل». (٥) اخفي شخصية — الإحصائيات والاستمرارية وخريطة ظهور الطاقم والمنطقة الآمنة ما يحسبوهاش؟ والملقّن بيقسّم الكلام الطويل جمل؟ (٦) مشهد كابشن بس ومشهد مخفي بس — «جاهزية التصدير» تسمّي رقم الفاضي بس؟ وحرّك أول شخصية لثانية ٤ — الهوك بقى ناقص؟ وفحص دفعة ٢٠٩–٢٨٠: (١) اعمل غلاف وصور مشاهد ومصغّرة مشروع فيها شخصية بتظهر متأخر أو بره الكادر/الكاميرا — الصور من لحظة باينة فعلًا؟ (٢) دوّر «راديو» و«قلعة» و«بيانو» و«فيل» و«جنينة» و«كورة قدم» في العناصر — بيتلاقوا ورسمهم باين على شاشتك؟ (٣) سيب خانة «اكتب هنا…» ورسمة فاضية وصورة من جهازك لسه بتحمّل وصدّر — العنصري ما طلعش في الملف وصورتك ظهرت، وبند «خانات فاضية» في الجاهزية سمّى المشهد؟ (٤) اعمل اختيار 🔀 وغيّر هدف زر فيه — مفيش اختيار شبح بالهدف القديم، وخريطة الاختيار تحت المحرر بتقول كل زر بيودي لمشهد كام ومين زي «كمّل عادي» ومين بيرجع لورا، واختيارين بنفس النص أو «اكتب هنا…» بيترفضوا برسالة بعينها؟ (٥) حدّد عناصر فيها مخفي ومقفول مكان وشخصية بحركة دخول ووزّعهم وحاذيهم — حالة المحاذاة 📐 بتقول مين يتحرك ومين مرساة ومين بره الحساب، والتوزيع متساوي على اللي يتحركوا والمحاذاة من مكان الاستقرار مش من لحظة الدخول؟ (٦) حدّد عناصر ظهورها متأخر وفيها مخفي ومقفول ودوّس «🌊 دخول متدرج» مرتين — أولهم من أبكر ظهورهم وبترتيب القائمة اللي شايفها، وحالة التدرج بتقول من كام لكام، والتانية بتقول متدرجين أصلًا من غير ما تاكل تراجع؟ وحرّك ظهورهم ±٠.٥ عند طرف المشهد — مدة ظهورهم ثابتة؟ (٧) شغّل «🧅 شبح» جنب مشهد شخصيته بتخرج بحركة خروج أو بتظهر متأخر، وجرّبه في أول/آخر مشهد وجنب مشهد فاضي — الشبح باين برقم مشهده، ومفيش شبح بيقول ليه؟ (٨) فعّل العلامة المائية تحت شمال وصدّر شورتس وشفاف — العلامة فوق وصف المنصة وجوه المنطقة الآمنة في العادي وغايبة من الشفاف، وسطر حالة العلامة في نافذة التصدير بيقول مكانها قبل ما تصدّر؟ (٩) حط علامة 📌 عند آخر المشهد واقفز لها — فضلت في مشهدك ولا راحت للي بعده؟ وحط نفس العلامة مرتين وسمّي واحدة بـ✏️ — التكرار اترفض والاسم اتغيّر من غير ما تمسح وتعيد؟ (١٠) دفتر الرسوم 📒: وانت واقف على فريم في النص دوس «➕ فريم بعد ده» — الجديد دخل بعدك مش في آخر الدفتر؟ وارجع لأول فريم وشغّل الشبح 🧅 — شبح آخر فريم باين عشان اللف يقفل؟ وسيب فريم فاضي في النص — الشريط علّمه ○ وسطر حالة الدفتر سمّاه وقال الدورة كام ثانية؟ (١١) دوّر «ماما» و«جدو» و«أستاذ» في الشخصيات — بيتلاقوا؟ وعلّم ⭐ على عنصر وافتح «مفضلتي» — الأحدث أول واحد؟ (١٢) استورد SRT فيه كيو عابر مشهدين وكيوين متداخلين ونص طويل — العابر اتقسم والمتداخل اتظبط والطويل ما اتقصّش؟ (١٣) افحص الاستمرارية 🔍: شخصية بتبدّل وضعية بتوقيتين مش متداخلين ما تتقالش مكررة، واتنين بنفس الاسم باينين مع بعض يتقالوا، واختيار بيودي لمشهد اتمسح يبان؟ (١٤) 🎥 حرّك شخصية بكي فريم ودوّس «لقطة قريبة» وشغّل — الكاميرا فضلت معاها لآخر المشهد؟ واخفيها أو أخّر ظهورها مع «متابعة الشخصية» — الكاميرا ما زوّمتش على مكان فاضي؟ (١٥) 💬 كبّر/صغّر متكلم وحط واحد فوق عند الحافة واعمل حوار — الفقاعة على قده وذيلها واصل له؟ (١٦) 🌧️ بدّل مطر/تلج/رياح في نفس المشهد — الهوا ماشي في اتجاه واحد وورق الريح واصل لتحت؟ وحط الساعة ٦ الفجر و٦ المغرب ونص الليل — الشمس على الأفق والظل على قد علوها/علو القمر؟ (١٧) 🖼️ اعمل غلاف بعنوان طويل ومشهد شخصيته بتظهر آخره — العنوان جوه الكادر والنسخ التلاتة لحظات مختلفة مرتبة؟ (١٨) دوّر في القوالب «بالون» و«الألوان» و«وردة» و«زواج» و«ماما» و«طفل» — بالون بيجيب حفلة عيد الميلاد بس، والألوان درسها بس، والباقي بيتلاقى؟ (١٩) 🎛️ اعمل كي فريم بنعومة «مطاطي» و«ثبات» و«قفزة فورية» وشوف معاينة المنحنى واصلة لآخرها والدرجة حادة، وافتح محرر المنحنى وجرّب «نطة لورا وقدام» وحرّك منزلق القوة لآخره ودوّس Escape — منحنىك رجع زي ما كان؟ وجرّب «تسريع قوي/تباطؤ قوي» في مقطع ولفّ ذهاب وعودة. (٢٠) 📤 مشروع واتساب ٥٩٫٩ث واختار بريسيت واتساب — تحذير السقف بيحسب ذيل الصدى؟ وGIF نص ثانية ٥ فريم/ث وGIF ١٠ث ١٥/٢٠ فريم/ث بـ٦٤ لون — مدة اللعب على قد المقطع والملف أصغر وبيفتح؟ (٢١) ↩️ عدّل وبعدين تراجع وإعادة، ودوس شريحة مفعّلة أصلًا (انتقال/خلفية) وبعدين إعادة — الإعادة لسه عايشة والتراجع ما بيضيعش في خطوة فاضية؟ وفي مشروع كبير اعمل تعديلات كتير وتراجع ورا بعض — العمق أطول؟ واسترجع نسخة سابقة واحفظ نسخة دلوقتي — مفيش نسختين زي بعض في القائمة؟ (٢٢) 🌊 بدّل انتقال مشهد تاني ودوس «▶️ عاين الانتقال» — شفته من آخر اللي قبله؟ و«طبّق الانتقال على كل المشاهد» غيّر الكل والتراجع رجّعهم؟ وجرّب مسح وانزلاق في مشهد قصير — المسح بيكشف من اليمين والحركة ناعمة بلا قفزة؟ وصدّر بعد مشهد شخصيته بتخرج — الانتقال بدأ منها باينة زي المعاينة؟ (٢٣) 🧅 اقفل عنصر في النص وجرّب ⬆️/⬇️ لجاره و⏫/⏬ والسحب ⠿ عبره — موضع المقفول ثابت؟ وانسخ عنصر ورا الكل — النسخة فوقه على طول مش في وش الكل؟ وحدّد متكلم له فقاعة ودوّس ⏫ — الفقاعة فضلت فوقه؟ وحط عناصر فوق وتحت في الشاشة ودوّس «🧅 رتّب بالعمق» — اللي تحت بقى قدام وسطر حالة الترتيب قال مواضع المحددين؟ (٢٤) ♿ بالكيبورد: Tab لبطاقة المشهد المحدد وبعدين لأزرارها (نسخ/مسح/نقل) وEnter — الزر بيتنفذ مش المشهد بيتحدد تاني؟ وفعّل «🧘 حركة هادية» من ⚙️ وشغّل مشهد كاميرته «خطف» وطقسه مطر — الكاميرا ناعمة والمطر أخف في المعاينة، وصدّر — الملف زي ما صممته بالخطف والمطر الكامل؟ وسطر «حالة الوصول» في الإعدادات بيقول خطك وتباينك وحركتك ويدك الواحدة؟ (٢٥) 🛡️ استورد ملف فيه قمامة كتير قبل شغلك واسم بيبدأ بعلامات اتجاه — بيفتح من غير تجميد والاسم الحقيقي باين، ومعاينة الاستيراد فيها سطر «فحص الصلابة»؟ (٢٦) 🎵 حط صوتك فوق موسيقى شعبية ومؤثر احتفال وأجواء ليل وشغّل وصدّر — الصوت مش واطي زيادة، وسطر «حالة الخلط» في 🎵 بيقول الذروة والتوطية قبل ما تشغّل؟ (٢٧) 📺 اعمل مسلسل ٣ حلقات ودوّر على حلقة واحدة منهم في المشاريع — بطاقة المسلسل لسه بتقول ٣ حلقات والمدة الكلية وسطر «حالة المسلسل» بيقول آخرها والجاية ومفيش ناقص ولا مكرر؟ واعمل نسخة من حلقة برقم مكرر — العدّ والمدة ما اتضخّموش والتحذير سمّى الرقم؟ (٢٨) 📒 اعمل دفتر رسوم ٤ فريمات واقف على فريم في النص وشغّل المعاينة — الدفتر بيلف ولا متجمد على فريم التحرير؟ وصدّر وقارن. واعمل دفتر ٢٤ فريم بسرعة ١ في مشهد ٥ ثواني — سطر حالة الدفتر نبّهك إن آخر فريمات مش هتبان؟ وسيب فريم فاضي — الشريط علّمه ○ والحالة سمّته؟ (٢٩) 🔀 اعمل اختيار بزرين شبه بعض بتشكيل أو همزة أو ترقيم (يروح!/يروح؟) أو نصين بيختلفوا بعد ٤٠ حرف — بيترفضوا برسالة بتقول شبه بعض؟ وامسح مشهد اختيار بيودي له — التنبيه سمّى الاختيار اللي اتلغى/نقص؟ وابحث واستبدل كلمة تخلي زرين زي بعض — التحذير ظهر؟ وشوف سطر «🌿 فروع المشروع» تحت محرر الاختيار بيعدّ مشاهد الاختيار والأزرار والرجوع وزي «كمّل عادي»؟ (٣٠) 🎤 قول «احفظ وصدّر» و«المشهد العشرين» و«المشهد قبل الأخير» و«روح للصوت» — اتنفذوا؟ وقول «متكتمش الصوت» و«ما تعملش مشهد جديد» و«وقف؟» — النفي ما نفّذش حاجة والترقيم ما كسرش الوقف؟ (٣١) 🔎 غيّر اسم بطل فيه تشكيل أو همزة من بحث واستبدال — اتبدّل في الكابشن والنطق والأسماء من غير ما يقصّ اسم شبهه (نورة)، ودوس «✍️ صلّح إملاء المشروع» على كابشن فيه «المدرسه» — اتصلّحت والتراجع رجّعها؟ (٣٢) ⏱️ اعمل كابشن طويل في مشهد ثانيتين — الجاهزية سمّت المشهد؟ ودوس «⏱️ ظبط إيقاع المشاهد» — المشهد طال والكابشن بقى يتلحق يقرأ والتراجع رجّع المدة؟ (٣٣) 📜 اعمل قالب «حلقة من الأرشيف» وشوف جاهزية التصدير — بند الإيقاع أخضر من غير ما تدوس ظبط؟ ومشهد الخط الزمني مدته على قد نطقه والكابشن بيتلحق يقرأ؟ وجرّب شاشة نهاية إنستجرام/فيسبوك — الدعوة على قد المنصة مش «اشترك وفعّل الجرس»؟ (٣٤) 🔀 اعمل اختيار ودوّس «➕ اختيار زيادة» مرتين — بقى ٤ أزرار بتتحرر كلها بنصها وهدفها، و«➖ شيل آخر اختيار» بينقص من غير ما يمسح الاختيار كله؟ ودوّر «منارة» و«نضارة» في العناصر — بيتلاقوا ورسمهم باين، والبيانو في قالب «في البيت» بيانو بس من غير فيل فوقه؟ (٣٥) 🎭 جرّب غمزة/حب/تفكير وابتسامة على شخصية واقفة ونايمة وبتتكلم من غير تسجيل — الابتسامة باينة غير التلقائي، ووش النايم بتعبير صريح صاحي من غير Zzz، وبق الكلام بيتحرك مع ابتسامة/حزن/غضب؟ (٣٦) 🎬 حدّد ستيكر أو شخصية ومن 🎯 جرّب دخول «نطة» وخروج «تلاشي» — بيبانوا في أول/آخر نافذة ظهوره، ونص «كتابة حرف حرف» بيبدأ مع ظهوره وبيخلص جوه نافذته؟ (٣٧) 🎨 اعمل شخصية بتغمز ووضعية دراع مرفوعة واحفظ تنسيقها وطبّقه على شخصية تانية — الغمزة والوضعية وصلوا؟ وانسخ تنسيق نص والصقه على شخصية بترقص — فضلت بترقص؟ واقفل شفافية عنصر والصق عليه تنسيق دخوله تلاشي — دخوله ما اتغيّرش؟ (٣٨) 🔀 اعمل اختيار ٤ أزرار وامسح التاني بـ🗑️ جنبه — التالت والرابع فضلوا بنصهم وهدفهم؟ ودوّر «فنار» و«نار» في العناصر — فنار منارة بس ونار من غير منارة؟ وخلّي قطة وروبوت يغمزوا ويحبوا — رمز الغمزة والقلوب باين عليهم زي البشري؟ (٣٩) 🌈 اعمل عنوان عريض من كذا كلمة ودوّس «∩ قوس لفوق» وحطه في فقاعة أو على خلفية غامقة — الكلمات على منحنى حقيقي وجوه الفقاعة من غير ما تطلع براها؟ واعمل نص مقوّس سطرين — السطرين مش راكبين على بعض؟ وجرّب القوس على كلمة واحدة — التلميح بيقولك إنه محتاج كلمة تانية؟ (٤٠) 🪞 فعّل الانعكاس على نص ٣ سطور وصورة عريضة وشخصية مايلة ٣٠° وجرّب شرائح «💧 مية/🪞 مراية/✨ لمعة أرض» — الانعكاس لازق في قاع كل عنصر ومحوره أفقي تحت رجليه مش مرمي للجهة التانية؟ (٤١) 🍮 شغّل المطاطية على كرة ارتداد وعنصر ساكن وجرّب شرائح خفيفة/متوسطة/قوية، وحرّك شخصية شمال بكي فريم وسيبها واقفة — الكرة لازقة في الأرض والساكن ثابت ووشها ما بيرجعش يمين لوحده؟ (٤٢) 🌑 اعمل كرة ارتداد وشخصية بتقفز ونص ٣ سطور وصورة عريضة وفعّل الظل الأرضي وجرّب شرائح تماس/طويل/ناعم — الظل قاعد على الأرض في قاع كل عنصر وبيصغر ويبهت والعنصر طاير، ومش طافي معاه ولا راكب جوه النص؟ (٤٣) 💨 شغّل ضبابية الحركة على عنصر سريع وعنصر بيدور في مكانه وشخصية بتظهر متأخر وجرّب شرائح أثر خفيف/متوسط/قوي — الأثر متصل ورا السريع مش نسخ منفصلة، وباين حوالين اللي بيدور، ومش ظاهر قبل ما الشخصية تظهر؟ (٤٤) 🎨 اعمل مشروع عمودي ٩:١٦ وفعّل فينييت ١٠٠٪ وتدرّج سينمائي وجرّب قوة التدرّج خفيف/قوي وفينييت المشروع — الحواف والأركان الأربعة بتغمق زي بعض، والمشاهد الوارثة بتتغيّر مع فينييت المشروع مرة واحدة؟ (٤٥) 🏔️ شغّل البارالاكس بعمق قوي وبان رأسي لأقصاه وزوم ٢٫٥، وجرّب «🎥 بورتريه» من غير كاميرا — المقدمة (أسطح/شجر) لازقة في قاع الكادر ما بتطفوش، وحواف الخلفية المموّهة مفيهاش شريط شفاف، وتمويه مقدمة على خلفية أوضة بيقولك إنه ميت؟ (٤٦) 🎭 جرّب أسلوب المشهد الاتنين وعشرين (ستوب موشن على threes ٨/ث + مرسوم بالإيد/طباشير رمادي/لو بولي/فوكسل خشن/ديوراما بفينييت تركيز) وشغّل وصدّر قصير — الإيقاع والشكل في الملف زي المعاينة والكابشن نضيف، والضعيف معاينته إيقاع بس، واسم الأسلوب باين على كارت المشهد، والانتقال بين مشهدين بأسلوبين ما بيقطّعش؟ (٤٧) 🔍 دوّر «ونار» و«نار» و«فنار» و«ومنارة» في العناصر — ونار ونار من غير منارة، وفنار ومنارة بيجيبوها؟ (٤٨) 🪞 فعّل انعكاس مية ومراية ولمعة على شخصية ونص — الانعكاس بيتلاشى لتحت تدريجيًا مش بيقطع فجأة، والمراية أطول تلاشيًا من اللمعة؟ (٤٩) 🎭 فعّل أسلوب مشهد وجرّب قوة الأسلوب خفيف وقوي — التشبع والحبيبات والاهتزاز بيخفوا ويقووا، والإيقاع ثابت، والمتوسط هو الأصلي؟ (٥٠) 🎨 خلّي قوة تدرّج المشروع قوي ومشهد بلا قوة خاصة ومشهد خفيف — الأول يقوى مع المشروع والتاني يفضل خفيف، والمتوسط يرجّع الأصلي؟ (٥١) 🏔️ شغّل بارالاكس مشهدين وخلّي عمق المشروع قوي وواحد فيهم خفيف — الوارث يقوى والتاني يفضل خفيف؟ (٥٢) 🎭 اعمل ٣ مشاهد بأسلوبين مختلفين ودوس «طبّق الأسلوب على كل المشاهد» — الكل بقى زي الحالي بقوته، ودوسة تانية ما بتاكلش تراجع؟ (٥٣) 💬 فعّل خلفية الكابشن وجرّب خفيفة وغامقة على خلفية فاتحة — الكلام لسه مقروء والخلفية على قد اختيارك في المعاينة والتصدير؟ (٥٤) 🎭 راجع دفعة ٢٦٥–٢٧٢ كوحدة: بحث ونار، تلاشي الانعكاس، قوة الأسلوب وتطبيقه على الكل، قوة تدرّج وعمق المشروع، وخلفية الكابشن — واسم الأسلوب بقوته باين على كارت المشهد، وبكده دفعة ٢٦٥–٢٧٢ قفلت (٥٥) 💬 ظبط ستايل كابشن مشهد (كبير/آمن/كاريوكي/خلفية غامقة) وضيف مشهد جديد — الستايل وارث زي الأسلوب والطقس، وتعديله في الجديد ما يغيّرش القديم؟ وده فتح دفعة ٢٧٣–٢٨٠ (٥٦) غيّر ستايل كابشن مشهد ودوس «طبّق ستايل الكابشن على كل المشاهد» — الكل بقى زيه، ودوسة تانية بتقول نفس الستايل من غير تراجع يضيع؟ (٥٧) ظبط مؤثرات مشهد (كونفيتي/ألعاب نارية وكثافتها) وضيف مشهد جديد — المؤثرات وارثة زي الطقس والكابشن، وتعديلها في الجديد ما يغيّرش القديم؟ (٥٨) غيّر مؤثرات مشهد وكثافتها ودوس «طبّق المؤثرات على كل المشاهد» — الكل بقى زيه، ودوسة تانية بتقول نفس المؤثرات من غير تراجع يضيع؟ (٥٩) ظبط انتقال مشهد (مسح/بدون) وضيف مشهد جديد — الانتقال وارث زي المؤثرات والكابشن؟ (٦٠) ظبط كاميرا مشهد (زوم/بان/خطف ومتابعة واهتزاز) وضيف مشهد جديد — الزوم والبان والحركة وارثين والمتابعة والاهتزاز مصفّرين؟ (٦١) غيّر كاميرا مشهد ودوس «طبّق الكاميرا على كل المشاهد» — الكل بقى زيه ومتابعة واهتزاز كل مشهد فضلوا زي ما هما، ودوسة تانية بتقول نفس الكاميرا الآمنة من غير تراجع يضيع؟ (٦٢) من تبويب 🎞️ المشهد نفسه دوس «طبّق المؤثرات على كل المشاهد» و«طبّق الكاميرا على كل المشاهد» — بيشتغلوا من مكانهم والكل بقى زي الحالي؟ وكده دفعة ٢٧٣–٢٨٠ قفلت",
+ {t:"١٢) تخصيص وMP4 ومفاتيح ◆ وقرار q72 🎨",d:"ضيف «🦴 فيكتور بمفاصل» وحرّك مفاصلها، شغّل التسجيل التلقائي واسحب ◆، بدّل انتقالًا، حرّك عربية وشوف عجلها، وصدّر MP4 لواتساب واسمع المزامنة. وبعدين: قالب «بحر وتحت المية»: السمكة والقرش والسلحفاة والأخطبوط والغواص بيسبحوا (مشي = سباحة) وفقاعات طالعة، و«حديقة وفراشة»: الفراشة بترفرف وهي طايرة. وخلفيتا «صالة البيت» و«غرفة نوم الأطفال»: صدّر مشهد قصير من كل قالب. وأخيرًا قارن صور q72-sample.html بعينك (عيّنة قرار، الضغط لسه ما اتطبّقش): قول «اعتمد q72» أو «سيبه». وفحص دفعة ١١٣–١٢٠: (١) خصّص شخصية 🎨 بشرة غامقة/شعر أشقر/عيون زرقا/جسم ١٣٥٪ وارجع بالتراجع وبـ«رجوع الشكل الأصلي». (٢) صدّر MP4 وGIF: التخصيص زي المعاينة؟ وMP4 متزامن في واتساب، ولو فشل البديل WebM برسالة عربي؟ (٣) تسجيل تلقائي 🔴: حرّك وهي بتتشغل، اسحب مجموعة بمفاتيح ◆، وانسخ عنصر بمفاتيح مكان — النسخة جنب الأصل؟ (٤) قالب «مهن المدينة» متنوع؟ (٥) قسّم قصة 📖 بشخصيتك: الشكل واصل وثابتة؟ (٦) كود مشاركة 📤 واستورده: زي ما كان؟ وفحص دفعة ١٢١–١٢٧: (١) 🎨 شكل جاهز ثم «👥 طبّق شكله على باقي ظهوره» — الكل اتغيّر والتراجع بيرجعهم؟ وحقول الهدوم مقفولة في المرسومة بسبب؟ (٢) MP4: لو المسرّع وقع بيظهر «🔁 جرّب MP4 بالترميز البرمجي» والإلغاء منك مبيعيدش؟ (٣) 📖 قصة فيها «رد عليه كريم:» و«نور شاف سارة وقالت:» و«قالها:» — الفقاعات على أصحابها؟ (٤) 🎵 سجّل وشوف مؤشر مستوى المايك (واطي/كويس/عالي) واسحب على موجة صوتك للقص. (٥) قوالب: دوّر بـ«عيال» و«فرعونى» ودوس شرائح التصنيف. (٦) خط مفاتيح ◆ بدايته عند اليمين، والاندماج عند الإفلات بس. (٧) شغّل وبدّل لتطبيق تاني وارجع — بيكمل من مكانك؟ وفحص دفعة ١٣٧–١٤٤: (١) 🎨 «🎲 شكل عشوائي» على شخصية مرسومة ثم «طبّق شكله» وكود مشاركة — الشكل ثابت ومفيش حقل مستخبي اتغيّر؟ (٢) صدّر MP4 وافتحه في واتساب: بيفتح من أول فريم والصوت متزامن حتى لو بدأ متأخر؟ (٣) 📖 قصة فيها «وقال كريم:» و«مشي كريم وقال:» و«قالوا: يلا» — الفقاعات والكابشن على أصحابها من غير الإسناد؟ (٤) 🎵 سجّل و«✖️ إلغاء من غير حفظ» — صوتك القديم زي ما هو؟ وحاول تفتح نافذة وانت بتسجل: لازم يرفض بدل ما يحبس زر الوقف. (٥) قوالب: دوّر «٩:١٦» و«عمودي» و«يوتيوب» وشوف عدّادات الشرائح على قد البحث وزر «امسح البحث». (٦) ❓ الجولة التعريفية رجعت تشتغل، وEscape على اختيار 🔀 بيكمّل عادي. (٧) الصق كود مشاركة جاي من شات أو استورد JSON فيه قمامة قبل شغلك — بيفتح كامل بتقرير صادق؟ وفحص دفعة ١٤٥–١٥٢: (١) من المشاريع علّم ☑️ مشروعين و«📦 صدّر المختار» — الشاشة صاحية؟ نزّل كل ملف بزرّه، وجرّب إلغاء الكل وEsc، وانت بتخلص في آخر مشروع. (٢) المصغّرات و«آخر تعديل منذ…» باينة، وامسح مشروع معلّم — الاختيار اتنضف؟ (٣) من 📖 «🎬 حكاية جديدة بشكله» لعضو طاقم مخصّص — الشكل كامل؟ (٤) سجّل صوتك و«🎙️ زامِن الكابشن (VAD)» واسحب كتلة كابشن وحوافها، وحاول تخطفها بإصبع تاني. (٥) موسيقى «مصرية شعبية (مقسوم)» معاينة وتصدير. (٦) الصق كود مشاركة في رسالة فيها كلام إنجليزي بعده، وافتح رابط #p= والتطبيق مفتوح. (٧) اسحب مفتاح ◆ وحاول تحركه أو ترفع إصبع تاني وسط السحبة. وفحص دفعة ١٥٣–١٦٠: (١) 🎨 احفظ تنسيق راجل وطبّقه على قطة وروبوت — الجسم والإكسسوار بس، فرو القطة ومعدن الروبوت زي ما هما، وجرّب شكل فرو جاهز للقطة. (٢) حرّك عنصر بكي فريم لفّ ذهاب وعودة وبعدين سجّل مفتاح ◆ أو اسحبه — الحركة تكمّل لآخر المشهد، و«امسح كل مفاتيح الخاصية» يرجعها. (٣) 📖 قصة فيها «يلا، قال كريم» و«وردت سارة» و«هو قال» — الفقاعات والكابشن على أصحابها من غير الإسناد، وأعد توليد مشهد شرطة وشوف الفقاعة راحت لمين. (٤) 🎵 سجّل صوتك: النطق الآلي ميتكلمش فوقه، وحط أغنيتك وظبط «إيقاع أغنيتك» وشوف نبض 🥁 عليها. (٥) 🔍 دوّر «عيال» و«قطط» في الكتالوج و«مربع» في مشاريعي، وبطاقة المشروع كاملة على شاشتك من غير زر بره. (٦) الصق قصة طويلة أو استورد ملف كبير — يفتح من غير تجميد ويقولك لو حاجة اتقصت. وفحص دفعة ١٦١–١٦٨: (١) 🎨 قطة/بطة فيكتور بشكل «أسود غامض» و«💾 احفظ شكلي» وطبّقه على ظهور تاني — الجسم نفس الفرو ومكانه ثابت؟ (٢) ◆ اخبز ارتداد/دوران في مشهد طويل وصدّر MP4 — الحركة عايشة لآخر المشهد و«⧉ انسخ عند الوقت الحالي» شغال؟ (٣) 📖 قصة «كريم شاف سارة وقال: أهلًا، وردت سارة: حاضر» — مشهدين والفقاعة والكابشن على أصحابهم وبيخلصوا مع النطق؟ (٤) 🎵 مقسوم شعبي وأغنيتك عبر مشهدين: ظبط «أول ضربة» في مشهد واحد — نبض 🥁 ثابت عبر الحد؟ (٥) 🔍 دوّر «العيال» و«عايز قطة» ورتّب مشاريعك «الأطول». (٦) 🔊 «وصف» في مشهد كابشن بس، وTab في نافذة الاستيراد و«📋 الصق من الحافظة» وكود مكسور ملصوق مع كلام — رسالة واضحة من غير تجميد؟ وفحص دفعة ١٦٩–١٧٥: (١) 🎨 علّم ⭐ على قالب ودوّر «هدية» واحفظ شكلك بنفس الاسم مرتين — المفضل فوق والشكل اتحدّث مش اتكرر و✓ على المطبّق؟ وطبّق شكل راجل على قطة وروبوت: الفرو والمعدن زي ما هما وسواشات الروبوت معدن؟ (٢) ◆ حرّك عنصر لفّ ذهاب وعودة بتسريع وبعدين سجّل مفتاح ◆ — رجوعه بنفس التوقيت؟ وجرّب «خروج لفوق/لتحت» وصدّر MP4. (٣) 📖 الصق «**كريم:** يلا / **سارة:** حاضر» و«ماما قالت: يلا يا عيال» و«١. كريم: يلا» — الفقاعات والكابشن على أصحابها من غير نجوم ولا ترقيم؟ (٤) 🎵 حط صدى مكان «كهف» ومؤثر «صدى» على صوتك الأساسي واسمعهم سوا في المعاينة وملف مصدّر، وقصّ أغنيتك ٦٠–٦٢ واسمع العلوّ. (٥) 🧅 حدّد عنصرين و«⬆️ لقدام» وCtrl+↑، احذف خط إرشادي وضيف غيره، ودوس سهم وانت عند الحافة وبعدين تراجع — تراجعك زي ما هو؟ (٦) 🔊 دوس «📜 نص» واقفز لمشهد، وشوف شريحة «من جهازك» لو جهازك على تقليل حركة. (٧) 📥 من 📤 استورد ملف SRT/VTT من ملفاتك — الكابشن اتوزعت على المشاهد، وملف كله بره مدة المشروع بيقول مفيش حاجة اتغيّرت من غير ما ياكل التراجع؟ وفحص دفعة ١٧٧–١٨٤: (١) 🎨 افتح مشروع قديم فيه قطة وبدّل ستايلها مرسومة/فيكتور — فروها لون واحد؟ و✏️ سمّي شكلك المحفوظ وشوف نقط ألوانه. (٢) 📤 صدّر مشهد آخره صدى كهف واسمع الذيل كامل، وشوف مدة الملف والحجم المتوقع، واعمل GIF بـ⏯️ من مكان التشغيل. (٣) 📖 الصق «كريم قال يا سارة يلا، وسارة قالت حاضر» و«كريم: يلا، وسارة: حاضر» — مشهدين وفقاعات وكابشن على أصحابها؟ (٤) 🎵 بحر في مشهدين ورا بعض: بيغوص عند الحد؟ وشعبي مع كلام في ملف مصدّر من غير تشويش، وسجّل أطول من المشهد وشوف التحذير. (٥) 🔍 دوّر «اعملي فيديو عيال» و«قالب فرعون» وشريحة ⭐ المفضلة، احذف مشهد قبل الحالي وبعدين تراجع — فضلت على مشهدك ولحظتك؟ ورتّب حلقاتك بالاسم ١، ٢، ١٠. (٦) ⚙️ فعّل وضع الموبايل الضعيف ودوس 🧹 فضّي الصور المفكوكة، وافتح الجولة من ❓ وحاول تدوس وراها. (٧) 📥 استورد ملف كبير أو الصق كود طويل — من غير تجميد، وحجم المستورد باين في المعاينة قبل الفتح؟ وفحص دفعة ١٩٣–٢٠٠: (١) انتقال «انزلاق من تحت» في مشهد قصير ثانية — بيكمل ويبان المشهد كامل؟ (٢) كي فريم بيلف 🔁 عدّل نقطة وانت في اللفة التانية وجرّب «🪞 اعكس الحركة» على عنصر له مسار مرسوم — المسار اتعكس معاه؟ (٣) اقفل عنصر 🔒 وجرّب ⏫ للمقدمة/⏬ للخلفية من الطبقات — المقفول ثابت والباقي بيتحرك؟ (٤) «⏮️ الكل بدري/الكل متأخر ⏭️» على كابشن المشهد — بيتحركوا مع بعض وبيقفوا عند الطرف؟ (٥) كارت مسلسل ناقصه حلقة أو فيه رقم مكرر — التحذير باين؟ واستورد نسخة JSON من حلقة محذوفة من مسلسل عندك — رجعت لمكانها برقمها؟ (٦) قبعة حصان ونضارة بطريق في الفيكتور وشكل جاهز للروبوت والمومياء — بيبانوا فعلًا؟ (٧) اخفي شخصية عندها فقاعة وصدّر SRT واطبع الستوري بورد والسكربت — كلامها اختفى من الكل والسكربت فيه اسم المتكلم؟ وجرّب SRT لمشهد فقاعات بس من غير كابشن — الحوار وصل الترجمة؟ وفحص دفعة ٢٠١–٢٠٨: (١) ابحث واستبدل اسم شخصية — الفقاعات التابعة ومفاتيح المكان اتظبطت؟ ومقترحات الغلاف فيها لحظات حوار؟ (٢) انسخ حركة وطبّقها على محددين — كل واحد من مكانه؟ (٣) سولو مسار مكتوم وزر «⏭️ بعده»، وقصّر مشهد — الحوار ما بقاش براه؟ (٤) تلج ورياح و«طبّق الطقس على الكل». (٥) اخفي شخصية — الإحصائيات والاستمرارية وخريطة ظهور الطاقم والمنطقة الآمنة ما يحسبوهاش؟ والملقّن بيقسّم الكلام الطويل جمل؟ (٦) مشهد كابشن بس ومشهد مخفي بس — «جاهزية التصدير» تسمّي رقم الفاضي بس؟ وحرّك أول شخصية لثانية ٤ — الهوك بقى ناقص؟ وفحص دفعة ٢٠٩–٢٨٨: (١) اعمل غلاف وصور مشاهد ومصغّرة مشروع فيها شخصية بتظهر متأخر أو بره الكادر/الكاميرا — الصور من لحظة باينة فعلًا؟ (٢) دوّر «راديو» و«قلعة» و«بيانو» و«فيل» و«جنينة» و«كورة قدم» في العناصر — بيتلاقوا ورسمهم باين على شاشتك؟ (٣) سيب خانة «اكتب هنا…» ورسمة فاضية وصورة من جهازك لسه بتحمّل وصدّر — العنصري ما طلعش في الملف وصورتك ظهرت، وبند «خانات فاضية» في الجاهزية سمّى المشهد؟ (٤) اعمل اختيار 🔀 وغيّر هدف زر فيه — مفيش اختيار شبح بالهدف القديم، وخريطة الاختيار تحت المحرر بتقول كل زر بيودي لمشهد كام ومين زي «كمّل عادي» ومين بيرجع لورا، واختيارين بنفس النص أو «اكتب هنا…» بيترفضوا برسالة بعينها؟ (٥) حدّد عناصر فيها مخفي ومقفول مكان وشخصية بحركة دخول ووزّعهم وحاذيهم — حالة المحاذاة 📐 بتقول مين يتحرك ومين مرساة ومين بره الحساب، والتوزيع متساوي على اللي يتحركوا والمحاذاة من مكان الاستقرار مش من لحظة الدخول؟ (٦) حدّد عناصر ظهورها متأخر وفيها مخفي ومقفول ودوّس «🌊 دخول متدرج» مرتين — أولهم من أبكر ظهورهم وبترتيب القائمة اللي شايفها، وحالة التدرج بتقول من كام لكام، والتانية بتقول متدرجين أصلًا من غير ما تاكل تراجع؟ وحرّك ظهورهم ±٠.٥ عند طرف المشهد — مدة ظهورهم ثابتة؟ (٧) شغّل «🧅 شبح» جنب مشهد شخصيته بتخرج بحركة خروج أو بتظهر متأخر، وجرّبه في أول/آخر مشهد وجنب مشهد فاضي — الشبح باين برقم مشهده، ومفيش شبح بيقول ليه؟ (٨) فعّل العلامة المائية تحت شمال وصدّر شورتس وشفاف — العلامة فوق وصف المنصة وجوه المنطقة الآمنة في العادي وغايبة من الشفاف، وسطر حالة العلامة في نافذة التصدير بيقول مكانها قبل ما تصدّر؟ (٩) حط علامة 📌 عند آخر المشهد واقفز لها — فضلت في مشهدك ولا راحت للي بعده؟ وحط نفس العلامة مرتين وسمّي واحدة بـ✏️ — التكرار اترفض والاسم اتغيّر من غير ما تمسح وتعيد؟ (١٠) دفتر الرسوم 📒: وانت واقف على فريم في النص دوس «➕ فريم بعد ده» — الجديد دخل بعدك مش في آخر الدفتر؟ وارجع لأول فريم وشغّل الشبح 🧅 — شبح آخر فريم باين عشان اللف يقفل؟ وسيب فريم فاضي في النص — الشريط علّمه ○ وسطر حالة الدفتر سمّاه وقال الدورة كام ثانية؟ (١١) دوّر «ماما» و«جدو» و«أستاذ» في الشخصيات — بيتلاقوا؟ وعلّم ⭐ على عنصر وافتح «مفضلتي» — الأحدث أول واحد؟ (١٢) استورد SRT فيه كيو عابر مشهدين وكيوين متداخلين ونص طويل — العابر اتقسم والمتداخل اتظبط والطويل ما اتقصّش؟ (١٣) افحص الاستمرارية 🔍: شخصية بتبدّل وضعية بتوقيتين مش متداخلين ما تتقالش مكررة، واتنين بنفس الاسم باينين مع بعض يتقالوا، واختيار بيودي لمشهد اتمسح يبان؟ (١٤) 🎥 حرّك شخصية بكي فريم ودوّس «لقطة قريبة» وشغّل — الكاميرا فضلت معاها لآخر المشهد؟ واخفيها أو أخّر ظهورها مع «متابعة الشخصية» — الكاميرا ما زوّمتش على مكان فاضي؟ (١٥) 💬 كبّر/صغّر متكلم وحط واحد فوق عند الحافة واعمل حوار — الفقاعة على قده وذيلها واصل له؟ (١٦) 🌧️ بدّل مطر/تلج/رياح في نفس المشهد — الهوا ماشي في اتجاه واحد وورق الريح واصل لتحت؟ وحط الساعة ٦ الفجر و٦ المغرب ونص الليل — الشمس على الأفق والظل على قد علوها/علو القمر؟ (١٧) 🖼️ اعمل غلاف بعنوان طويل ومشهد شخصيته بتظهر آخره — العنوان جوه الكادر والنسخ التلاتة لحظات مختلفة مرتبة؟ (١٨) دوّر في القوالب «بالون» و«الألوان» و«وردة» و«زواج» و«ماما» و«طفل» — بالون بيجيب حفلة عيد الميلاد بس، والألوان درسها بس، والباقي بيتلاقى؟ (١٩) 🎛️ اعمل كي فريم بنعومة «مطاطي» و«ثبات» و«قفزة فورية» وشوف معاينة المنحنى واصلة لآخرها والدرجة حادة، وافتح محرر المنحنى وجرّب «نطة لورا وقدام» وحرّك منزلق القوة لآخره ودوّس Escape — منحنىك رجع زي ما كان؟ وجرّب «تسريع قوي/تباطؤ قوي» في مقطع ولفّ ذهاب وعودة. (٢٠) 📤 مشروع واتساب ٥٩٫٩ث واختار بريسيت واتساب — تحذير السقف بيحسب ذيل الصدى؟ وGIF نص ثانية ٥ فريم/ث وGIF ١٠ث ١٥/٢٠ فريم/ث بـ٦٤ لون — مدة اللعب على قد المقطع والملف أصغر وبيفتح؟ (٢١) ↩️ عدّل وبعدين تراجع وإعادة، ودوس شريحة مفعّلة أصلًا (انتقال/خلفية) وبعدين إعادة — الإعادة لسه عايشة والتراجع ما بيضيعش في خطوة فاضية؟ وفي مشروع كبير اعمل تعديلات كتير وتراجع ورا بعض — العمق أطول؟ واسترجع نسخة سابقة واحفظ نسخة دلوقتي — مفيش نسختين زي بعض في القائمة؟ (٢٢) 🌊 بدّل انتقال مشهد تاني ودوس «▶️ عاين الانتقال» — شفته من آخر اللي قبله؟ و«طبّق الانتقال على كل المشاهد» غيّر الكل والتراجع رجّعهم؟ وجرّب مسح وانزلاق في مشهد قصير — المسح بيكشف من اليمين والحركة ناعمة بلا قفزة؟ وصدّر بعد مشهد شخصيته بتخرج — الانتقال بدأ منها باينة زي المعاينة؟ (٢٣) 🧅 اقفل عنصر في النص وجرّب ⬆️/⬇️ لجاره و⏫/⏬ والسحب ⠿ عبره — موضع المقفول ثابت؟ وانسخ عنصر ورا الكل — النسخة فوقه على طول مش في وش الكل؟ وحدّد متكلم له فقاعة ودوّس ⏫ — الفقاعة فضلت فوقه؟ وحط عناصر فوق وتحت في الشاشة ودوّس «🧅 رتّب بالعمق» — اللي تحت بقى قدام وسطر حالة الترتيب قال مواضع المحددين؟ (٢٤) ♿ بالكيبورد: Tab لبطاقة المشهد المحدد وبعدين لأزرارها (نسخ/مسح/نقل) وEnter — الزر بيتنفذ مش المشهد بيتحدد تاني؟ وفعّل «🧘 حركة هادية» من ⚙️ وشغّل مشهد كاميرته «خطف» وطقسه مطر — الكاميرا ناعمة والمطر أخف في المعاينة، وصدّر — الملف زي ما صممته بالخطف والمطر الكامل؟ وسطر «حالة الوصول» في الإعدادات بيقول خطك وتباينك وحركتك ويدك الواحدة؟ (٢٥) 🛡️ استورد ملف فيه قمامة كتير قبل شغلك واسم بيبدأ بعلامات اتجاه — بيفتح من غير تجميد والاسم الحقيقي باين، ومعاينة الاستيراد فيها سطر «فحص الصلابة»؟ (٢٦) 🎵 حط صوتك فوق موسيقى شعبية ومؤثر احتفال وأجواء ليل وشغّل وصدّر — الصوت مش واطي زيادة، وسطر «حالة الخلط» في 🎵 بيقول الذروة والتوطية قبل ما تشغّل؟ (٢٧) 📺 اعمل مسلسل ٣ حلقات ودوّر على حلقة واحدة منهم في المشاريع — بطاقة المسلسل لسه بتقول ٣ حلقات والمدة الكلية وسطر «حالة المسلسل» بيقول آخرها والجاية ومفيش ناقص ولا مكرر؟ واعمل نسخة من حلقة برقم مكرر — العدّ والمدة ما اتضخّموش والتحذير سمّى الرقم؟ (٢٨) 📒 اعمل دفتر رسوم ٤ فريمات واقف على فريم في النص وشغّل المعاينة — الدفتر بيلف ولا متجمد على فريم التحرير؟ وصدّر وقارن. واعمل دفتر ٢٤ فريم بسرعة ١ في مشهد ٥ ثواني — سطر حالة الدفتر نبّهك إن آخر فريمات مش هتبان؟ وسيب فريم فاضي — الشريط علّمه ○ والحالة سمّته؟ (٢٩) 🔀 اعمل اختيار بزرين شبه بعض بتشكيل أو همزة أو ترقيم (يروح!/يروح؟) أو نصين بيختلفوا بعد ٤٠ حرف — بيترفضوا برسالة بتقول شبه بعض؟ وامسح مشهد اختيار بيودي له — التنبيه سمّى الاختيار اللي اتلغى/نقص؟ وابحث واستبدل كلمة تخلي زرين زي بعض — التحذير ظهر؟ وشوف سطر «🌿 فروع المشروع» تحت محرر الاختيار بيعدّ مشاهد الاختيار والأزرار والرجوع وزي «كمّل عادي»؟ (٣٠) 🎤 قول «احفظ وصدّر» و«المشهد العشرين» و«المشهد قبل الأخير» و«روح للصوت» — اتنفذوا؟ وقول «متكتمش الصوت» و«ما تعملش مشهد جديد» و«وقف؟» — النفي ما نفّذش حاجة والترقيم ما كسرش الوقف؟ (٣١) 🔎 غيّر اسم بطل فيه تشكيل أو همزة من بحث واستبدال — اتبدّل في الكابشن والنطق والأسماء من غير ما يقصّ اسم شبهه (نورة)، ودوس «✍️ صلّح إملاء المشروع» على كابشن فيه «المدرسه» — اتصلّحت والتراجع رجّعها؟ (٣٢) ⏱️ اعمل كابشن طويل في مشهد ثانيتين — الجاهزية سمّت المشهد؟ ودوس «⏱️ ظبط إيقاع المشاهد» — المشهد طال والكابشن بقى يتلحق يقرأ والتراجع رجّع المدة؟ (٣٣) 📜 اعمل قالب «حلقة من الأرشيف» وشوف جاهزية التصدير — بند الإيقاع أخضر من غير ما تدوس ظبط؟ ومشهد الخط الزمني مدته على قد نطقه والكابشن بيتلحق يقرأ؟ وجرّب شاشة نهاية إنستجرام/فيسبوك — الدعوة على قد المنصة مش «اشترك وفعّل الجرس»؟ (٣٤) 🔀 اعمل اختيار ودوّس «➕ اختيار زيادة» مرتين — بقى ٤ أزرار بتتحرر كلها بنصها وهدفها، و«➖ شيل آخر اختيار» بينقص من غير ما يمسح الاختيار كله؟ ودوّر «منارة» و«نضارة» في العناصر — بيتلاقوا ورسمهم باين، والبيانو في قالب «في البيت» بيانو بس من غير فيل فوقه؟ (٣٥) 🎭 جرّب غمزة/حب/تفكير وابتسامة على شخصية واقفة ونايمة وبتتكلم من غير تسجيل — الابتسامة باينة غير التلقائي، ووش النايم بتعبير صريح صاحي من غير Zzz، وبق الكلام بيتحرك مع ابتسامة/حزن/غضب؟ (٣٦) 🎬 حدّد ستيكر أو شخصية ومن 🎯 جرّب دخول «نطة» وخروج «تلاشي» — بيبانوا في أول/آخر نافذة ظهوره، ونص «كتابة حرف حرف» بيبدأ مع ظهوره وبيخلص جوه نافذته؟ (٣٧) 🎨 اعمل شخصية بتغمز ووضعية دراع مرفوعة واحفظ تنسيقها وطبّقه على شخصية تانية — الغمزة والوضعية وصلوا؟ وانسخ تنسيق نص والصقه على شخصية بترقص — فضلت بترقص؟ واقفل شفافية عنصر والصق عليه تنسيق دخوله تلاشي — دخوله ما اتغيّرش؟ (٣٨) 🔀 اعمل اختيار ٤ أزرار وامسح التاني بـ🗑️ جنبه — التالت والرابع فضلوا بنصهم وهدفهم؟ ودوّر «فنار» و«نار» في العناصر — فنار منارة بس ونار من غير منارة؟ وخلّي قطة وروبوت يغمزوا ويحبوا — رمز الغمزة والقلوب باين عليهم زي البشري؟ (٣٩) 🌈 اعمل عنوان عريض من كذا كلمة ودوّس «∩ قوس لفوق» وحطه في فقاعة أو على خلفية غامقة — الكلمات على منحنى حقيقي وجوه الفقاعة من غير ما تطلع براها؟ واعمل نص مقوّس سطرين — السطرين مش راكبين على بعض؟ وجرّب القوس على كلمة واحدة — التلميح بيقولك إنه محتاج كلمة تانية؟ (٤٠) 🪞 فعّل الانعكاس على نص ٣ سطور وصورة عريضة وشخصية مايلة ٣٠° وجرّب شرائح «💧 مية/🪞 مراية/✨ لمعة أرض» — الانعكاس لازق في قاع كل عنصر ومحوره أفقي تحت رجليه مش مرمي للجهة التانية؟ (٤١) 🍮 شغّل المطاطية على كرة ارتداد وعنصر ساكن وجرّب شرائح خفيفة/متوسطة/قوية، وحرّك شخصية شمال بكي فريم وسيبها واقفة — الكرة لازقة في الأرض والساكن ثابت ووشها ما بيرجعش يمين لوحده؟ (٤٢) 🌑 اعمل كرة ارتداد وشخصية بتقفز ونص ٣ سطور وصورة عريضة وفعّل الظل الأرضي وجرّب شرائح تماس/طويل/ناعم — الظل قاعد على الأرض في قاع كل عنصر وبيصغر ويبهت والعنصر طاير، ومش طافي معاه ولا راكب جوه النص؟ (٤٣) 💨 شغّل ضبابية الحركة على عنصر سريع وعنصر بيدور في مكانه وشخصية بتظهر متأخر وجرّب شرائح أثر خفيف/متوسط/قوي — الأثر متصل ورا السريع مش نسخ منفصلة، وباين حوالين اللي بيدور، ومش ظاهر قبل ما الشخصية تظهر؟ (٤٤) 🎨 اعمل مشروع عمودي ٩:١٦ وفعّل فينييت ١٠٠٪ وتدرّج سينمائي وجرّب قوة التدرّج خفيف/قوي وفينييت المشروع — الحواف والأركان الأربعة بتغمق زي بعض، والمشاهد الوارثة بتتغيّر مع فينييت المشروع مرة واحدة؟ (٤٥) 🏔️ شغّل البارالاكس بعمق قوي وبان رأسي لأقصاه وزوم ٢٫٥، وجرّب «🎥 بورتريه» من غير كاميرا — المقدمة (أسطح/شجر) لازقة في قاع الكادر ما بتطفوش، وحواف الخلفية المموّهة مفيهاش شريط شفاف، وتمويه مقدمة على خلفية أوضة بيقولك إنه ميت؟ (٤٦) 🎭 جرّب أسلوب المشهد الاتنين وعشرين (ستوب موشن على threes ٨/ث + مرسوم بالإيد/طباشير رمادي/لو بولي/فوكسل خشن/ديوراما بفينييت تركيز) وشغّل وصدّر قصير — الإيقاع والشكل في الملف زي المعاينة والكابشن نضيف، والضعيف معاينته إيقاع بس، واسم الأسلوب باين على كارت المشهد، والانتقال بين مشهدين بأسلوبين ما بيقطّعش؟ (٤٧) 🔍 دوّر «ونار» و«نار» و«فنار» و«ومنارة» في العناصر — ونار ونار من غير منارة، وفنار ومنارة بيجيبوها؟ (٤٨) 🪞 فعّل انعكاس مية ومراية ولمعة على شخصية ونص — الانعكاس بيتلاشى لتحت تدريجيًا مش بيقطع فجأة، والمراية أطول تلاشيًا من اللمعة؟ (٤٩) 🎭 فعّل أسلوب مشهد وجرّب قوة الأسلوب خفيف وقوي — التشبع والحبيبات والاهتزاز بيخفوا ويقووا، والإيقاع بيخف ويقوى من (٦٩)، والمتوسط هو الأصلي؟ (٥٠) 🎨 خلّي قوة تدرّج المشروع قوي ومشهد بلا قوة خاصة ومشهد خفيف — الأول يقوى مع المشروع والتاني يفضل خفيف، والمتوسط يرجّع الأصلي؟ (٥١) 🏔️ شغّل بارالاكس مشهدين وخلّي عمق المشروع قوي وواحد فيهم خفيف — الوارث يقوى والتاني يفضل خفيف؟ (٥٢) 🎭 اعمل ٣ مشاهد بأسلوبين مختلفين ودوس «طبّق الأسلوب على كل المشاهد» — الكل بقى زي الحالي بقوته، ودوسة تانية ما بتاكلش تراجع؟ (٥٣) 💬 فعّل خلفية الكابشن وجرّب خفيفة وغامقة على خلفية فاتحة — الكلام لسه مقروء والخلفية على قد اختيارك في المعاينة والتصدير؟ (٥٤) 🎭 راجع دفعة ٢٦٥–٢٧٢ كوحدة: بحث ونار، تلاشي الانعكاس، قوة الأسلوب وتطبيقه على الكل، قوة تدرّج وعمق المشروع، وخلفية الكابشن — واسم الأسلوب بقوته باين على كارت المشهد، وبكده دفعة ٢٦٥–٢٧٢ قفلت (٥٥) 💬 ظبط ستايل كابشن مشهد (كبير/آمن/كاريوكي/خلفية غامقة) وضيف مشهد جديد — الستايل وارث زي الأسلوب والطقس، وتعديله في الجديد ما يغيّرش القديم؟ وده فتح دفعة ٢٧٣–٢٨٠ (٥٦) غيّر ستايل كابشن مشهد ودوس «طبّق ستايل الكابشن على كل المشاهد» — الكل بقى زيه، ودوسة تانية بتقول نفس الستايل من غير تراجع يضيع؟ (٥٧) ظبط مؤثرات مشهد (كونفيتي/ألعاب نارية وكثافتها) وضيف مشهد جديد — المؤثرات وارثة زي الطقس والكابشن، وتعديلها في الجديد ما يغيّرش القديم؟ (٥٨) غيّر مؤثرات مشهد وكثافتها ودوس «طبّق المؤثرات على كل المشاهد» — الكل بقى زيه، ودوسة تانية بتقول نفس المؤثرات من غير تراجع يضيع؟ (٥٩) ظبط انتقال مشهد (مسح/بدون) وضيف مشهد جديد — الانتقال وارث زي المؤثرات والكابشن؟ (٦٠) ظبط كاميرا مشهد (زوم/بان/خطف ومتابعة واهتزاز) وضيف مشهد جديد — الزوم والبان والحركة وارثين والمتابعة والاهتزاز مصفّرين؟ (٦١) غيّر كاميرا مشهد ودوس «طبّق الكاميرا على كل المشاهد» — الكل بقى زيه ومتابعة واهتزاز كل مشهد فضلوا زي ما هما، ودوسة تانية بتقول نفس الكاميرا الآمنة من غير تراجع يضيع؟ (٦٢) من تبويب 🎞️ المشهد نفسه دوس «طبّق المؤثرات على كل المشاهد» و«طبّق الكاميرا على كل المشاهد» — بيشتغلوا من مكانهم والكل بقى زي الحالي؟ وكده دفعة ٢٧٣–٢٨٠ قفلت (٦٣) حط موسيقى على مشهد وضيف مشهد جديد — الموسيقى وارثة بمستواها وقصّها زي الكاميرا والمؤثرات، وصوت المشهد القديم ما اتنسخش، وشغّل عبر الحد — الموسيقى كمّلت من غير ما تقطع أو ترجع من الأول؟ وده فتح دفعة ٢٨١–٢٨٨ (٦٤) من 🎵 غيّر موسيقى مشهد ودوس «طبّق الموسيقى على كل المشاهد» — الكل بقى زيه بمستواها وقصّها وصوت كل مشهد فضل زي ما هو، ودوسة تانية بتقول نفس الموسيقى من غير تراجع يضيع؟ (٦٥) ظبط مدة مشهد ٣ ثواني وضيف مشهد جديد — مدة المشهد الجديد وارثة ٣ ثواني زي اللي قبله مش ٥ افتراضية، وتعديل مدته ما يغيّرش القديم؟ (٦٦) 🪞 فعّل انعكاس مية ومراية ولمعة على شخصية كبيرة وقرّب منها — التلاشي لتحت ناعم من غير خطوط فاصلة ولا خط لامع عند حدود الشرائح؟ (٦٧) 🎭 فعّل أسلوب سيل أو كوميك وجرّب قوة الأسلوب خفيف وقوي — درجات الظل والنور والكونتور بعرضه وحساسيته بيخفوا ويقووا مع القوة، والمتوسط زي الأصلي؟ (٦٨) 🎭 جرّب لو بولي وبكسل وكوميك وديوراما وسينمائي خفيف وقوي — التكميم وحجم البكسل ونقطة الكوميك وفينييت الديوراما والدفء بيخفوا ويقووا مع القوة، والمتوسط زي الأصلي؟ (٦٩) 🎭 جرّب ريزوغراف خفيف وقوي — خلط الوردي والكوبالت بيخف ويقوى، وإيقاع الأسلوب نفسه بيخف أنعم ويقوى أقطع مع القوة، والخلفية فضلت ناعمة، والمتوسط زي الأصلي؟ (٧٠) 🎵 راجع دفعة ٢٨١–٢٨٨ كوحدة: موسيقى ومدة وارثين للمشهد الجديد، و«طبّق الموسيقى على كل المشاهد» من 🎵، وتلاشي الانعكاس الناعم، وقوة الأسلوب بقياساتها كلها خفيف وقوي والمتوسط الأصلي — وبكده دفعة ٢٨١–٢٨٨ قفلت؟",
   ok:"السباحة والرفرفة طبيعيين والمصدّر زي المعاينة وMP4 متزامن في واتساب وقرار q72 واضح، ودفعات ١٢١–١٢٧ و١٣٧–١٤٤ و١٤٥–١٥٢ سليمة لو كل اللي فوق حصل زي ما هو مكتوب، ودفعة ١٥٣–١٦٠ سليمة لو التنسيق ملوّنش فرو ولا معدن، وحركة اللف كملت بعد أول ◆، وفقاعات القصة على أصحابها، والنطق الآلي سكت قدام صوتك، والبحث المصري لقّى، واللصق الطويل ماجمّدش، ودفعة ١٦١–١٦٨ سليمة لو الفرو لون واحد والشكل المحفوظ مبيزقّش، والمخبوزة عاشت لآخر نافذتها في الملف، ومتكلمان بقوا مشهدين وكابشنهم خلص مع النطق، ونبض أغنيتك ثابت عبر المشاهد، والبحث فهم «الـ» والحشو، والوصف سمع حوار الكابشن، واللصق والكود المكسور عدّوا برسالة واضحة، ودفعة ١٦٩–١٧٥ سليمة لو ⭐ القالب طلّعته فوق و✓ الشكل المطبّق باينة، وحركة اللف رجوعها زي ما كان بعد أول ◆ و«خروج لفوق» شغال، وحوار ماركداون/«ماما قالت» فقاعاته على أصحابها، وصدى كهف على صوتك الأساسي مسموع في المعاينة والملف وذيله مش مقصوص، وترتيب الطبقة بـCtrl+سهم وسهم عند الحافة مبياكلش التراجع، و«📜 نص» بيقفز لمشهده، واستيراد SRT من ملفاتك وزّع الكابشن على المشاهد، ودفعة ١٧٧–١٨٤ سليمة لو فرو القطة لون واحد في الستايلين و✏️ الشكل ونقطه شغالين، وذيل الكهف كامل في الملف وتقديره على مدته وGIF من مكان تشغيلك، وحوار بلا نقطتين وبنقطتين لمتكلمين اتقسم على أصحابه، والبحر مكمل بين المشاهد والشعبي نضيف في الملف وتحذير التسجيل الطويل ظهر، والبحث العام لقّى وشريحة ⭐ شغالة والتراجع بعد حذف مشهد قبل الحالي رجّعك لمشهدك، ووضع الضعيف و🧹 حرّروا الذاكرة والجولة قافلة اللي وراها، والاستيراد الكبير عدّى من غير تجميد وحجمه كان باين قبل الفتح، ودفعة ١٩٣–٢٠٠ سليمة لو الانزلاق من تحت كمل في المشهد القصير، وتحرير اللف عدّل النقطة الباينة والمرآة عكست المسار، والمقفول ثابت قدام ⏫/⏬، وإزاحة الكابشن وقفت عند الطرف، وتحذير صحة المسلسل باين واستيراد الحلقة المحذوفة رجّعها لرقمها، وإكسسوارات الحيوانات وأشكال الروبوت/المومياء باينة، والحوار المخفي غايب من الستوري بورد والسكربت والترجمة واسم المتكلم في السكربت وفقاعات بس وصلت SRT، ودفعة ٢٠١–٢٠٨ سليمة لو البحث والحركة النسبية والسولو والطقس على الكل شغالين، والمخفي مش محسوب في أي سطح، والملقّن مقسّم، والجاهزية مسمّية المشهد الفاضي برقمه والهوك المتأخر ناقص، ودفعة ٢٠٩–٢١٦ سليمة لو الصور الثابتة من لحظات باينة جوه الكاميرا، وراديو وقلعة وبيانو بيتلاقوا ومرسومين، والعنصري غايب من الملف وصورة المستخدم حاضرة.",
   bad:"صوّر الحركة اللي مش طبيعية، وقول قرار q72، ولو خطوة دفعة وقفت قول رقمها وصوّر النتيجة."}];
 function checklistProgress(done){
@@ -5849,8 +5785,10 @@ function reflectPlan254(el,s,W,H,ar,scale){
     ?el.reflectMode:"water";
   return{dy:cl156(dy,-0.2,1.6),mode:mode,
     squash:mode==="mirror"?1:mode==="gloss"?0.32:g.squash,
-    fade266:mode==="mirror"?[1,.85,.68,.5,.32]
-      :mode==="gloss"?[1,.6,.35,.15]:[1,.78,.56,.36,.18]};}/*٢٦٦: تلاشي متدرج*/
+    fade266:fade284(mode)};}
+function fade284(m){var e=m==="mirror"?.32:m==="gloss"?.15:.18,
+  n=m==="gloss"?9:12,a=[],i;
+  for(i=0;i<n;i++)a.push(1-(1-e)*i/(n-1));return a;}
 function squashAnchor255(el,s,W,H,tr){
   if(!el||!tr||!iF170(tr.sy)||tr.sy===1)return 0;
   var ar=null;
@@ -5947,12 +5885,10 @@ function installHintHTML(canPrompt){
     +"بس مش بيخزّن نسخة أوفلاين لوحده؛ التطبيق نفسه مش بيطلب أي حاجة من النت، فهو شغال أوفلاين طول ما الملف/الصفحة مفتوحين. "
     +"ومشاريعك محفوظة في متصفح الجهاز ده بالذات — لو غيّرت المتصفح أو اللينك، انقلها بملف JSON من 📤 تصدير.</div>";}
 
-/*== جلسة ١١:*/
 var VOICE_FXS=[{id:"none",n:"🎙️ صوتي الطبيعي"},{id:"robot",n:"🤖 روبوت"},
  {id:"child",n:"🧒 طفل"},{id:"giant",n:"🦖 عملاق"},{id:"echo",n:"🏔️ صدى"}];
 function normVoiceFx(id){
   return VOICE_FXS.some(x=>{return x.id===id})?id:"none";}
-/* مواصفة المؤثر:*/
 function voiceFxSpec(id){
   if(id==="robot")return{rate:1,ring:52,echoDelay:0,echoFb:0,echoWet:0,
     filterType:"bandpass",filterFreq:1400,filterQ:0.7,makeup:1.7};
@@ -5966,20 +5902,16 @@ function voiceFxSpec(id){
     filterType:"",filterFreq:0,filterQ:0,makeup:1};}
 function voiceRateOf(audio){
   return voiceFxSpec(audio?audio.voiceFx:"none").rate;}
-/* خفض الموسيقى*/
 function elemVol90(vol,routed){
   if(muted190&&!(typeof exporting!=="undefined"&&exporting))return 0;
   return routed?1:cf141(vol,1,0,1);}
-/* تعويض المؤثر*/
 function chainGain90(vol,spec){
   spec=spec||{};
   return cf141(vol,1,0,1.5)*(spec.ring?1:fin(spec.makeup,1));}
-/* قمة المؤثر*/
 function fxPeak90(spec){
   spec=spec||{};
   var echo=spec.echoWet?spec.echoWet/(1-c148(spec.echoFb,0.85)):0;
   return fin(spec.makeup,1)*(1+echo);}
-/* ذيل صدى/ريفيرب*/
 function clipTail90(clip){
   if(!clip)return 0;
   return n156(reverbSpec(normReverb(clip.reverb)).dur,2.2)
@@ -5991,7 +5923,6 @@ function voiceTail172(audio){
 function clipTailKeep90(end,tail,local){
   return f148(tail)>0&&f148(local)>=f148(end)
     &&f148(local)<f148(end)+f148(tail);}
-/* سرعة نطق آلي*/
 function ttsRate90(text,dur){
   var est=sr144(text||"").replace(/[ً-ٰٟـ]/g,"").length/12.5;
   var need=est/m156(0.5,fin(dur,5));
@@ -6004,13 +5935,11 @@ function ttsFit106(text,dur){
     need:r148(est/1.6),fits:est/rate<=d+0.05};}
 function ttsCaps164(text,dur){var d=cf141(dur,5,0.5,30),f=ttsFit106(text,d);
   return captionSegments84(text,f.fits?n156(d,m156(1,f.est+0.4)):d);}
-/*خفض موسيقى*/
 function ttsDuck115(audio,local,dur){
   if(!audio||!(dur>0)||audio.duck===false)return 1;
   var t=(isS167(audio.ttsText))?tr144(audio.ttsText):"";
   if(!t||ph189(t)||anyAudibleVoice90(audio))return 1; /*١٥٦: مقاطع حوار =*/
   return f148(local)<ttsFit106(t,dur).est?0.35:1;}
-/*قفزة لنص*/
 function ttsSkip115(text,local,dur){
   var t=tt199(text||"");
   if(!t||!(f148(local)>0.4))return t;
@@ -6019,7 +5948,6 @@ function ttsSkip115(text,local,dur){
   if(i>=t.length)return "";
   var sp=io144(t," ",i);
   return sp<0?"":tr144(t.slice(sp+1));}
-/* رسالة خطأ مايك*/
 function recWarn180(elapsed,room){
   var over=f148(elapsed)-f148(room);
   return over>0.3?" ⚠️ التسجيل أطول من المشهد بـ"+f144(over)
@@ -6032,7 +5960,6 @@ function micErr106(name){
   if(name==="NotAllowedError"||name==="SecurityError")
     return "محتاج إذن المايك عشان تسجل 🎙️ فعّله من إعدادات المتصفح للموقع ده";
   return "التسجيل مبدأش 🎙️ جرّب تاني أو ارفع ملف صوت";}
-/*سعة الكلام*/
 function voiceDuckAmp90(audio,t){
   if(!audio)return null;
   var best=null;
@@ -6061,7 +5988,6 @@ function duckFactorAt(audio,local,ttsDur){
     if(a!=null&&(amp==null||a>amp))amp=a;});
   var f=(amp==null)?1:cl156(1-0.68*c148(amp*1.15,1),0.3,1);
   return n156(f,ttsDuck115(audio,local,ttsDur));}
-/* علامات المؤثرات*/
 function sfxMarkPct(at,dur){
   return cl156(f148(at)/m156(0.01,fin(dur,1)),0,1)*100;}
 function sfxAtFromPct(pct,dur){
@@ -6082,7 +6008,6 @@ function drumHitAt(pattern,step){
   if(!pattern||!isS167(pattern)||!pattern.length)return null;
   var c=pattern[((rf199(step,0)%pattern.length)+pattern.length)%pattern.length];
   return (c==="D"||c==="T")?c:null;}
-/* بحث عربي متسامح:*/
 function normSearch(str){
   return lc144(sr144(str==null?"":str))
     .replace(/[٠-٩۰-۹]/g,(d)=>{return "٠١٢٣٤٥٦٧٨٩".indexOf(d)>=0
@@ -6170,7 +6095,6 @@ function favClean225(list){var all={};
   [["char",CHARS],["prop",PROPS],["bg",BGS]].forEach(p=>{
     ar180(p[1]).forEach(it=>{if(it)all[p[0]+":"+it.id]=1;});});
   return normFavs(list).filter(k=>all[k]);}
-/* حزم المحتوى: كل*/
 var PACKS=[{id:"all",n:"الكل",em:"🧩"},{id:"fav",n:"مفضلتي",em:"⭐"},
   {id:"egypt",n:"مصر الفرعونية",em:"🏺"},{id:"space",n:"الفضاء",em:"🚀"},
   {id:"sea",n:"تحت البحر",em:"🐠"},{id:"season",n:"رمضان والعيد",em:"🌙"},
@@ -6197,7 +6121,6 @@ function packOfItem(type,id){
 function packName(pack){
   for(var i=0;i<PACKS.length;i++)if(PACKS[i].id===pack)return PACKS[i].n;
   return "";}
-/* فلترة كتالوج:*/
 function catalogFilter(list,type,pack,query,favs){
   var valid=PACKS.some(p=>{return p.id===pack;})?pack:"all";
   var favSet={};(ar180(favs)).forEach((k,i)=>{favSet[k]=i+1;});
@@ -6220,7 +6143,6 @@ function packCounts(list,type,favs){
     out.all++;out[packOfItem(type,it.id)]++;
     if(io144((ar180(favs)),type+":"+it.id)>=0)out.fav++;});
   return out;}
-/* ألوان أخيرة: آخر*/
 function normRecentColors(arr){
   var out=[],seen={};
   sl144(ar180(arr),500).forEach(c=>{
@@ -6232,7 +6154,6 @@ function pushRecentColor(list,color){
   if(!isS167(color)||!/^#[0-9a-f]{6}$/i.test(color))
     return normRecentColors(list);
   return normRecentColors([color].concat(normRecentColors(list)));}
-/* بحث واستبدال حرفي*/
 function fr245(text,find,spell){
   var t=sr144(text==null?"":text);
   function fold(v,full){var out="",map=[];
@@ -6326,7 +6247,6 @@ function findReplaceProject(scenes,find,repl,out186){
       if(out186&&cut143(full,1e9).length>(f.max||500))out186.trunc++;
       if(nv!==t){n+=pos.length;f.set(nv);}}});
   return n;}
-/* تنبيهات إملائية*/
 var SPELL_FIXES=[["انشاء الله","إن شاء الله"],["إنشاء الله","إن شاء الله"],
  ["انشالله","إن شاء الله"],["ان شاءالله","إن شاء الله"],
  ["ماشاء الله","ما شاء الله"],["الحمدلله","الحمد لله"],["يارب","يا رب"],
@@ -6376,7 +6296,6 @@ function spellProject245(proj){
   return n;}
 function pasteStep100(n){var k=((m156(1,rf199(n,1))-1)%6+1)*4;
   return{dx:k,dy:k};}
-/* نسخ مجموعة عناصر*/
 function cloneElementsForPaste(els,dx,dy,opts){
   var list=(els||[]).filter(Boolean),counts={},gmap={};
   list.forEach(el=>{
@@ -6389,13 +6308,11 @@ function cloneElementsForPaste(els,dx,dy,opts){
       if(!gmap[el.groupId])gmap[el.groupId]=uid();
       cp.groupId=gmap[el.groupId];}
     return cp;});
-  /* المتكلم اتنسخ مع*/
   var keepExt=!!(opts&&opts.keepExternalRefs);
   copies.forEach(cp=>{
     if(cp.followId)cp.followId=idMap[cp.followId]||(keepExt?cp.followId:null);
     if(cp.lookId)cp.lookId=idMap[cp.lookId]||(keepExt?cp.lookId:null);});
   return copies;}
-/* نسخ تحديد بشجرة*/
 function cloneSelectionForPaste(els,groups,dx,dy,opts){
   var copies=cloneElementsForPaste(els,dx,dy,opts);
   var src=(els||[]).filter(Boolean);
@@ -6403,7 +6320,6 @@ function cloneSelectionForPaste(els,groups,dx,dy,opts){
   var byId=idSet();
   (ar180(groups)).forEach(g=>{
     if(g&&g.id)byId[g.id]=g;});
-  /* اجمع كل عقد*/
   var needed=idSet();
   src.forEach(el=>{
     var cur=el.groupId,guard=0;
@@ -6419,12 +6335,9 @@ function cloneSelectionForPaste(els,groups,dx,dy,opts){
     cp.groupId=(og&&gmap[og])?gmap[og]:cp.groupId;});
   newGroups=normalizeGroups(newGroups,copies);
   return{elements:copies,groups:newGroups};}
-/* == جلسة ١٢: ضغط*/
-/* ضغط LZW بأسلوب GIF*/
 function lzwEncodeBytes(symbols,bits234){
   bits234=cr199(fin(bits234,8),2,8); /*٢٣٤: بتّات*/
   var clear234=1<<bits234,eoi234=clear234+1,mask234=clear234-1;
-  /* ١٠٣: نفس صيغة LZW،*/
   var out=new Uint8Array(m156(1024,(symbols?symbols.length:0)>>1)),o=0,bitBuf=0,bitCnt=0;
   function emit(code,width){bitBuf|=code<<bitCnt;bitCnt+=width;
     while(bitCnt>=8){if(o>=out.length){var n=new Uint8Array(out.length*2);n.set(out);out=n;}
@@ -6446,7 +6359,6 @@ function lzwEncodeBytes(symbols,bits234){
   return out.subarray(0,o);}
 function lzwDecodeBytes(bytes){
   if(!bytes)return null;
-  /* ١٠٣: جدول*/
   var pos=0,bitBuf=0,bitCnt=0;
   function read(width){
     while(bitCnt<width){if(pos>=bytes.length)return -1;
@@ -6490,7 +6402,6 @@ function utf8Encode(str){
   return out.subarray(0,o);}
 function utf8Decode(bytes){
   if(!bytes)return null;
-  /*تجميع وحدات*/
   var parts=[],units=[],i=0;
   function pushUnit(u){units.push(u);
     if(units.length>=8192){
@@ -6548,7 +6459,6 @@ function b64Decode(str){
     if(pad<2)out[o++]=(n>>8)&255;
     if(pad<1)out[o++]=n&255;}
   return out.subarray(0,o);}
-/*ضغط نص*/
 function lzCompressStr(str){
   return "LZ1:"+b64Encode(lzwEncodeBytes(utf8Encode(str)));}
 function lzDecompressStr(str){
@@ -6561,7 +6471,6 @@ function lzDecompressStr(str){
 function packStored(json){return packStored95(json,false);}
 function packStored95(json,force){
   if(!isS167(json)||json.length<200)return json;
-  /*مشروع*/
   if(!force&&fn171(packWorth95)&&!packWorth95(json))
     return json;
   var c=lzCompressStr(json);
@@ -6576,7 +6485,6 @@ function fnv1aHex(str){
   var h=0x811c9dc5,s=sr144(str==null?"":str);
   for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}
   return ("0000000"+(h>>>0).toString(16)).slice(-8);}
-/* كود مشاركة*/
 function shareCodeForProject(p){
   var raw=safeStringify(p||{});
   var cp=(raw?jp141(raw):null)||{}; /* مرجع دائري/null*/
@@ -6608,7 +6516,6 @@ function parseShareCode151(rawText,d167){
   while((m=re.exec(rawText))&&tried<8){
     tried++;saw=true;
     var target=pi141(m[1],16),h=0x811c9dc5,seg183=re.lastIndex,parts183=[];
-    /*١٥١ البصمة حكم*/
     for(var i=re.lastIndex;i<rawText.length;i++){
       var cc183=rawText.charCodeAt(i);
       if((cc183>=65&&cc183<=90)||(cc183>=97&&cc183<=122)
@@ -6636,7 +6543,6 @@ function parseShareCode151(rawText,d167){
     :"الكود ناقص أو متغيّر — انسخه كامل زي ما هو من غير ما يتنقص منه حروف"};
   if(io144(rawText,"{")>=0)return parseProjectImport(rawText,(d167||0)+1);
   return{ok:false,error:"مش لاقي كود مشروع في النص ده (الكود بيبدأ بـ AS1.)"};}
-/* ترجمة SRT/VTT من*/
 function cleanSub91(t){return sr144(t==null?"":t)
   .replace(/\s*-->\s*/g," ← ").replace(/\s+/g," ").trim();}
 function subtitleCues(scenes){
@@ -7255,7 +7161,6 @@ function arcSag253(total,arcDeg){
   if(arc<0.02||!(total>0))return 0;
   return total/arc*(1-cs148(arc/2));}
 
-/* جلسة 14: فريم-باي-فريم */
 function normalizeFlipFrames(list){
   if(!ia173(list)||!list.length)return[[]];
   var frames=valid175(list,24,ia173);
@@ -7750,7 +7655,6 @@ function splitStoryScenes(text,maxScenes,names){
   raw.split(/\n/).forEach(l=>{
     if(!tr144(l)){if(tr144(cur89.join("")))blocks89.push(cur89.join("\n"));
       cur89=[];return;}
-    /*١٥٥: عنوان ملزوق*/
     var hm155=l.match(/^\s*(?:المشهد|مشهد|الفصل|فصل|الحلقة|حلقة)(?:\s+(?:[0-9٠-٩]+|الأول|الثاني|التاني|الثالث|التالت|الرابع|الخامس|الأخير))?\s*[:：\-–—]\s*(\S.*)$/);
     if(hm155&&tr144(l).length>42){
       if(tr144(cur89.join("")))blocks89.push(cur89.join("\n"));
@@ -8520,7 +8424,6 @@ function captionSegments84(text,dur){
       start:r148(acc),
       end:rnd137(n156(dur-0.1,acc+span)*10)/10};
     acc+=span;return seg;});}
-/*١٥٥: متكلم الشرطة/الضمير*/
 function storySpeakers155(chunks,names){
   var n=(ar180(names)).length,last=-1,turn=0;
   return (chunks||[]).map(ch=>{
@@ -8771,8 +8674,8 @@ var FAQ_ITEMS=[
   a:"🎞️ انتقال «انزلاق من تحت» بيكمل الأربع جهات، وانتقال المشهد القصير بيكمل جوه مدته بدل ما يفضل تلاشي واقف. ◆ تحرير الكي فريم وانت في لفة 🔁 بيعدّل النقطة اللي شايفها، و«🪞 اعكس الحركة» بيعكس النقط والمسار المرسوم ومكان العنصر ووشّه بضغطة. 🧅 العنصر المقفول 🔒 ما بيتحركش في الطبقات، و⏫ للمقدمة/⏬ للخلفية بينقلوا التحديد لوش الكل أو وراه. ✏️ «⏮️ الكل بدري/الكل متأخر ⏭️» بيزحزح كابشن المشهد كله مع بعضه لمزامنة الصوت وبيقف عند طرف المشهد. 📺 الحلقة اللي بعدها بتتحسب من آخر رقم موجود فمفيش رقم مكرر، وكارت المسلسل بيحذّر لو حلقة ناقصة أو رقم مكرر، واستيراد نسخة JSON من حلقة محذوفة بيرجّعها لمسلسلها لو رقمها فاضي (ولو الرقم موجود أو المسلسل مش على جهازك بتتفتح لوحدها وبيتقالك قبل الفتح). 🎨 قبعة الحصان ونضارة البطريق وإكسسوارات الحيوانات شغالة في الفيكتور، والروبوت والمومياء ليهم أشكال جاهزة. 💬 الستوري بورد والسكربت والملقّن بيطبعوا الحوار الباين الحقيقي بس بترتيب كلامه واسم المتكلم في السكربت، ومشهد الاختيار بيبان في الستوري بورد، وترجمة SRT/VTT بتاخد حوار الفقاعات باسم متكلمه لو مفيش كابشن."},
  {q:"إيه جديد دفعة ٢٠١–٢٠٨؟",
   a:"🔍 بحث واستبدال بيعدّي على الأسماء والفقاعات التابعة ومفاتيح المكان، ومقترحات الغلاف فيها لحظات حوار. ◆ الحركة المنسوخة نسبية لمكان الهدف وبتتطبق على كل المحددين، وقالب العنصر بياخد كي فريمه. 🎵 سولو المسار المكتوم شغال وزر «⏭️ بعده» بيرتّب المقاطع، وتقصير المشهد بيظبط الحوار جواه. 🌦️ التلج جوه الشاشة وورق الريح ملوّن و«طبّق الطقس والساعة على كل المشاهد». 🙈 المخفي والشفاف والعنصري «اكتب هنا…» ما بيتحسبوش كلمات ولا طاقم ولا استمرارية ولا منطقة آمنة، وفيه صف عناصر مخفية وخريطة ظهور طاقم. 🎙️ الملقّن بيقسّم الكلام الطويل جمل من غير قصّ. ✅ جاهزية التصدير بتسمّي أرقام المشاهد الفاضية فعلًا (كابشن أو نطق بس مش فاضي، ومخفي بس فاضي) والهوك لازم يبان في أول ٣ ثواني."},
- {q:"إيه جديد دفعة ٢٠٩–٢٨٠؟",
-  a:"🖼️ الغلاف وصور المشاهد والمصغّرات بقوا من لحظة العناصر باينة فيها فعلًا جوه كادر الكاميرا، والمشهد الفاضي أو اللي عناصره بره الشاشة ما بيخدعش الجاهزية. 🔍 بحث العناصر بقى يلاقي راديو وقلعة وبيانو وفيل مرسومين بالكود ومتحركين، وكلمات زي جنينة وسينما وكورة قدم ولاب توب. 🚫 خانات «اكتب هنا…» وصورة بلا مصدر ما بتتحرقش في أي ملف مصدّر، ورسمة أو دفتر فاضي ما بيخدعش الجاهزية ولا الغلاف، والجاهزية بتسمّي الخانات الفاضية بمشاهدها، والتصدير بيستنى صورك من جهازك تتفك قبل ما يبدأ. 🔀 الاختيار التفاعلي: تغيير هدف زر ما بيخلقش اختيار شبح بالهدف القديم ولا بيطرد الاختيار الزيادة، وخريطة تحت المحرر بتورّيك كل زر بيودي لمشهد كام ومين زي «كمّل عادي» ومين بيرجع لورا، والاختيارين بنفس النص أو «اكتب هنا…» بيترفضوا قبل الحفظ برسالة واضحة. 📐 المحاذاة والتوزيع بقوا صادقين: المخفي بره الحساب، المقفول مرساة في المحاذاة وبره التوزيع فالتوزيع متساوي فعلًا على اللي يتحركوا، وحركة الدخول/الخروج بتتحسب من مكان الاستقرار، وسطر «حالة المحاذاة» بيقول مين يتحرك ومين لأ قبل ما تدوس. 🌊 الدخول المتدرج بقى صادق: بيبدأ من أبكر ظهور المحددين وبترتيب قائمة الطبقات اللي شايفها، المخفي والمقفول بره وما بياكلوش خانة، الخطوة بتتضغط على قد المشهد بدل ما آخرهم يتكوم في لحظة واحدة، وسطر «حالة التدرج» بيقول من كام لكام قبل ما تدوس — ودوسة تانية على متدرجين أصلًا ما بتاكلش تراجع. وتقديم/تأخير الظهور الجماعي بيحفظ مدة الظهور وبيقف عند الطرف بدل ما يضغطها. 🧅 شبح المشاهد بقى من أبين لحظة مستقرة: اللي قبله ما بيبقاش فاضي عشان شخصيته خرجت، واللي بعده ما بيبقاش فاضي عشان ظهوره متأخر — واللافتة بتقول رقم المشهد، ولو مفيش شبح (أول/آخر مشهد أو جار فاضي) بتقول ليه. والانتقال بيبدأ من آخر لحظة باينة في اللي قبله بدل لحظة خرجت فيها الشخصية. 🏷️ العلامة المائية أركانها بقت جوه المنطقة الآمنة بدل تحت وصف/أزرار المنصة، نصها الطويل بيصغّر على قد المنطقة، والتصدير الشفاف بيطلع من غيرها، وسطر حالتها في نافذة التصدير بيقول مكانها قبل ما تصدّر. 📌 علامات الصوت بقت جوه المشهد دايمًا فالقفز لها ما بيروحش للمشهد اللي بعده، ونفس العلامة بنفس الاسم والوقت ما بتتكررش، و✏️ بيسمّيها من غير مسح وإعادة، وسطر تحت الموجة بيقول كام علامة والجاية عند كام. 📒 دفتر الرسوم بقى صادق: «➕ فريم بعد ده» بيدخّل الفريم الجديد بعد اللي واقف عليه مش في آخر الدفتر، وشبح 🧅 أول فريم هو آخر فريم عشان اللف يقفل من غير قفزة، والنسخ/المسح ما بيصحّوش الشبح لو قافله، والفريم الفاضي باين ○ في الشريط وسطر حالة الدفتر بيقول الدورة كام ثانية ويسمّي الفاضي اللي هيعمل وميض قبل التصدير. 🔍 بحث العيلة بقى يلاقي ماما وبابا وجدو وأخويا وصاحبي وبيبي وأستاذ وتلميذ، و⭐ مفضلتي الأحدث فيها الأول ومفضلة عنصر اتشال ما بتاكلش مكان. 💬 استيراد الترجمة بقى يقسّم الكيو العابر على المشاهد ويدمج المتزامن ويقصّ المتداخل ويرفض التوقيت المعكوس، والنص الطويل بيتقطع على وقته بدل ما يتقصّ. 🔍 فحص الاستمرارية بقى يفرّق تبديل الوضعية بالتوقيت عن النسخة المكررة وبيسمّي الاختيار اللي بيودي لمشهد مش موجود، ولو الملحوظات فوق ٤٠ بيقول العدد كله. 🎥 لقطات الكاميرا القريبة والمتوسطة والدفع والزوم المفاجئ بقوا يتابعوا الشخصية وهي بتتحرك بدل التثبيت على مكانها الأول، ومتابعة الكاميرا ما بتطاردش شخصية مخفية أو شفافة طول المشهد وبتستنى عند مكان ظهورها قبل ما تظهر. 💬 فقاعة الحوار على قد مقاس متكلمها وذيلها القطري لفوق واصل للمتكلم اللي عند الحافة، و«فوق شمال/يمين» في منتقي الذيل. 🌧️ الهوا بقى في اتجاه واحد في المطر والتلج والرياح وورق الريح بيطير لحد تحت، وظل القمر بيطول عند طلوعه ويقصر ويغمق نص الليل، وشمس الفجر طالعة على الأفق زي الغروب. 🖼️ عنوان الغلاف بيصغّر بالتدريج مع طوله ويفضل جوه الكادر، ونسخ الغلاف لحظات مختلفة فعلًا ومرتبة، ومقترح البوستر مش لحظة فاضية متسمية نص المشهد. 🧩 بحث القوالب بقى من أول الكلمة مش من نصها: «بالون» ما بيجيبش ١٤ قالب و«الألوان» ما بتجيبش الحيوانات، و«زواج» و«ماما» و«طفل» و«حصان» بقوا يتلاقوا. 🎛️ معاينة منحنى النعومة بقت واصلة لآخر مدى المنحنى فالمطاطي و«نطة لورا وقدام» مش مقصوصين، و«ثبات/قفزة فورية» بيترسموا درجة حادة زي الحقيقة، وEscape في محرر المنحنى بيلغي ويرجع منحنىك زي ما كان، وفيه نعومتين جداد «تسريع قوي» و«تباطؤ قوي». 📤 تحذير سقف المنصة بقى بيحسب مدة الملف المصدّر بذيل الصدى مش مدة المشروع بس، وGIF بيظبط الفريمات والتأخير سوا فمدة لعبه على قد المقطع حتى مع قصّ الذاكرة، وGIF بـ٦٤/١٢٨ لون بيترمّز ببتّات على قد ألوانه فملفه أصغر. ↩️ دوسة شريحة مفعّلة أصلًا ما بتاكلش تراجع ولا إعادة، وتراجع المشاريع الكبيرة أعمق بنفس الذاكرة (لقطات مضغوطة)، وحفظ نسخة زي نسخة قديمة بيجدّدها بدل ما يكرّرها، ولقطة الاسترجاع المطابقة لمحفوظك ما بتزعجكش. 🌊 الانتقالات بقت ناعمة بلا قفزة سرعة أول/آخر فريم، والمسح بيكشف من اليمين زي اتجاه القراءة، والتصدير والصورة الثابتة بيبدؤوا من آخر لحظة باينة في اللي قبله زي المعاينة، وفيه «▶️ عاين الانتقال» و«طبّق الانتقال على كل المشاهد» بتراجع واحد. 🧅 الطبقات بقت صادقة: المقفول 🔒 موضعه ثابت ما بيتحركش لما جاره يتبدّل أو الكل يروح للمقدمة أو تسحب عبره، وخطوة ⬆️/⬇️ بتتخطى المخفي فبتتشاف، ونسخ عنصر بيحط النسخة فوقه على طول مش في وش الكل، وفقاعة المتكلم بتسافر معاه وبتفضل فوقه، وفيه «🧅 رتّب بالعمق» (اللي تحت في الشاشة قدام) وسطر حالة ترتيب بيقول مواضع المحددين من كام. ♿ الوصولية اتظبطت: أزرار بطاقة المشهد بتتنفذ بالكيبورد (Enter على نسخ/مسح/نقل ما بقاش بيخطفها تحديد المشهد)، وحالة أي مفتاح تبديل بتتقال لقارئ الشاشة حتى وهو مطفي، و«🧘 حركة هادية» بتهدّي حركة كاميرا الخطف/الاندفاع والطقس في المعاينة بس (التصدير زي التصميم)، وسطر «حالة الوصول» في ⚙️ بيجمع خطك وتباينك وحركتك ويدك الواحدة. 🛡️ الصلابة: قوائم القمامة العملاقة في ملف مستورد ما بتجمّدش الفتح (فحص أول ٤٠٠٠)، وتقرير الإصلاح بيفرّق التالف عن الزيادة وبيسمّي اللي بعد حد الفحص، واسم بيبدأ بعلامات اتجاه ما بيضيعش، ومعاينة الاستيراد فيها سطر فحص صلابة بيقول عدّى نضيف ولا اتصلّح كام حاجة. 🎚️ خلط الصوت بقى صادق: ذروة كل مؤثر وأجواء على قد مكاسبها الفعلية (الليل مش زي البحر والضحكة مش زي الانفجار)، وحد الخلط بيراعي توطية الموسيقى والأجواء تحت صوتك فالمشهد المزدحم مبقاش واطي زيادة، وسطر «حالة الخلط» في 🎵 بيقول الذروة والتوطية قبل التشغيل. 📺 بطاقة المسلسل بقت صادقة: العدّ والمدة من كل الحلقات بأرقام فريدة (مش نتيجة البحث ولا النسخة المكررة)، الناقص بيتعدّ كله حتى لو اللي باين أول ١٢، وسطر «حالة المسلسل» بيجمع آخر حلقة والجاية والناقص والمكرر، واسم الحلقة الجاية بيحتفظ برقمها حتى لو العنوان طويل. 📒 دفتر الرسوم بقى بيلف في المعاينة وانت مشغّل حتى لو واقف على فريم للتحرير (المصدّر زي المعاينة)، والفريم اللي حبره في طبقة مخفية أو بلا نقط بيتحسب فاضي في الشريط ○ والحالة والغلاف، وسطر حالة الدفتر بيحسب لفاته في المشهد وينبّهك لو آخر فريمات مش هتبان لأن ظهوره أقصر من دورته. 🔀 أزرار الاختيار الشبيهة ببعض (تشكيل/همزة/تطويل/ترقيم/أرقام عربية أو اختلاف بعد قصّ ٤٠ حرف) بقت بتترفض قبل الحفظ وبتتسمّى في الاستمرارية والجاهزية، وحذف مشهد اختيار بيودي له بينبّهك بالاختيار اللي اتلغى أو نقص زر، والبحث والاستبدال لو عمل زرين زي بعض بيحذّرك، وسطر «🌿 فروع المشروع» تحت محرر الاختيار بيجمع مشاهد الاختيار والأزرار والرجوع واللي زي «كمّل عادي» والهدف المش موجود. 🎤 الأوامر الصوتية بقت بتفهم أمرين في جملة («احفظ وصدّر» — اللي بيفتح نافذة بيتنفذ آخر واحد)، والمشهد برقمه لحد العشرين والتلاتين بالكلام («المشهد العشرين»/«رقم خمسة»/«قبل الأخير»)، والنفي المصري («متكتمش الصوت»/«ما تعملش مشهد جديد») ما بينفّذش عكسه، والترقيم والتطويل والأرقام الفارسية ما بيكسروش الأمر، و«روح للصوت/للنص/للحركة» بيفتح التبويب. 🔎 بحث واستبدال بقى بيفهم التشكيل والتطويل والهمزة وة/ه وى/ي والأرقام العربية وحدود الكلمة وبادئاتها وضمائرها، فتغيير اسم البطل ما بيقصّش اسم شبهه، وزر «✍️ صلّح إملاء المشروع» بيصلّح الغلطات المعروفة في كل النصوص والكابشن والنطق والأسماء مرة واحدة (المقفول ما بيتلمسش والتراجع بيرجّع الكل). ⏱️ جاهزية التصدير بقت بتسمّي المشاهد اللي كابشنها أو فقاعتها أسرع من القراءة أو صوتها أطول من المشهد، وزر «⏱️ ظبط إيقاع المشاهد» بيطوّل المشهد ويفرد الكابشن المتزاحم من غير ما يقصّر حاجة (اللي فوق ٣٠ ثانية أو مقفول بيبقى متقال إنه لسه سريع). 📜 القوالب الجاهزة بقت بتتولد بإيقاع أخضر: النص اللي باين لآخر المشهد ما بيتحسبش نافذته صفر، والخط الزمني التاريخي بيظبط مدته على قد كابشنه ونطقه، وشاشة النهاية ليها دعوة إنستجرام وفيسبوك جنب يوتيوب وتيك توك. 🎭 تعبيرات الوش زادت غمزة وحب وتفكير، والابتسامة بقت باينة غير التلقائي، والتعبير الصريح بيصحّي وش النايم من غير Zzz، وبق الكلام بيتحرك مع أي تعبير حتى من غير تسجيل. 🎬 والدخول بقى لأي عنصر مش النص بس (٥٦ دخول نطة في القوالب كانوا ميتين)، وفيه خروج تلاشي/انزلاق/تصغير من 🎯، ومدة الدخول/الخروج بتقصر مع النافذة القصيرة، والكتابة حرف حرف بتبدأ مع ظهور النص وبتخلص جوه نافذته. 🎨 والتنسيق المحفوظ بقى بيفتكر الابتسامة والغمزة والتفكير ووضعية المفاصل ولحظات التعبير وسرعة دفتر الرسوم وطبقاته، ونسخ تنسيق نوع على نوع تاني مبيصفّرش حركته ولا خطه، ولصق التنسيق بيحترم أقفال المكان والحجم والشفافية والدوران في الدخول والخروج والحركة الجاهزة. 🔀 وزر الاختيار بقى يتمسح من مكانه بـ🗑️ جنبه والباقي يفضل بنصه وهدفه، وبحث «فنار» بيجيب المنارة بس و«نار» ما بيجيبهاش، ورمز عين الغمزة وقلوب الحب بقوا باينين على الحيوان والروبوت والمرسومة والعصاية زي الوش البشري. 🌈 وقوس النص بقى منحنى دائري حقيقي: الفقاعة والخلفية الغامقة على قد سهم القوس الفعلي على قد عرض نصك (مش تقدير ثابت)، والسطور المقوّسة ما بتركبش على بعض، وفيه شرائح ∩ لفوق و∪ لتحت ومستقيم، ولو نصك كلمة واحدة التلميح بيقولك صراحة إن القوس محتاج كلمة تانية. 🪞 والانعكاس تحت العنصر بقى محوره على قاع المحتوى الحقيقي وأفقي زي الأرض حتى لو العنصر مايل، وبشرائح مية/مراية/لمعة أرض. 🍮 والمطاطية بقت لازقة في قاع العنصر فكرة الارتداد ما بتطفوش عن الأرض وظلها، والساكن ما بيهتزش لوحده، و«يبص لاتجاه حركته» بيفتكر آخر اتجاه فما بيقلبش وشه بعد الوقوف ولا قبل ما يتحرك، وبشرائح خفيفة/متوسطة/قوية. 🌑 والظل الأرضي بقى بيقعد على الأرض في قاع المحتوى الحقيقي (آخر سطر/قاع الصورة العريضة/قاع الرسمة) وبيصغر ويبهت والعنصر طاير في ارتداد أو قفز أو سقوط بدل ما يطفو معاه، وفي ترتيب طبقة عنصره وبيتمايل مع ريح المشهد، وبشرائح تماس/طويل/ناعم. 💨 وضبابية الحركة بقت أثر صادق: عدد الأشباح على قد السرعة فالسريع أثره متصل مش نسخ منفصلة، واللي بيدور أو بيكبر في مكانه ليه أثر، والشبح بشفافية ومحتوى لحظته هو فما بيظهرش قبل ما العنصر يظهر ولا بيجمّد فريم الدفتر، وبشرائح أثر خفيف/متوسط/قوي. 🎨 والتدرّج اللوني والفينييت بقوا بيضاويين على قد الكادر: في العريض والعمودي والمربع كل الحواف والأركان بتغمق زي بعض بدل دايرة كانت بتسيب حافة فاضية وغمقان السينمائي ما كانش بيوصل لتصميمه، وفينييت المشروع بقى له منزلق بيتحكم في المشاهد الوارثة، وقوة التدرّج خفيف/متوسط/قوي بضغطة. وبكده 🏔️ وعمق المشهد بقى مظبوط: المقدمة ما بتطفوش عن قاع الكادر مع البان الرأسي (كانت سايبة فراغ لحد ٥٫٥٪ من طول الكادر عند زوم ٢٫٥)، وقوة العمق خفيف/متوسط/قوي بضغطة، وتمويه الخلفية بأوفرسكان فحواف الكادر ما بقتش شريط شفاف، وشرائح تمويه بورتريه/سينمائي، وتمويه مقدمة ميت على خلفية مالهاش مقدمة بيتحذّر منه بصراحة بدل ما المنزلق يبقى ميت في صمت. وبكده 🎭 وأسلوب المشهد اتنين وعشرين بريسيت بضغطة (العشرة + ستوب موشن السبعة + مرسوم بالإيد/طباشير على رمادي/لو بولي/فوكسل/ديوراما) twos وthrees واهتزاز وحبيبات — ترجمة 2D تقريبية بعينك، مفاصل العرايس وألياف اللباد ووجوه اللو بولي وrack focus ما بيترجموش، والضعيف إيقاع بس، واسم الأسلوب باين على كارت المشهد في الشريط، والانتقال بين مشهدين ملوّنين والبكسل ما بيعيدوش رسم الفريم المثبّت. 🔍 وبحث «ونار» ما بقاش يجيب المنارة: الكلمة المجرّدة موجودة في الكتالوج فالمطابقة دقيقة، و«فنار» و«ومنارة» لسه بيجيبوها. 🪞 والانعكاس بقى بيتلاشى تدريجيًا لتحت بشرائح شفافية (المراية أطول، واللمعة أقصر) بدل ما يقطع فجأة عند آخره. 🎭 وقوة أسلوب المشهد بقت خفيف/متوسط/قوي بضغطة: التشبع والتباين والحبيبات والاهتزاز على قد القوة والإيقاع ثابت، والمتوسط بلا حقل محفوظ. 🎨 وقوة التدرّج بقت للمشروع كمان: المشاهد الوارثة بتتغيّر مرة واحدة، والمشهد اللي ليه قوة خاصة بيحتفظ بيها. 🏔️ وعمق البارالاكس بقى للمشروع كمان: المشاهد الوارثة بتتغيّر مرة واحدة، والمشهد اللي ليه عمق خاص بيحتفظ بيه. 🎭 وأسلوب المشهد بقوته بقى بيطبّق على كل المشاهد بضغطة واحدة، ودوسة من غير تغيير ما بتاكلش تراجع. 💬 وخلفية الكابشن بقت خفيفة/متوسطة/غامقة بضغطة، والمتوسطة هي الأصلية بلا حقل محفوظ. 🎭 وبكده دفعة ٢٦٥–٢٧٢ قفلت: بحث ونار الدقيق، تلاشي الانعكاس، قوة الأسلوب وتطبيقه على كل المشاهد، قوة تدرّج وعمق المشروع الوارثين، وخلفية كابشن على قد اختيارك. 💬 والمشهد الجديد بقى بيورث ستايل كابشن اللي قبله كله (حجم ومكان وكاريوكي وخلفية وخط ولون) زي ما بيورث الأسلوب والطقس، ونسخة مستقلة تعديلها ما يلمسش القديم — وده فتح دفعة ٢٧٣–٢٨٠. 💬 وستايل الكابشن بقى بيطبّق على كل المشاهد بضغطة واحدة زي الأسلوب والانتقال والطقس، وكل مشهد بياخد نسخته المستقلة. 🎉 والمشهد الجديد بقى بيورث مؤثرات اللي قبله وكثافتها (كونفيتي/قلوب/نجوم/تلج/ألعاب نارية) بنسخة مستقلة، زي الطقس وستايل الكابشن. 🎉 ومؤثرات المشهد وكثافتها بقت بتطبّق على كل المشاهد بضغطة واحدة زي ستايل الكابشن، وكل مشهد بياخد نسخته المستقلة. 🌊 والمشهد الجديد بقى بيورث انتقال اللي قبله (مسح/بدون/زوم) زي المؤثرات وستايل الكابشن. 🎥 والمشهد الجديد بقى بيورث كاميرا اللي قبله الآمنة (زوم وبان وحركة) من غير متابعة شخصية ولا اهتزاز بتوقيت المشهد القديم. 🎥 وكاميرا المشهد الآمنة بقت بتطبّق على كل المشاهد بضغطة، ومتابعة واهتزاز كل مشهد بيفضلوا زي ما هما. ✅ وكده دفعة ٢٧٣–٢٨٠ قفلت: المشهد الجديد بيورث ستايل الكابشن والمؤثرات والانتقال والكاميرا الآمنة، وستايل الكابشن والمؤثرات والكاميرا الآمنة بيطبّقوا على كل المشاهد بضغطة من مكانهم."}];
+ {q:"إيه جديد دفعة ٢٠٩–٢٨٨؟",
+  a:"🖼️ الغلاف وصور المشاهد والمصغّرات بقوا من لحظة العناصر باينة فيها فعلًا جوه كادر الكاميرا، والمشهد الفاضي أو اللي عناصره بره الشاشة ما بيخدعش الجاهزية. 🔍 بحث العناصر بقى يلاقي راديو وقلعة وبيانو وفيل مرسومين بالكود ومتحركين، وكلمات زي جنينة وسينما وكورة قدم ولاب توب. 🚫 خانات «اكتب هنا…» وصورة بلا مصدر ما بتتحرقش في أي ملف مصدّر، ورسمة أو دفتر فاضي ما بيخدعش الجاهزية ولا الغلاف، والجاهزية بتسمّي الخانات الفاضية بمشاهدها، والتصدير بيستنى صورك من جهازك تتفك قبل ما يبدأ. 🔀 الاختيار التفاعلي: تغيير هدف زر ما بيخلقش اختيار شبح بالهدف القديم ولا بيطرد الاختيار الزيادة، وخريطة تحت المحرر بتورّيك كل زر بيودي لمشهد كام ومين زي «كمّل عادي» ومين بيرجع لورا، والاختيارين بنفس النص أو «اكتب هنا…» بيترفضوا قبل الحفظ برسالة واضحة. 📐 المحاذاة والتوزيع بقوا صادقين: المخفي بره الحساب، المقفول مرساة في المحاذاة وبره التوزيع فالتوزيع متساوي فعلًا على اللي يتحركوا، وحركة الدخول/الخروج بتتحسب من مكان الاستقرار، وسطر «حالة المحاذاة» بيقول مين يتحرك ومين لأ قبل ما تدوس. 🌊 الدخول المتدرج بقى صادق: بيبدأ من أبكر ظهور المحددين وبترتيب قائمة الطبقات اللي شايفها، المخفي والمقفول بره وما بياكلوش خانة، الخطوة بتتضغط على قد المشهد بدل ما آخرهم يتكوم في لحظة واحدة، وسطر «حالة التدرج» بيقول من كام لكام قبل ما تدوس — ودوسة تانية على متدرجين أصلًا ما بتاكلش تراجع. وتقديم/تأخير الظهور الجماعي بيحفظ مدة الظهور وبيقف عند الطرف بدل ما يضغطها. 🧅 شبح المشاهد بقى من أبين لحظة مستقرة: اللي قبله ما بيبقاش فاضي عشان شخصيته خرجت، واللي بعده ما بيبقاش فاضي عشان ظهوره متأخر — واللافتة بتقول رقم المشهد، ولو مفيش شبح (أول/آخر مشهد أو جار فاضي) بتقول ليه. والانتقال بيبدأ من آخر لحظة باينة في اللي قبله بدل لحظة خرجت فيها الشخصية. 🏷️ العلامة المائية أركانها بقت جوه المنطقة الآمنة بدل تحت وصف/أزرار المنصة، نصها الطويل بيصغّر على قد المنطقة، والتصدير الشفاف بيطلع من غيرها، وسطر حالتها في نافذة التصدير بيقول مكانها قبل ما تصدّر. 📌 علامات الصوت بقت جوه المشهد دايمًا فالقفز لها ما بيروحش للمشهد اللي بعده، ونفس العلامة بنفس الاسم والوقت ما بتتكررش، و✏️ بيسمّيها من غير مسح وإعادة، وسطر تحت الموجة بيقول كام علامة والجاية عند كام. 📒 دفتر الرسوم بقى صادق: «➕ فريم بعد ده» بيدخّل الفريم الجديد بعد اللي واقف عليه مش في آخر الدفتر، وشبح 🧅 أول فريم هو آخر فريم عشان اللف يقفل من غير قفزة، والنسخ/المسح ما بيصحّوش الشبح لو قافله، والفريم الفاضي باين ○ في الشريط وسطر حالة الدفتر بيقول الدورة كام ثانية ويسمّي الفاضي اللي هيعمل وميض قبل التصدير. 🔍 بحث العيلة بقى يلاقي ماما وبابا وجدو وأخويا وصاحبي وبيبي وأستاذ وتلميذ، و⭐ مفضلتي الأحدث فيها الأول ومفضلة عنصر اتشال ما بتاكلش مكان. 💬 استيراد الترجمة بقى يقسّم الكيو العابر على المشاهد ويدمج المتزامن ويقصّ المتداخل ويرفض التوقيت المعكوس، والنص الطويل بيتقطع على وقته بدل ما يتقصّ. 🔍 فحص الاستمرارية بقى يفرّق تبديل الوضعية بالتوقيت عن النسخة المكررة وبيسمّي الاختيار اللي بيودي لمشهد مش موجود، ولو الملحوظات فوق ٤٠ بيقول العدد كله. 🎥 لقطات الكاميرا القريبة والمتوسطة والدفع والزوم المفاجئ بقوا يتابعوا الشخصية وهي بتتحرك بدل التثبيت على مكانها الأول، ومتابعة الكاميرا ما بتطاردش شخصية مخفية أو شفافة طول المشهد وبتستنى عند مكان ظهورها قبل ما تظهر. 💬 فقاعة الحوار على قد مقاس متكلمها وذيلها القطري لفوق واصل للمتكلم اللي عند الحافة، و«فوق شمال/يمين» في منتقي الذيل. 🌧️ الهوا بقى في اتجاه واحد في المطر والتلج والرياح وورق الريح بيطير لحد تحت، وظل القمر بيطول عند طلوعه ويقصر ويغمق نص الليل، وشمس الفجر طالعة على الأفق زي الغروب. 🖼️ عنوان الغلاف بيصغّر بالتدريج مع طوله ويفضل جوه الكادر، ونسخ الغلاف لحظات مختلفة فعلًا ومرتبة، ومقترح البوستر مش لحظة فاضية متسمية نص المشهد. 🧩 بحث القوالب بقى من أول الكلمة مش من نصها: «بالون» ما بيجيبش ١٤ قالب و«الألوان» ما بتجيبش الحيوانات، و«زواج» و«ماما» و«طفل» و«حصان» بقوا يتلاقوا. 🎛️ معاينة منحنى النعومة بقت واصلة لآخر مدى المنحنى فالمطاطي و«نطة لورا وقدام» مش مقصوصين، و«ثبات/قفزة فورية» بيترسموا درجة حادة زي الحقيقة، وEscape في محرر المنحنى بيلغي ويرجع منحنىك زي ما كان، وفيه نعومتين جداد «تسريع قوي» و«تباطؤ قوي». 📤 تحذير سقف المنصة بقى بيحسب مدة الملف المصدّر بذيل الصدى مش مدة المشروع بس، وGIF بيظبط الفريمات والتأخير سوا فمدة لعبه على قد المقطع حتى مع قصّ الذاكرة، وGIF بـ٦٤/١٢٨ لون بيترمّز ببتّات على قد ألوانه فملفه أصغر. ↩️ دوسة شريحة مفعّلة أصلًا ما بتاكلش تراجع ولا إعادة، وتراجع المشاريع الكبيرة أعمق بنفس الذاكرة (لقطات مضغوطة)، وحفظ نسخة زي نسخة قديمة بيجدّدها بدل ما يكرّرها، ولقطة الاسترجاع المطابقة لمحفوظك ما بتزعجكش. 🌊 الانتقالات بقت ناعمة بلا قفزة سرعة أول/آخر فريم، والمسح بيكشف من اليمين زي اتجاه القراءة، والتصدير والصورة الثابتة بيبدؤوا من آخر لحظة باينة في اللي قبله زي المعاينة، وفيه «▶️ عاين الانتقال» و«طبّق الانتقال على كل المشاهد» بتراجع واحد. 🧅 الطبقات بقت صادقة: المقفول 🔒 موضعه ثابت ما بيتحركش لما جاره يتبدّل أو الكل يروح للمقدمة أو تسحب عبره، وخطوة ⬆️/⬇️ بتتخطى المخفي فبتتشاف، ونسخ عنصر بيحط النسخة فوقه على طول مش في وش الكل، وفقاعة المتكلم بتسافر معاه وبتفضل فوقه، وفيه «🧅 رتّب بالعمق» (اللي تحت في الشاشة قدام) وسطر حالة ترتيب بيقول مواضع المحددين من كام. ♿ الوصولية اتظبطت: أزرار بطاقة المشهد بتتنفذ بالكيبورد (Enter على نسخ/مسح/نقل ما بقاش بيخطفها تحديد المشهد)، وحالة أي مفتاح تبديل بتتقال لقارئ الشاشة حتى وهو مطفي، و«🧘 حركة هادية» بتهدّي حركة كاميرا الخطف/الاندفاع والطقس في المعاينة بس (التصدير زي التصميم)، وسطر «حالة الوصول» في ⚙️ بيجمع خطك وتباينك وحركتك ويدك الواحدة. 🛡️ الصلابة: قوائم القمامة العملاقة في ملف مستورد ما بتجمّدش الفتح (فحص أول ٤٠٠٠)، وتقرير الإصلاح بيفرّق التالف عن الزيادة وبيسمّي اللي بعد حد الفحص، واسم بيبدأ بعلامات اتجاه ما بيضيعش، ومعاينة الاستيراد فيها سطر فحص صلابة بيقول عدّى نضيف ولا اتصلّح كام حاجة. 🎚️ خلط الصوت بقى صادق: ذروة كل مؤثر وأجواء على قد مكاسبها الفعلية (الليل مش زي البحر والضحكة مش زي الانفجار)، وحد الخلط بيراعي توطية الموسيقى والأجواء تحت صوتك فالمشهد المزدحم مبقاش واطي زيادة، وسطر «حالة الخلط» في 🎵 بيقول الذروة والتوطية قبل التشغيل. 📺 بطاقة المسلسل بقت صادقة: العدّ والمدة من كل الحلقات بأرقام فريدة (مش نتيجة البحث ولا النسخة المكررة)، الناقص بيتعدّ كله حتى لو اللي باين أول ١٢، وسطر «حالة المسلسل» بيجمع آخر حلقة والجاية والناقص والمكرر، واسم الحلقة الجاية بيحتفظ برقمها حتى لو العنوان طويل. 📒 دفتر الرسوم بقى بيلف في المعاينة وانت مشغّل حتى لو واقف على فريم للتحرير (المصدّر زي المعاينة)، والفريم اللي حبره في طبقة مخفية أو بلا نقط بيتحسب فاضي في الشريط ○ والحالة والغلاف، وسطر حالة الدفتر بيحسب لفاته في المشهد وينبّهك لو آخر فريمات مش هتبان لأن ظهوره أقصر من دورته. 🔀 أزرار الاختيار الشبيهة ببعض (تشكيل/همزة/تطويل/ترقيم/أرقام عربية أو اختلاف بعد قصّ ٤٠ حرف) بقت بتترفض قبل الحفظ وبتتسمّى في الاستمرارية والجاهزية، وحذف مشهد اختيار بيودي له بينبّهك بالاختيار اللي اتلغى أو نقص زر، والبحث والاستبدال لو عمل زرين زي بعض بيحذّرك، وسطر «🌿 فروع المشروع» تحت محرر الاختيار بيجمع مشاهد الاختيار والأزرار والرجوع واللي زي «كمّل عادي» والهدف المش موجود. 🎤 الأوامر الصوتية بقت بتفهم أمرين في جملة («احفظ وصدّر» — اللي بيفتح نافذة بيتنفذ آخر واحد)، والمشهد برقمه لحد العشرين والتلاتين بالكلام («المشهد العشرين»/«رقم خمسة»/«قبل الأخير»)، والنفي المصري («متكتمش الصوت»/«ما تعملش مشهد جديد») ما بينفّذش عكسه، والترقيم والتطويل والأرقام الفارسية ما بيكسروش الأمر، و«روح للصوت/للنص/للحركة» بيفتح التبويب. 🔎 بحث واستبدال بقى بيفهم التشكيل والتطويل والهمزة وة/ه وى/ي والأرقام العربية وحدود الكلمة وبادئاتها وضمائرها، فتغيير اسم البطل ما بيقصّش اسم شبهه، وزر «✍️ صلّح إملاء المشروع» بيصلّح الغلطات المعروفة في كل النصوص والكابشن والنطق والأسماء مرة واحدة (المقفول ما بيتلمسش والتراجع بيرجّع الكل). ⏱️ جاهزية التصدير بقت بتسمّي المشاهد اللي كابشنها أو فقاعتها أسرع من القراءة أو صوتها أطول من المشهد، وزر «⏱️ ظبط إيقاع المشاهد» بيطوّل المشهد ويفرد الكابشن المتزاحم من غير ما يقصّر حاجة (اللي فوق ٣٠ ثانية أو مقفول بيبقى متقال إنه لسه سريع). 📜 القوالب الجاهزة بقت بتتولد بإيقاع أخضر: النص اللي باين لآخر المشهد ما بيتحسبش نافذته صفر، والخط الزمني التاريخي بيظبط مدته على قد كابشنه ونطقه، وشاشة النهاية ليها دعوة إنستجرام وفيسبوك جنب يوتيوب وتيك توك. 🎭 تعبيرات الوش زادت غمزة وحب وتفكير، والابتسامة بقت باينة غير التلقائي، والتعبير الصريح بيصحّي وش النايم من غير Zzz، وبق الكلام بيتحرك مع أي تعبير حتى من غير تسجيل. 🎬 والدخول بقى لأي عنصر مش النص بس (٥٦ دخول نطة في القوالب كانوا ميتين)، وفيه خروج تلاشي/انزلاق/تصغير من 🎯، ومدة الدخول/الخروج بتقصر مع النافذة القصيرة، والكتابة حرف حرف بتبدأ مع ظهور النص وبتخلص جوه نافذته. 🎨 والتنسيق المحفوظ بقى بيفتكر الابتسامة والغمزة والتفكير ووضعية المفاصل ولحظات التعبير وسرعة دفتر الرسوم وطبقاته، ونسخ تنسيق نوع على نوع تاني مبيصفّرش حركته ولا خطه، ولصق التنسيق بيحترم أقفال المكان والحجم والشفافية والدوران في الدخول والخروج والحركة الجاهزة. 🔀 وزر الاختيار بقى يتمسح من مكانه بـ🗑️ جنبه والباقي يفضل بنصه وهدفه، وبحث «فنار» بيجيب المنارة بس و«نار» ما بيجيبهاش، ورمز عين الغمزة وقلوب الحب بقوا باينين على الحيوان والروبوت والمرسومة والعصاية زي الوش البشري. 🌈 وقوس النص بقى منحنى دائري حقيقي: الفقاعة والخلفية الغامقة على قد سهم القوس الفعلي على قد عرض نصك (مش تقدير ثابت)، والسطور المقوّسة ما بتركبش على بعض، وفيه شرائح ∩ لفوق و∪ لتحت ومستقيم، ولو نصك كلمة واحدة التلميح بيقولك صراحة إن القوس محتاج كلمة تانية. 🪞 والانعكاس تحت العنصر بقى محوره على قاع المحتوى الحقيقي وأفقي زي الأرض حتى لو العنصر مايل، وبشرائح مية/مراية/لمعة أرض. 🍮 والمطاطية بقت لازقة في قاع العنصر فكرة الارتداد ما بتطفوش عن الأرض وظلها، والساكن ما بيهتزش لوحده، و«يبص لاتجاه حركته» بيفتكر آخر اتجاه فما بيقلبش وشه بعد الوقوف ولا قبل ما يتحرك، وبشرائح خفيفة/متوسطة/قوية. 🌑 والظل الأرضي بقى بيقعد على الأرض في قاع المحتوى الحقيقي (آخر سطر/قاع الصورة العريضة/قاع الرسمة) وبيصغر ويبهت والعنصر طاير في ارتداد أو قفز أو سقوط بدل ما يطفو معاه، وفي ترتيب طبقة عنصره وبيتمايل مع ريح المشهد، وبشرائح تماس/طويل/ناعم. 💨 وضبابية الحركة بقت أثر صادق: عدد الأشباح على قد السرعة فالسريع أثره متصل مش نسخ منفصلة، واللي بيدور أو بيكبر في مكانه ليه أثر، والشبح بشفافية ومحتوى لحظته هو فما بيظهرش قبل ما العنصر يظهر ولا بيجمّد فريم الدفتر، وبشرائح أثر خفيف/متوسط/قوي. 🎨 والتدرّج اللوني والفينييت بقوا بيضاويين على قد الكادر: في العريض والعمودي والمربع كل الحواف والأركان بتغمق زي بعض بدل دايرة كانت بتسيب حافة فاضية وغمقان السينمائي ما كانش بيوصل لتصميمه، وفينييت المشروع بقى له منزلق بيتحكم في المشاهد الوارثة، وقوة التدرّج خفيف/متوسط/قوي بضغطة. وبكده 🏔️ وعمق المشهد بقى مظبوط: المقدمة ما بتطفوش عن قاع الكادر مع البان الرأسي (كانت سايبة فراغ لحد ٥٫٥٪ من طول الكادر عند زوم ٢٫٥)، وقوة العمق خفيف/متوسط/قوي بضغطة، وتمويه الخلفية بأوفرسكان فحواف الكادر ما بقتش شريط شفاف، وشرائح تمويه بورتريه/سينمائي، وتمويه مقدمة ميت على خلفية مالهاش مقدمة بيتحذّر منه بصراحة بدل ما المنزلق يبقى ميت في صمت. وبكده 🎭 وأسلوب المشهد اتنين وعشرين بريسيت بضغطة (العشرة + ستوب موشن السبعة + مرسوم بالإيد/طباشير على رمادي/لو بولي/فوكسل/ديوراما) twos وthrees واهتزاز وحبيبات — ترجمة 2D تقريبية بعينك، مفاصل العرايس وألياف اللباد ووجوه اللو بولي وrack focus ما بيترجموش، والضعيف إيقاع بس، واسم الأسلوب باين على كارت المشهد في الشريط، والانتقال بين مشهدين ملوّنين والبكسل ما بيعيدوش رسم الفريم المثبّت. 🔍 وبحث «ونار» ما بقاش يجيب المنارة: الكلمة المجرّدة موجودة في الكتالوج فالمطابقة دقيقة، و«فنار» و«ومنارة» لسه بيجيبوها. 🪞 والانعكاس بقى بيتلاشى تدريجيًا لتحت بشرائح شفافية (المراية أطول، واللمعة أقصر) بدل ما يقطع فجأة عند آخره. 🎭 وقوة أسلوب المشهد بقت خفيف/متوسط/قوي بضغطة: التشبع والتباين والحبيبات والاهتزاز على قد القوة والإيقاع بيقاس من ٢٨٧، والمتوسط بلا حقل محفوظ. 🎨 وقوة التدرّج بقت للمشروع كمان: المشاهد الوارثة بتتغيّر مرة واحدة، والمشهد اللي ليه قوة خاصة بيحتفظ بيها. 🏔️ وعمق البارالاكس بقى للمشروع كمان: المشاهد الوارثة بتتغيّر مرة واحدة، والمشهد اللي ليه عمق خاص بيحتفظ بيه. 🎭 وأسلوب المشهد بقوته بقى بيطبّق على كل المشاهد بضغطة واحدة، ودوسة من غير تغيير ما بتاكلش تراجع. 💬 وخلفية الكابشن بقت خفيفة/متوسطة/غامقة بضغطة، والمتوسطة هي الأصلية بلا حقل محفوظ. 🎭 وبكده دفعة ٢٦٥–٢٧٢ قفلت: بحث ونار الدقيق، تلاشي الانعكاس، قوة الأسلوب وتطبيقه على كل المشاهد، قوة تدرّج وعمق المشروع الوارثين، وخلفية كابشن على قد اختيارك. 💬 والمشهد الجديد بقى بيورث ستايل كابشن اللي قبله كله (حجم ومكان وكاريوكي وخلفية وخط ولون) زي ما بيورث الأسلوب والطقس، ونسخة مستقلة تعديلها ما يلمسش القديم — وده فتح دفعة ٢٧٣–٢٨٠. 💬 وستايل الكابشن بقى بيطبّق على كل المشاهد بضغطة واحدة زي الأسلوب والانتقال والطقس، وكل مشهد بياخد نسخته المستقلة. 🎉 والمشهد الجديد بقى بيورث مؤثرات اللي قبله وكثافتها (كونفيتي/قلوب/نجوم/تلج/ألعاب نارية) بنسخة مستقلة، زي الطقس وستايل الكابشن. 🎉 ومؤثرات المشهد وكثافتها بقت بتطبّق على كل المشاهد بضغطة واحدة زي ستايل الكابشن، وكل مشهد بياخد نسخته المستقلة. 🌊 والمشهد الجديد بقى بيورث انتقال اللي قبله (مسح/بدون/زوم) زي المؤثرات وستايل الكابشن. 🎥 والمشهد الجديد بقى بيورث كاميرا اللي قبله الآمنة (زوم وبان وحركة) من غير متابعة شخصية ولا اهتزاز بتوقيت المشهد القديم. 🎥 وكاميرا المشهد الآمنة بقت بتطبّق على كل المشاهد بضغطة، ومتابعة واهتزاز كل مشهد بيفضلوا زي ما هما. ✅ وكده دفعة ٢٧٣–٢٨٠ قفلت: المشهد الجديد بيورث ستايل الكابشن والمؤثرات والانتقال والكاميرا الآمنة، وستايل الكابشن والمؤثرات والكاميرا الآمنة بيطبّقوا على كل المشاهد بضغطة من مكانهم. 🎵 والمشهد الجديد بقى بيورث موسيقى اللي قبله بمستواها وقصّها وتكرارها وإيقاعها، وصوت المشهد نفسه ما بيتنسخش، فالموسيقى بتكمّل عبر المشاهد من غير ما تقطع، وده فتح دفعة ٢٨١–٢٨٨. 🎵 وموسيقى المشهد بقت بتطبّق على كل المشاهد بضغطة واحدة بمستواها وقصّها وتكرارها وإيقاعها، وصوت كل مشهد ونص نطقه بيفضلوا زي ما هما. ⏱️ ومدة المشهد الجديد بقت وارثة مدة اللي قبله بدل ٥ ثواني افتراضية كل مرة. 🪞 وشرائح تلاشي الانعكاس بقت أنعم بكتير (١٢ شريحة بدل ٥) ومن غير خط لامع عند حدود كل شريحة. 🎭 وقوة أسلوب المشهد بقت بتقيس درجات الظل والنور والكونتور كمان: الخفيف درجاته أنعم وكونتوره أرفع وأقل حساسية، والقوي درجاته أحدة وكونتوره أعرض وأحس، والمتوسط هو الأصلي زي ما هو. 🎭 وقوة الأسلوب بقت بتقيس التكميم وحجم البكسل ونقطة الكوميك وفينييت الديوراما والدفء كمان: الخفيف أنعم وأدق، والقوي أخشن وأوضح، والمتوسط هو الأصلي. 🎭 وقوة الأسلوب بقت بتقيس تحويل الريزو اللوني وإيقاع hold كمان: الخفيف حبره أخف وإيقاعه أنعم، والقوي حبره أتقل وإيقاعه أقطع، والمتوسط هو الأصلي والخلفية ناعمة دايمًا. 🎵 وبكده دفعة ٢٨١–٢٨٨ قفلت: المشهد الجديد بيورث موسيقى ومدة اللي قبله، والموسيقى بتتطبّق على كل المشاهد بضغطة من 🎵 من غير ما صوت كل مشهد يتلمس، وتلاشي الانعكاس بقى ناعم من غير خط لامع، وقوة الأسلوب بقت بتقيس علاماته كلها."}];
 function faqHTML(){
   return FAQ_ITEMS.map(f=>{
     return '<div style="margin:10px 0"><b>'+esc(f.q)+'</b>'+
@@ -8812,7 +8715,6 @@ function normalizeWeather(v){
   v=(obj137(v))?v:{};
   return{type:io144(WEATHER_TYPES,v.type)>=0?v.type:"none",
     level:cf141(v.level,0.6,0.1,1)};}
-/*٢٠٤: طقس/ساعة للكل*/
 function weatherAll204(scenes,idx,dry){
   var src=(scenes||[])[idx];if(!src)return 0;
   var w=normalizeWeather(src.weather),
@@ -8840,6 +8742,7 @@ function lookAll270(scenes,idx,dry){/*٢٧٠: أسلوب لكل المشاهد*/
   return n;}
 function normalizeFx275(v){v=obj137(v)?v:{};return{type:io144(["none","confetti","hearts","stars","snow","fireworks"],v.type)>=0?v.type:"none",density:cr199(fin(v.density,60),10,160)};}/*٢٧٥*/
 function inheritCam278(v){v=obj137(v)?v:{};return{enabled:!!v.enabled,zoom0:cf141(v.zoom0,1,1,2.5),zoom1:cf141(v.zoom1,1.25,1,2.5),x0:cf141(v.x0,0,-40,40),y0:cf141(v.y0,0,-40,40),x1:cf141(v.x1,0,-40,40),y1:cf141(v.y1,0,-40,40),follow:null,move:normCamMove(v.move),shake:null};}/*٢٧٨*/
+function inheritMusic281(v){v=obj137(v)?v:{};var st=c148(v.musicStart,3599.5);return{music:io144(MUSIC_KINDS,v.music)>=0?v.music:"none",musicVol:cf141(v.musicVol,0.5,0,1),musicStart:st,musicEnd:v.musicEnd==null?null:cf141(v.musicEnd,st+1,st+0.5,3600),musicLoop:v.musicLoop!==false,musicBpm:fin(v.musicBpm,0)>=40?cr199(v.musicBpm,40,220):0,musicPhase:cl156(fin(v.musicPhase,0),-0.75,0.75)};}/*٢٨١*/
 function all276(scenes,idx,dry,field,norm){/*٢٧٦: حقل منظّم للكل*/
   var src=(scenes||[])[idx];if(!src)return 0;
   var cs=norm(src[field]),k=js141(cs),n=0;
@@ -8850,6 +8753,8 @@ function all276(scenes,idx,dry,field,norm){/*٢٧٦: حقل منظّم للكل*
 function capAll274(s,i,d){return all276(s,i,d,"capStyle",normalizeCapStyle);}
 function fxAll276(s,i,d){return all276(s,i,d,"fx",normalizeFx275);}
 function camAll279(s,i,d){var k=(s||[]).map(sc=>sc&&obj137(sc.cam)?[sc.cam.follow||null,sc.cam.shake||null]:null),n=all276(s,i,d,"cam",inheritCam278);if(!d)(s||[]).forEach((sc,j)=>{if(sc&&j!==i&&k[j]){sc.cam.follow=k[j][0];sc.cam.shake=k[j][1];}});return n;}
+function musicAll282(s,i,d){var src=(s||[])[i];if(!src)return 0;var m=inheritMusic281(src.audio),k=js141(m),n=0;(s||[]).forEach((sc,j)=>{if(!sc||j===i||js141(inheritMusic281(sc.audio))===k)return;n++;if(!d){if(!obj137(sc.audio))sc.audio={};Object.assign(sc.audio,inheritMusic281(m));}});return n;}/*٢٨٢*/
+function inheritDur283(v){return cf141(v,5,0.5,30);}/*٢٨٣*/
 function weatherWind(w){
   w=normalizeWeather(w);
   if(w.type==="wind")return w.level;
@@ -9537,7 +9442,6 @@ function loudnessPlan(scenes){
         if(fin(clip.vol,1)>0)cov140+=len/dur;});});
     var m=(a.music&&io144(MUSIC_KINDS,a.music)>0) /*١٥٦*/
       ?(a.music==="custom"?0.38:0.24)*cf141(a.musicVol,0.5,0,1):0;
-    /*١٤٠: طاقة موسيقى*/
     var mE=m*m;
     if(a.music==="custom"&&a.musicLoop===false&&a.musicEnd!=null)
       
@@ -9712,7 +9616,6 @@ function mom209(sc,dur,pref){
       local=cl156(rnd137(run[fl139((run.length-1)/2)].t*100)/100,
         0.1,m156(0.1,dur-0.1));
   return{local:local,vis:at(local)};}
-/*٢١٠: لحظة صورة*/
 function still210(sc,pref){var d=cf141(sc&&sc.duration,5,0.5,30);
   return mom209(sc,d,pref==null?d/2:pref).local;}
 function mom231(sc,prefs){
@@ -10706,7 +10609,6 @@ function continuityReport(proj,bgNameFn){
         ap206.scenes.push(idx);
       var win227=contWin227(el,sc.duration),
         seen227=inScene[k]||(inScene[k]=[]);
-      /*٢٢٧: وضعية/تكرار*/
       if(k.indexOf("look:")!==0&&seen227.some(w=>{
           return win227[0]<w[1]-0.05&&w[0]<win227[1]-0.05;}))
         issues.push({kind:"dup",sceneIdx:idx,severity:"warn",
@@ -12213,7 +12115,6 @@ function mp4DropNote154(dropped,total){
   dropped=m156(rf199(dropped,0));
   if(!dropped||dropped<m156(1,f148(total))*0.01)return"";
   return"الجهاز فوّت "+dropped+" إطار أثناء الترميز عشان ملحقش — المدة والصوت سليمين بس الحركة ممكن تنطّ، قلّل الجودة أو السرعة لو عايز أنعم";}
-/*١٣١: عينات تالفة=رفض*/
 function mp4Check131(video,audio,avcC,hasAudio){
   if(!avcC||!(avcC.length>=7))
     return"بيانات ترميز H.264 (avcC) ناقصة من الجهاز";
@@ -12865,6 +12766,10 @@ function stylePlan260(id,W,H,t,amt267){
   var pr={};for(var kk267 in base267)pr[kk267]=base267[kk267];
   pr.sat=1+(pr.sat-1)*k267;pr.con=1+(pr.con-1)*k267;
   if(pr.grain)pr.grain*=k267;if(pr.boil)pr.boil*=k267;/*٢٦٧: قوة الأسلوب*/
+  pr.k285=k267;if(pr.out)pr.out=m156(1,rnd137(pr.out*k267));/*٢٨٥: كونتور*/
+  if(pr.post)pr.post*=k267;if(pr.px)pr.px=m156(2,rnd137(pr.px/k267));
+  if(pr.ht)pr.ht/=k267;if(pr.vig)pr.vig=k267;if(pr.warm)pr.warm=k267;/*٢٨٦*/
+  if(pr.riso)pr.riso=k267;pr.hold=m156(1,rnd137(pr.hold*k267));/*٢٨٧: ريزو وإيقاع*/
   W=m156(2,cf141(W,1280,2,10000));H=m156(2,cf141(H,720,2,10000));
   var idx=fl139(m156(0,f148(t))/(pr.hold/24)+1e-9);
   function h1(k){var x=sn162(idx*127.1+k*311.7)*43758.5453;
@@ -12882,17 +12787,17 @@ function stylePixel260(r,g,b,pr){
   var L=(0.2126*r+0.7152*g+0.0722*b)/255,f=1;
   if(pr.bands){
     f=L<pr.bands[0]?0.78:(pr.bands[1]!=null&&L>=pr.bands[1]?1.10:1);
-    if(pr.hi&&L>=pr.hi)f*=1.04;}
+    if(pr.hi&&L>=pr.hi)f*=1.04;f=1+(f-1)*(pr.k285||1);}
   r*=f;g*=f;b*=f;
   var gray=0.2126*r+0.7152*g+0.0722*b;
   function cc(v){v=gray+(v-gray)*pr.sat;
     return cr199((v-128)*pr.con+128,0,255);}
   r=cc(r);g=cc(g);b=cc(b);
-  if(pr.riso){var p1=cl156((255-g)/255*.9-(b-r)/400,0,1),
-      q1=cl156((255-r)/255*.9-(r-b)/400,0,1);
+  if(pr.riso){var p1=cl156(((255-g)/255*.9-(b-r)/400)*(pr.riso||1),0,1),
+      q1=cl156(((255-r)/255*.9-(r-b)/400)*(pr.riso||1),0,1);
     return[245*(1-q1),240*(1-p1*.72)*(1-q1*.72),
       230*(1-p1*.45)*(1-q1*.33)];}/*وردي×كوبالت=بنفسجي*/
-  if(pr.warm){r*=1.07;b*=.9;}
+  if(pr.warm){r*=1+.07*pr.warm;b*=1-.1*pr.warm;}
   if(pr.post){r-=r%pr.post;g-=g%pr.post;b-=b%pr.post;}
   return[r,g,b];}
 var _styCv260=null,_styPx260=null,_styTile260=null,_styCache260=[null,null];
@@ -12910,12 +12815,12 @@ function applyStyle260(tc,W,H,plan){
       var k=m156(1,rnd137((pr.out||1)*n156(W,H)/(pr.px?144:1080))),
           b0=pr.bands[0]*255,b1=pr.bands[1]==null?999:pr.bands[1]*255,
           hi=pr.hi?pr.hi*255:999,sat=pr.sat,con=pr.con,out=pr.out,
-          hs=pr.ht?m156(4,rnd137(n156(W,H)/pr.ht)):0,th=pr.ht?28:pr.warm?55:41;
+          hs=pr.ht?m156(4,rnd137(n156(W,H)/pr.ht)):0,th=(pr.ht?28:pr.warm?55:41)/(pr.k285||1);
       for(var y=0;y<H;y++)for(var x=0;x<W;x++){
         var i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2];
         var L=0.2126*r+0.7152*g+0.0722*b;
         var f=L<b0?0.78:(L>=b1?1.10:1);
-        if(L>=hi)f*=1.04;
+        if(L>=hi)f*=1.04;f=1+(f-1)*(pr.k285||1);
         r*=f;g*=f;b*=f;
         var gray=0.2126*r+0.7152*g+0.0722*b;
         r=((gray+(r-gray)*sat)-128)*con+128;
@@ -12923,15 +12828,15 @@ function applyStyle260(tc,W,H,plan){
         b=((gray+(b-gray)*sat)-128)*con+128;
         if(pr.riso){/*٢٧٠*/
           var ro=d[(y*W+(x+k<W?x+k:W-1))*4],
-              p1=(255-g)/255*.9-(b-r)/400,
-              q1=(255-ro)/255*.9-(r-b)/400;/*٢٦٤: قفل inline*/
+              p1=((255-g)/255*.9-(b-r)/400)*pr.riso,
+              q1=((255-ro)/255*.9-(r-b)/400)*pr.riso;/*٢٦٤: قفل inline*/
           p1=p1<0?0:p1>1?1:p1;q1=q1<0?0:q1>1?1:q1;
           r=245*(1-q1);g=240*(1-p1*.72)*(1-q1*.72);
           b=230*(1-p1*.45)*(1-q1*.33);}
-        else if(pr.warm){r*=1.07;b*=.9;}
+        else if(pr.warm){r*=1+.07*pr.warm;b*=1-.1*pr.warm;}
         if(pr.post){r-=r%pr.post;g-=g%pr.post;b-=b%pr.post;}
         if(pr.vig){var vd=(x/W*2-1)*(x/W*2-1)+(y/H*2-1)*(y/H*2-1);
-          if(vd>.45){var vf=1-(vd-.45)*.3;r*=vf;g*=vf;b*=vf;}}
+          if(vd>.45){var vf=1-(vd-.45)*.3*pr.vig;r*=vf;g*=vf;b*=vf;}}
         if(hs){var dx=x%hs-hs/2,dy=y%hs-hs/2,
             rr=hs*(1-(r+g+b)/765)/2;/*٢٧٠*/
           if(dx*dx+dy*dy<rr*rr){r*=.45;g*=.45;b*=.45;}}
@@ -14225,7 +14130,6 @@ function trapTab94(root,e){if(e.key!=="Tab")return;
   var idx=io144(f,dae174());
   var next=trapIdx94(e.shiftKey,idx,f.length);
   pv144(e);fo144(f[next]);}
-/* == رسم الخلفيات == */
 function rr(c,x,y,w,h,r){r=n156(r,w/2,h/2);bm140(c,x+r,y);
   c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function circ(c,x,y,r){ba216(c,x,y,r,0,TAU142)}
@@ -14314,7 +14218,6 @@ function db169(c,x,baseY,w,h,o){
   a161(g,0,shadeCol(fac,pal.topF));a161(g,.75,fac);
   a161(g,1,shadeCol(fac,pal.botF));
   fq219(c,g,x,y,w,h);
-  /* لمعة شمال + ظل يمين */
   var lg=lg159(c,x,y,x+w,y);
   a161(lg,0,"rgba(255,255,255,"+pal.hiA+")");a161(lg,.35,w154(0));
   a161(lg,.82,"rgba(0,0,30,0)");a161(lg,1,"rgba(0,0,30,"+pal.shA+")");
@@ -14416,7 +14319,6 @@ function db169(c,x,baseY,w,h,o){
     for(i=1;i<4;i++){ml218(c,x+w*(.085+i*.2075),gy2,x+w*(.085+i*.2075),baseY);}
     s152(c);
     fc219(c,pal.rail,x+w*.47,gy2+gh*.52,m156(2,w*.014));}
-  /* ظل تماس عند القاعدة */
   var ag=lg220(c,0,baseY-h*.03,0,baseY,"rgba(0,0,30,0)","rgba(0,0,30,.22)");
   fq219(c,ag,x,baseY-h*.03,w,h*.03);}
 function dt169(c,x,baseY,s,pal,seed,t){
@@ -14531,7 +14433,6 @@ function drawStreetPersp(c,W,H,gy,pal){
     pf163(c,[[W*(.5+(fx0-.5)*.72),curbB+(H-curbB)*.16],
       [W*(.5+(fx1-.5)*.72),curbB+(H-curbB)*.16],
       [W*fx1,H],[W*fx0,H]],pal.cross);}
-  /* بالوعة + مصرف */
   sx200(c,pal.seam,1.6,H*.003);
   es175(c,W*.9,curbB+(H-curbB)*.55,W*.035,(H-curbB)*.2,0);
   es175(c,W*.9,curbB+(H-curbB)*.55,W*.022,(H-curbB)*.12,0);
@@ -14915,7 +14816,6 @@ function drawStreetEgScene(c,W,H,t){
   dt169(c,W*.06,swY,u*.3,pal,83,t);
   drawPalmRich(c,W*.93,swY,u*.42,pal,7,t);
   drawLampRich(c,W*.42,swY,u*.28,pal,1);
-  /* كراسي قهوة وترابيزة */
   fS150(c,"#8b5e34");
   ef175(c,W*.68,swY-u*.075,u*.045,u*.014,0);
   fr163(c,W*.68-2,swY-u*.075,4,u*.075);
@@ -15039,14 +14939,12 @@ function drawGardenScene(c,W,H,t){
   dc163(c,W*.74,H*.16,u*.046,pal,37);
   dc163(c,W*.93,H*.07,u*.038,pal,41);
   drawBirds(c,W,H,t,"rgba(25,70,45,.7)",6,43);
-  /* طبقات شجر بعيدة ضبابية */
   fS150(c,"rgba(110,190,130,.55)");bP151(c);
   for(i=0;i<16;i++){var tx=W*(i/15),tr=H*(.09+hash01(i*7+3)*.07);
     mv155(c,tx+tr,H*.56);ar164(c,tx,H*.56-tr*.4,tr,0,TAU142);}f152(c);
   fS150(c,"rgba(80,165,105,.7)");bP151(c);
   for(i=0;i<13;i++){var tx2=W*((i+.5)/13),tr2=H*(.1+hash01(i*11+5)*.08);
     mv155(c,tx2+tr2,H*.63);ar164(c,tx2,H*.63-tr2*.4,tr2,0,TAU142);}f152(c);
-  /* نجيلة متدرجة بتلال */
   var gg=lg159(c,0,H*.56,0,H);
   a161(gg,0,"#79c96a");a161(gg,.45,"#4da653");a161(gg,1,x214);
   fs165(c,gg);bm140(c,0,H*.6);
@@ -15074,7 +14972,6 @@ function drawGardenScene(c,W,H,t){
   dt169(c,W*.94,H*.84,u*.4,pal,109,t);
   dt169(c,W*.27,H*.7,u*.3,pal,113,t);
   dt169(c,W*.76,H*.7,u*.28,pal,127,t);
-  /* شجرة وردي */
   var pink=cp163(false);pink.leaf=["#d96ba0","#f28bb8","#ffc2da"];
   dt169(c,W*.6,H*.68,u*.24,pink,131,t);
   fountainRich(c,vx,H*.7,u*.3,t);
@@ -15091,7 +14988,6 @@ function drawGardenScene(c,W,H,t){
   butterflyRich(c,W*.52+sn162(t*.9+4)*W*.04,H*.38+cs148(t*1.5)*H*.025,
     u*.02,S209,t,11);
   vg163(c,W,H,.05,.13);}
-/* صحراء وأهرامات */
 function pyramidRich(c,x,baseY,w,h,seed){var apexX=x,apexY=baseY-h;
   sh163(c,x+w*.14,baseY+h*.012,w*.56,h*.045,.2);
   var lg=lg220(c,x-w/2,apexY,x,baseY,cc213,M214);
@@ -15140,13 +15036,11 @@ function duneLayer(c,W,H,yTop,amp,colA,colB,seed,t){
 function camelSil(c,x,baseY,s,col,t){var bob=sn162(t*2.2)*s*.008;
   sh163(c,x+s*.1,baseY+s*.012,s*.52,s*.05,.2);
   fs165(c,col);ss155(c,col);lc179(c);
-  /* رجلين */
   lw155(c,s*.055);bP151(c);
   [[-.3,.06],[-.18,-.05],[.24,-.04],[.36,.07]].forEach((lg2)=>{
     ml218(c,x+lg2[0]*s,baseY-s*.42+bob,x+(lg2[0]+lg2[1])*s,baseY-s*.2);
     l153(c,x+(lg2[0]+lg2[1]*.4)*s,baseY);});
   s152(c);
-  /* جسم بسنامين */
   bm140(c,x-s*.42,baseY-s*.52+bob);
   q160(c,x-s*.44,baseY-s*.72+bob,x-s*.24,baseY-s*.7+bob);
   q160(c,x-s*.16,baseY-s*.88+bob,x-s*.02,baseY-s*.72+bob);
@@ -15154,12 +15048,10 @@ function camelSil(c,x,baseY,s,col,t){var bob=sn162(t*2.2)*s*.008;
   q160(c,x+s*.42,baseY-s*.68+bob,x+s*.42,baseY-s*.5+bob);
   q160(c,x,baseY-s*.38+bob,x-s*.42,baseY-s*.52+bob);
   f152(c);
-  /* رقبة وراس */
   lw155(c,s*.11);bm140(c,x+s*.36,baseY-s*.62+bob);
   q160(c,x+s*.55,baseY-s*.78+bob,x+s*.56,baseY-s*.98+bob);s152(c);
   ef175(c,x+s*.62,baseY-s*1.0+bob,s*.11,s*.06,.25);
   cf201(c,x+s*.52,baseY-s*1.05+bob,s*.035);
-  /* ديل + سرج ملون */
   lw155(c,s*.035);bm140(c,x-s*.43,baseY-s*.6+bob);
   q160(c,x-s*.54,baseY-s*.45+bob,x-s*.5,baseY-s*.3+bob);s152(c);
   fS150(c,"#b91c1c");rf201(c,x-s*.14,baseY-s*.78+bob,s*.3,s*.16,s*.04);
@@ -15214,7 +15106,6 @@ function drawDesertScene(c,W,H,t){
     fS150(c,"#5b3a1a");rf201(c,tx+tw*.38,H*.8-th*.62,tw*.24,th*.62,3);});
   duneLayer(c,W,H,H*.84,H*.05,"#eec97e",M214,173,t);
   sphinxRich(c,W*.62,H*.93,u*.3);
-  /* واحة نخل + بركة صغيرة */
   var wg=rg220(c,W*.14,H*.92,2,W*.14,H*.92,W*.11,"#bdf0ff","#2a9dc8");
   fe219(c,wg,W*.14,H*.93,W*.1,H*.032,0);
   sw192(c,.7);lw155(c,2);es175(c,W*.14,H*.93,W*.07,H*.02,0);
@@ -15223,7 +15114,6 @@ function drawDesertScene(c,W,H,t){
   grassBlades(c,W*.3,H*.9,H*.97,40,191,t);
   camelSil(c,W*.36,H*.96,u*.24,r214,t);
   camelSil(c,W*.86,H*.97,u*.19,"#75501f",t+2);
-  /* صخور وآثار أقدام */
   fS150(c,"#b98d4a");
   for(i=0;i<12;i++){var rx=hash01(193+i*7)*W,ry=H*(.88+hash01(193+i*11)*.1),
       rs=u*(.012+hash01(193+i*13)*.02);
@@ -15234,7 +15124,6 @@ function drawDesertScene(c,W,H,t){
   fS150(c,"rgba(150,105,40,.45)");
   for(i=0;i<10;i++){ef175(c,W*(.3+i*.035),H*(.955+(i%2)*.012),u*.014,u*.006,.3);}
   vg163(c,W,H,.1,.15);}
-/* بحر وشاطئ */
 function gullRich(c,x,y,s,t,seed){var flap=sn162(t*5+seed)*s*.5;
   ww192(c,.96);
   ef175(c,x,y,s*.55,s*.2,-.12);
@@ -15260,7 +15149,6 @@ function boatRich(c,x,baseY,w,t,colA,colB){var bob=sn162(t*1.7)*w*.012,
   s152(c);
   fS150(c,"#fff7ea");c.font="900 "+rnd137(w*.07)+FT169;
   tc155(c);ft163(c,"السلام",0,-w*.01);
-  /* صاري وشراعين بظل ولمعة */
   sx200(c,D212,2.4,w*.018);lc179(c);
   ln217(c,0,-w*.14,w*.02,-w*.86);
   var sg2=lg220(c,0,-w*.86,w*.44,-w*.14,W208,"#f3d9b8");
@@ -15311,7 +15199,6 @@ function drawBeachScene(c,W,H,t){
   e161(c,W*.08,H*.47,W*.13,H*.028,0,PI142,0);f152(c);
   bP151(c);e161(c,W*.93,H*.47,W*.1,H*.022,0,PI142,0);f152(c);
   boatRich(c,W*.24,H*.5,W*.13,t+3,B209,O208);
-  /* مية متدرجة بلمعات شمس */
   var wg=lg159(c,0,H*.46,0,H*.8);
   a161(wg,0,"#35b6e8");a161(wg,.45,"#1e9bd7");a161(wg,1,"#5ec8e8");
   fq219(c,wg,0,H*.46,W,H*.36);
@@ -15391,7 +15278,6 @@ function drawBeachScene(c,W,H,t){
   drawPalmRich(c,W*.94,H*.92,u*.42,pal,257,t);
   drawPalmRich(c,W*.045,H*.9,u*.3,pal,263,t);
   vg163(c,W,H,.05,.12);}
-/* قهوة بلدي */
 function archPath(c,x,y,w,h){ml217(c,x,y+h,x,y+h*.34);
   q160(c,x,y,x+w/2,y);q160(c,x+w,y,x+w,y+h*.34);
   l153(c,x+w,y+h);c.closePath();}
@@ -15436,7 +15322,6 @@ function shishaRich(c,x,baseY,s,t){sh163(c,x+s*.14,baseY+s*.015,s*.34,s*.045,.3)
   q160(c,x+s*.55,baseY-s*.5,x+s*.6,baseY-s*.18);
   q160(c,x+s*.62,baseY+s*.02,x+s*.34,baseY-s*.04);s152(c);
   sx200(c,G212,2.2,s*.04);ln217(c,x+s*.34,baseY-s*.04,x+s*.46,baseY-s*.14);
-  /* دخان طالع */
   sx200(c,"rgba(230,235,245,.5)",2,s*.05);bP151(c);
   for(i=0;i<3;i++){var sx3=x+sn162(t*1.8+i*2.1)*s*.06;
     mv155(c,sx3,baseY-s*(1.16+i*.16));
@@ -15452,7 +15337,6 @@ function cafeTable(c,x,baseY,s,t,seed){sh163(c,x+s*.1,baseY+s*.012,s*.62,s*.06,.
     rf201(c,cx2+sg*s*.1-s*.035,baseY-s*.98,s*.07,s*.5,s*.03);
     fr163(c,sg>0?cx2-s*.1:cx2-s*.03,baseY-s*.9,s*.2,s*.06);
     sx200(c,"rgba(0,0,0,.3)",1.2,s*.016);ln217(c,cx2-s*.17,baseY-s*.48,cx2+s*.17,baseY-s*.48);});
-  /* ترابيزة نحاس مدورة */
   fS150(c,"#5b4636");fr163(c,x-s*.035,baseY-s*.62,s*.07,s*.62);
   ef175(c,x,baseY,s*.2,s*.045,0);
   var tg=rgrad(c,x-s*.14,baseY-s*.72,2,x,baseY-s*.64,s*.55);
@@ -15506,7 +15390,6 @@ function drawCafeScene(c,W,H,t){
     archPath(c,W*ax,ay,aw,ah);s152(c);
     sx200(c,"rgba(201,151,63,.5)",1.4,W*.002);
     archPath(c,W*ax-7,ay-7,aw+14,ah+14);s152(c);});
-  /* يافطة رئيسية */
   var sx=W*.3,sy=H*.045,sw=W*.4,sh=H*.125;
   sh163(c,W*.5,sy+sh+H*.012,sw*.52,H*.014,.35);
   var sg4=lg220(c,0,sy,0,sy+sh,"#1a6b3c","#0f4023");
@@ -15532,7 +15415,6 @@ function drawCafeScene(c,W,H,t){
   sw200(c,A211,3);rr(c,W*.415,H*.21,W*.17,H*.1,8);s152(c);
   fS150(c,"#7c2d12");c.font="900 "+rnd137(H*.045)+FT169;
   ft163(c,"القهوة مزاج",W*.5,H*.262);
-  /* رف كبايات وبراريد ورا */
   fS150(c,"#4a2f18");fr163(c,W*.36,H*.42,W*.28,H*.018);
   for(i=0;i<7;i++){var bx=W*(.375+i*.04);
     fs165(c,[R208,O208,S209,N209][i%4]);
@@ -15554,7 +15436,6 @@ function drawCafeScene(c,W,H,t){
   hangingLamp(c,W*.3,H*.3,u*.075,t,3);
   hangingLamp(c,W*.5,H*.27,u*.085,t,7);
   hangingLamp(c,W*.7,H*.3,u*.075,t,11);
-  /* أرضية بلاط بمنظور */
   var fg=lg220(c,0,H*.74,0,H,"#8a6a48",C214);
   fq219(c,fg,0,H*.74,W,H*.26);
   var vx=W*.5,vy=H*.74;
@@ -15580,7 +15461,6 @@ function drawCafeScene(c,W,H,t){
   cafeTable(c,W*.84,H*.94,u*.24,t,293);
   shishaRich(c,W*.33,H*.95,u*.2,t);
   shishaRich(c,W*.68,H*.96,u*.22,t+2);
-  /* نبات في ركن */
   drawBinPlanter(c,W*.045,H*.97,u*.09,cp163(true),"planter");
   drawBinPlanter(c,W*.965,H*.97,u*.09,cp163(true),"planter");
   vg163(c,W,H,.06,.34);}
@@ -15616,7 +15496,6 @@ function hieroBand(c,x,y,w,h,seed,bgCol,fgCol){
       lw170(c,1.2,h*.06);ln217(c,cx,cy+r*.9,cx,cy+r*1.15);}}}
 function columnRich(c,x,baseY,w,h,pal,seed){sh163(c,x+w*.3,baseY+h*.008,w*1.1,h*.02,.22);
   var y=baseY-h;
-  /* قاعدة + جسم مخدد متدرج */
   fS150(c,"#a87a2c");fr163(c,x-w*.72,baseY-h*.045,w*1.44,h*.045);
   fS150(c,"#c9973f");fr163(c,x-w*.62,baseY-h*.085,w*1.24,h*.04);
   var g=lg159(c,x-w/2,0,x+w/2,0);
@@ -15630,7 +15509,6 @@ function columnRich(c,x,baseY,w,h,pal,seed){sh163(c,x+w*.3,baseY+h*.008,w*1.1,h*
   hieroBand(c,x-w*.44,y+h*.3,w*.88,h*.075,seed,ae214,G208);
   hieroBand(c,x-w*.46,y+h*.52,w*.92,h*.075,seed+5,"rgba(185,28,28,.8)",C208);
   hieroBand(c,x-w*.48,y+h*.74,w*.96,h*.075,seed+9,at214,G208);
-  /* تاج زهرة لوتس مفتوحة */
   fS150(c,"#2a9d8f");
   for(var i=-2;i<=2;i++){vt216(c,x,y+h*.14);ro163(c,i*.34);
     ef175(c,0,-h*.055,w*.17,h*.07,0);r153(c);}
@@ -15657,7 +15535,6 @@ function pylonRich(c,x,baseY,w,h,seed){sh163(c,x+w*.56,baseY+h*.008,w*.58,h*.025
   var g=lg159(c,x,baseY-h,x+w,baseY);
   a161(g,0,"#eec97e");a161(g,.6,M214);a161(g,1,"#b07f2e");
   fs165(c,g);ml217(c,x,baseY,x+w*.14,baseY-h);ll218(c,x+w*.86,baseY-h,x+w,baseY);cf138(c);
-  /* صفوف حجر */
   v153(c);ml217(c,x,baseY,x+w*.14,baseY-h);ll218(c,x+w*.86,baseY-h,x+w,baseY);c.closePath();c.clip();
   sx200(c,"rgba(120,80,25,.4)",1.2,h*.006);bP151(c);
   for(var i=1;i<11;i++){var yy=baseY-h*i/11;
@@ -15673,7 +15550,6 @@ function pylonRich(c,x,baseY,w,h,seed){sh163(c,x+w*.56,baseY+h*.008,w*.58,h*.025
   fS150(c,"rgba(255,240,200,.55)");fr163(c,x+w*.1,baseY-h-h*.035,w*.8,h*.012);
   hieroBand(c,x+w*.2,baseY-h*.88,w*.6,h*.09,seed,ae214,G208);
   hieroBand(c,x+w*.24,baseY-h*.62,w*.52,h*.08,seed+3,"rgba(185,28,28,.78)",C208);
-  /* تجويف علم */
   fS150(c,"rgba(90,55,15,.65)");fr163(c,x+w*.47,baseY-h*.8,w*.06,h*.62);}
 function drawTempleScene(c,W,H,t){
   var pal=cp163(false),u=n156(W,H),i;
@@ -15683,16 +15559,13 @@ function drawTempleScene(c,W,H,t){
   dc163(c,W*.16,H*.1,u*.046,pal,307);
   dc163(c,W*.52,H*.06,u*.038,pal,311);
   drawBirds(c,W,H,t,"rgba(140,85,25,.7)",5,313);
-  /* أشعة شمس مايلة */
   fS150(c,"rgba(255,236,180,.16)");
   [[.62,.1],[.74,.16],[.86,.22]].forEach((ray)=>{
     ml217(c,W*ray[0],0,W*(ray[0]+.07),0);
     ll218(c,W*(ray[0]-.16),H*.82,W*(ray[0]-.26),H*.82);
     cf138(c);});
-  /* كثبان بعيدة */
   duneLayer(c,W,H,H*.66,H*.05,"#f2d894",H213,317,t);
   var gy=H*.84;
-  /* صرحين وبوابة في النص */
   pylonRich(c,W*.03,gy,W*.31,H*.52,331);
   pylonRich(c,W*.66,gy,W*.31,H*.52,337);
   fS150(c,"#c28f36");fr163(c,W*.34,H*.36,W*.32,H*.075);
@@ -15715,7 +15588,6 @@ function drawTempleScene(c,W,H,t){
   sx200(c,Q213,2.4,W*.004);
   rr(c,W*.452,H*.44,W*.096,gy-H*.44,6);s152(c);
   sx200(c,"rgba(245,197,66,.75)",1.6,W*.0025);ln217(c,W*.5,H*.45,W*.5,gy);
-  /* أعلام على الصروح */
   [.185,.815].forEach((xx,fi)=>{
     sx200(c,B208,2.6,W*.0035);lc179(c);
     ln217(c,W*xx,H*.33,W*xx,H*.1);
@@ -15727,7 +15599,6 @@ function drawTempleScene(c,W,H,t){
     q160(c,W*(xx+.045),H*.17+wv,W*xx,H*.2);
     cf138(c);
     fS150(c,G208);cf201(c,W*(xx+.032),H*.152+wv*.6,u*.011);});
-  /* أعمدة قدام بتيجان لوتس */
   columnRich(c,W*.065,gy,W*.052,H*.44,pal,349);
   columnRich(c,W*.155,gy,W*.046,H*.38,pal,353);
   columnRich(c,W*.845,gy,W*.046,H*.38,pal,359);
@@ -15789,7 +15660,6 @@ function stallRich(c,x,baseY,w,h,awnCol,sign,goods,t,seed){
     var hcol=["#f5e6c8","#e8b4d8",E209,O208,"#a3e635"][i%5];
     for(var q=0;q<4;q++){var hy=topY+h*.24+hl*q/4;
       fe219(c,q%2?shadeCol(hcol,.82):hcol,hx+((q%2)?w*.016:-w*.016),hy,w*.026,h*.032,0);}}
-  /* عواميد خشب */
   [-.47,.47].forEach((off)=>{var px=x+off*w;
     var pg=lg220(c,px-w*.02,0,px+w*.02,0,N213,D212);
     fq219(c,pg,px-w*.02,topY,w*.04,baseY-topY);
@@ -15802,7 +15672,6 @@ function stallRich(c,x,baseY,w,h,awnCol,sign,goods,t,seed){
     cf201(c,ax+w*.067,awY+awH*.45,w*.067);
     fS150(c,"rgba(0,0,30,.13)");fr163(c,ax,awY+awH*.32,w*.135,awH*.13);}
   fS150(c,"rgba(0,0,30,.25)");fr163(c,x-w*.54,awY+awH*.52,w*1.08,m156(2,h*.012));
-  /* يافطة */
   var sgW=w*.52,sgH=h*.11,sgX=x-sgW/2,sgY=topY+h*.1;
   fu219(c,shadeCol(awnCol,.72),sgX,sgY,sgW,sgH,sgH*.24);
   sx200(c,"rgba(255,240,200,.85)",1.4,sgH*.06);
@@ -15813,7 +15682,6 @@ function stallRich(c,x,baseY,w,h,awnCol,sign,goods,t,seed){
   if(tw>sgW*.86){fs=m156(8,fl139(fs*sgW*.86/m156(tw,1)));
     c.font="900 "+fs+FT169;}
   ft163(c,sign,x,sgY+sgH*.54);
-  /* كاونتر خشب بألواح */
   var cg=lg220(c,0,ctrY,0,baseY,"#b57e42",b213);
   fq219(c,cg,x-w/2,ctrY,w,baseY-ctrY);
   sx200(c,"rgba(70,40,15,.55)",1.2,w*.01);bP151(c);
@@ -15825,7 +15693,6 @@ function stallRich(c,x,baseY,w,h,awnCol,sign,goods,t,seed){
   crateRich(c,x-w*.31,ctrY-h*.02,cw,h*.17,goods[0],seed+1);
   crateRich(c,x,ctrY-h*.02,cw,h*.17,goods[1],seed+7);
   crateRich(c,x+w*.31,ctrY-h*.02,cw,h*.17,goods[2],seed+13);
-  /* ميزان قديم على الطرف */
   var mx=x+w*.42,my=ctrY-h*.03,sway=sn162(t*1.6+seed)*.05;
   sx200(c,p214,1.8,w*.014);lc179(c);
   ln217(c,mx,my,mx,my-h*.2);
@@ -15840,23 +15707,19 @@ function crowdSil(c,x,baseY,s,col,t,seed,dress){
   var bob=ab139(sn162(t*3.2+seed))*s*.02,sw=sn162(t*3.2+seed)*s*.03;
   sh163(c,x+s*.06,baseY+s*.012,s*.24,s*.035,.22);
   fs165(c,col);ss155(c,col);lc179(c);
-  /* رجلين ماشية */
   lw155(c,s*.07);ml217(c,x,baseY-s*.42-bob,x+sw,baseY);
   ml218(c,x,baseY-s*.42-bob,x-sw,baseY);s152(c);
-  /* جسم: جلابية/فستان مدبب */
   var g=lg220(c,x-s*.16,0,x+s*.16,0,shadeCol(col,1.3),shadeCol(col,.7));
   fs165(c,g);bm140(c,x-s*(dress?.2:.15),baseY-s*.4-bob);
   q160(c,x-s*.17,baseY-s*.78-bob,x-s*.07,baseY-s*.84-bob);
   l153(c,x+s*.07,baseY-s*.84-bob);
   q160(c,x+s*.17,baseY-s*.78-bob,x+s*(dress?.2:.15),baseY-s*.4-bob);
   cf138(c);
-  /* دراع شايل شنطة */
   sw200(c,col,s*.06);bm140(c,x+s*.1,baseY-s*.8-bob);
   q160(c,x+s*.24,baseY-s*.66-bob,x+s*.22,baseY-s*.5-bob);s152(c);
   fu219(c,shadeCol(col,1.55),x+s*.14,baseY-s*.52-bob,s*.17,s*.2,s*.03);
   sx200(c,shadeCol(col,.6),1.2,s*.016);
   ba216(c,x+s*.225,baseY-s*.52-bob,s*.05,PI142,0);s152(c);
-  /* راس + غطا راس/طقية */
   var sk=rg220(c,x-s*.04,baseY-s*1.0-bob,1,x,baseY-s*.95-bob,s*.14,bb213,m214);
   fc219(c,sk,x,baseY-s*.95-bob,s*.115);
   fs165(c,dress?shadeCol(col,1.25):"#f5f0e0");bP151(c);
@@ -15986,7 +15849,6 @@ function windmillRich(c,x,baseY,s,t){
   s152(c);
   fS150(c,"#94a3b8");rf201(c,x-s*.09,topY-s*.07,s*.18,s*.13,s*.03);
   ww192(c,.5);fr163(c,x-s*.09,topY-s*.07,s*.06,s*.13);
-  /* ريش بتلف مع الوقت */
   var cx=x,cy=topY-s*.14,rot=t*.9;
   for(i=0;i<8;i++){var a=rot+i/8*TAU142;
     var bx=cx+cs148(a)*s*.34,by=cy+sn162(a)*s*.34;
@@ -15998,7 +15860,6 @@ function windmillRich(c,x,baseY,s,t){
   var hg=rg220(c,cx-s*.03,cy-s*.03,1,cx,cy,s*.09,B213,M211);
   fc219(c,hg,cx,cy,s*.075);
   fS150(c,"#e63946");cf201(c,cx,cy,s*.032);
-  /* ديل توجيه */
   pf163(c,[[x+s*.08,topY-s*.1],[x+s*.34,topY-s*.2],[x+s*.34,topY-s*.02],
     [x+s*.08,topY-s*.04]],"#c7d2e0");}
 function flagEgypt(c,x,y,w,h,t){
@@ -16064,7 +15925,6 @@ function muralPanel(c,x,y,w,h,kind){
       q160(c,x+w*(.18+wv*.3),y+h*.86,x+w*(.26+wv*.3),y+h*.9);}
     s152(c);}
   r153(c);}
-/* مدرسة */
 function drawSchoolScene(c,W,H,t){
   var pal=cp163(false),u=n156(W,H),gy=H*.8,i;
   pal.sky=[[0,t214],[.45,a213],[.78,k214],[1,"#fff3cf"]];
@@ -16082,7 +15942,6 @@ function drawSchoolScene(c,W,H,t){
   grassBlades(c,W*.13,gy+H*.02,H,20,337,t);
   vt216(c,W*.87,0);grassBlades(c,W*.13,gy+H*.02,H,20,347,t);r153(c);
   speck(c,W,gy,H,40,349,"rgba(120,90,50,.3)",3);
-  /* خطوط ملعب وحجلة */
   sw192(c,.8);lw170(c,2,H*.004);
   es175(c,W*.5,H*.93,W*.16,H*.05,0);
   ln217(c,W*.2,H*.9,W*.8,H*.9);
@@ -16129,7 +15988,6 @@ function drawSchoolScene(c,W,H,t){
   s152(c);lw170(c,1.8,u*.005);ml217(c,ckx,cky,ckx+cs148(mnA)*ckr*.78,cky+sn162(mnA)*ckr*.78);
   s152(c);
   fS150(c,"#e63946");cf201(c,ckx,cky,ckr*.12);
-  /* يافطة المدرسة */
   var sx=W*.36,sy=H*.335,sw=W*.28,sh=H*.062;
   sh163(c,W*.5,sy+sh+H*.008,sw*.52,H*.01,.25);
   var sg=lg220(c,0,sy,0,sy+sh,"#1d6fb8","#144a7d");
@@ -16139,7 +15997,6 @@ function drawSchoolScene(c,W,H,t){
   fS150(c,"#fff7ea");tc155(c);
   c.font="900 "+rnd137(H*.04)+FT169;
   ft163(c,"🏫 مدرسة النور",W*.5,sy+sh*.54);
-  /* مدخل مقوس بسلالم */
   fS150(c,"#8a5a2b");archPath(c,W*.462,H*.63,W*.076,H*.17);f152(c);
   var dg=lg159(c,W*.462,0,W*.538,0);
   a161(dg,0,N213);a161(dg,.5,b213);a161(dg,1,T209);
@@ -16155,7 +16012,6 @@ function drawSchoolScene(c,W,H,t){
   muralPanel(c,W*.285,H*.655,W*.105,H*.115,1);
   muralPanel(c,W*.61,H*.655,W*.105,H*.115,2);
   muralPanel(c,W*.74,H*.655,W*.105,H*.115,0);
-  /* سارية علم مصر بيتموّج */
   var fx=W*.5,fy=H*.845;
   sh163(c,fx+u*.02,fy+u*.008,u*.09,u*.014,.22);
   fS150(c,"#94a3b8");ef175(c,fx,fy,u*.035,u*.012,0);
@@ -16163,7 +16019,6 @@ function drawSchoolScene(c,W,H,t){
   fq219(c,pg,fx-m156(2,u*.004),H*.47,m156(4,u*.008),fy-H*.47);
   fS150(c,G208);cf201(c,fx,H*.462,u*.011);
   flagEgypt(c,fx+u*.006,H*.478,W*.085,H*.062,t);
-  /* سور وبوابة قدام */
   fenceRow(c,-W*.01,H*.995,W*.36,H*.085,D214);
   fenceRow(c,W*.65,H*.995,W*.36,H*.085,D214);
   [.365,.635].forEach((gx)=>{
@@ -16188,7 +16043,6 @@ function drawSchoolScene(c,W,H,t){
   butterflyRich(c,W*.22+sn162(t*.7)*W*.02,H*.6+cs148(t*1.2)*H*.025,
     u*.022,O208,t,5);
   vg163(c,W,H,.04,.12);}
-/* سوق شعبي */
 function drawMarketScene(c,W,H,t){
   var pal=cp163(false),u=n156(W,H),gy=H*.84,i;
   pal.sky=[[0,"#5ec2f2"],[.5,"#a8e0fb"],[.82,a214],[1,b214]];
@@ -16235,7 +16089,6 @@ function drawMarketScene(c,W,H,t){
     [N209,E209,O208],t,449);
   stallRich(c,W*.76,H*.855,W*.24,H*.34,P208,"حلويات",
     [Y208,K209,K211],t,457);
-  /* أكشاك قدام كبيرة */
   stallRich(c,W*.2,H*.99,W*.34,H*.46,R208,"طماطم بلدي",
     [E209,I214,N209],t,461);
   stallRich(c,W*.8,H*.99,W*.34,H*.46,B209,"سمك طازة",
@@ -16253,14 +16106,12 @@ function drawMarketScene(c,W,H,t){
     fe219(c,shadeCol(sk[1],.8),sx,sy-sr*1.5,sr*.34,sr*.2,0);
     sx200(c,v213,1.6,sr*.09);ln217(c,sx-sr*.3,sy-sr*1.32,sx+sr*.3,sy-sr*1.32);
     fS150(c,G208);ef175(c,sx,sy-sr*1.52,sr*.26,sr*.13,0);});
-  /* زحمة ناس */
   crowdSil(c,W*.36,H*.97,u*.17,V209,t,5,true);
   crowdSil(c,W*.44,H*.995,u*.19,G213,t,9,false);
   crowdSil(c,W*.585,H*.98,u*.17,A211,t,13,false);
   crowdSil(c,W*.655,H*.995,u*.18,M213,t,17,true);
   crowdSil(c,W*.31,H*.9,u*.12,C212,t,21,false);
   crowdSil(c,W*.7,H*.9,u*.12,"#065f46",t,25,true);
-  /* قطة قاعدة جنب صندوق */
   var catX=W*.9,catY=H*.975,cs=u*.05;
   sh163(c,catX+cs*.2,catY,cs*1.1,cs*.22,.22);
   fS150(c,"#f59e0b");ef175(c,catX,catY-cs*.55,cs*.72,cs*.62,0);
@@ -16276,7 +16127,6 @@ function drawMarketScene(c,W,H,t){
   fS150(c,"#1f2937");
   cc218(c,catX-cs*.3,catY-cs*1.4,cs*.07,catX,catY-cs*1.4,cs*.07);
   vg163(c,W,H,.06,.14);}
-/* قاهرة قديمة */
 function drawOldCairoScene(c,W,H,t){
   var pal=cp163(false),u=n156(W,H),gy=H*.82,i;
   pal.sky=[[0,"#f2a65a"],[.42,"#f7c873"],[.75,b214],[1,a214]];
@@ -16289,7 +16139,6 @@ function drawOldCairoScene(c,W,H,t){
   dc163(c,W*.88,H*.2,u*.038,pal,509);
   drawBirds(c,W,H,t,"rgba(90,45,20,.75)",7,521);
   drawSkylineFar(c,W,gy,H,pal.haze,pal.hazeWin,523);
-  /* مآذن وقباب بعيدة */
   drawMinaret(c,W*.08,gy,H*.58,pal);
   drawMinaret(c,W*.93,gy,H*.64,pal);
   [.24,.78].forEach((dx)=>{
@@ -16324,7 +16173,6 @@ function drawOldCairoScene(c,W,H,t){
   sx200(c,"rgba(110,70,25,.4)",1.2,H*.0022);bP151(c);
   for(i=1;i<10;i++){ml218(c,mx,mtop+(gy-mtop)*i/10,mx+mw,mtop+(gy-mtop)*i/10);}
   s152(c);
-  /* شرائط زخرفية فوق */
   fS150(c,"#1d7a6b");fr163(c,mx,mtop,mw,H*.035);
   fS150(c,G208);bP151(c);
   for(i=0;i<16;i++){var dx=mx+mw*(i+.5)/16,dy=mtop+H*.0175,dr=H*.011;
@@ -16370,13 +16218,11 @@ function drawOldCairoScene(c,W,H,t){
   r153(c);
   sx200(c,Q213,2.4,u*.006);
   archPath(c,px,py,pw,ph);s152(c);
-  /* مقرنصات فوق البوابة */
   fS150(c,"#e8d5b5");bP151(c);
   for(i=0;i<7;i++){var qx=px-pw*.1+pw*1.2*i/7;
     ml218(c,qx,py-ph*.04,qx+pw*.085,py-ph*.04);
     l153(c,qx+pw*.042,py+ph*.015);c.closePath();}
   f152(c);
-  /* سبيل مية على الشمال */
   var sbx=W*.205,sby=gy,sbw=W*.07,sbh=H*.2;
   fS150(c,"#dcb878");rf201(c,sbx,sby-sbh,sbw,sbh,6);
   sx200(c,"rgba(110,70,25,.5)",1.2,H*.0022);
@@ -16390,7 +16236,6 @@ function drawOldCairoScene(c,W,H,t){
   mv155(c,sbx+sbw/2,sby-sbh*.34);
   q160(c,sbx+sbw/2+u*.01,sby-sbh*.16,sbx+sbw/2,sby-sbh*.05);
   s152(c);
-  /* شارع حجري بمنظور */
   var sg3=lg220(c,0,gy,0,H,"#c9a876",q214);
   fq219(c,sg3,0,gy,W,H-gy);
   for(i=0;i<6;i++){var ry=gy+(H-gy)*pw165((i+1)/6,1.4),rh=H*.012+i*H*.004;
@@ -16401,7 +16246,6 @@ function drawOldCairoScene(c,W,H,t){
       mv155(c,cx2+rw,ry);e161(c,cx2,ry,rw,rh,0,0,TAU142);}
     f152(c);}
   speck(c,W,gy,H,70,541,"rgba(90,60,30,.35)",3);
-  /* فوانيس معلقة على حبال */
   sx200(c,"rgba(60,40,20,.65)",1.4,u*.003);
   bm140(c,W*.16,H*.34);
   q160(c,W*.5,H*.44,W*.84,H*.34);s152(c);
@@ -16409,7 +16253,6 @@ function drawOldCairoScene(c,W,H,t){
   hangingLamp(c,W*.5,H*.425,u*.062,t,7);
   hangingLamp(c,W*.7,H*.4,u*.055,t,11);
   drawLaundry(c,W*.16,H*.46,W*.27,H*.52,t,4);
-  /* نخلة وناس وسلة */
   drawPalmRich(c,W*.9,H*.9,u*.4,pal,547,t);
   drawPalmRich(c,W*.06,H*.88,u*.3,pal,557,t);
   crowdSil(c,W*.36,H*.96,u*.15,U214,t,5,false);
@@ -16418,7 +16261,6 @@ function drawOldCairoScene(c,W,H,t){
   crateRich(c,W*.8,H*.97,W*.075,H*.06,O208,563);
   drawBinPlanter(c,W*.17,H*.95,u*.06,pal,"planter");
   vg163(c,W,H,.1,.18);}
-/* غابة */
 function drawForestScene(c,W,H,t){
   var pal=cp163(false),u=n156(W,H),i;
   pal.leaf=[I211,y213,"#4da653"];
@@ -16433,7 +16275,6 @@ function drawForestScene(c,W,H,t){
       al=.1+.07*ab139(sn162(t*.4+i*1.7));
     var rg=lg220(c,0,0,0,H*.85,"rgba(255,246,190,"+al.toFixed(3)+")","rgba(255,246,190,0)");
     pf163(c,[[rx,0],[rx+rw2,0],[rx+rw2+W*.09,H*.85],[rx+W*.09,H*.85]],rg);}
-  /* طبقات مظلة بعيدة */
   [[.34,"rgba(90,160,105,.55)",13],[.46,"rgba(60,130,80,.7)",17],
    [.58,"rgba(35,95,55,.85)",19]].forEach((L,li)=>{
     fs165(c,L[1]);bP151(c);
@@ -16441,7 +16282,6 @@ function drawForestScene(c,W,H,t){
       mv155(c,tx+tr,H*L[0]);ar164(c,tx,H*L[0]-tr*.35,tr,0,TAU142);}
     f152(c);
     fr163(c,0,H*L[0],W,H*.1);});
-  /* أرض الغابة */
   var gg=lg159(c,0,H*.6,0,H);
   a161(gg,0,"#3d8a4a");a161(gg,.5,"#256b34");a161(gg,1,"#123d20");
   fs165(c,gg);bm140(c,0,H*.64);
@@ -16451,7 +16291,6 @@ function drawForestScene(c,W,H,t){
   ef175(c,W*.75,H*.9,W*.26,H*.08,.04);
   grassBlades(c,W,H*.68,H,70,569,t);
   speck(c,W,H*.66,H,34,571,"rgba(20,60,30,.4)",3.4);
-  /* جدول مية متموّج */
   var wg=lg159(c,0,H*.78,0,H);
   a161(wg,0,a213);a161(wg,.5,"#38a8d8");a161(wg,1,"#1e6b9a");
   fs165(c,wg);mq217(c,W*.38,H,W*.44,H*.88,W*.52,H*.8);
@@ -16470,7 +16309,6 @@ function drawForestScene(c,W,H,t){
       tw=.4+.6*ab139(sn162(t*3+i*2.1));
     ga169(c,tw);cf201(c,spx,spy,m156(1.4,H*.0035));}
   ga169(c,1);
-  /* صخور على ضفة الجدول */
   [[.42,.86,.05],[.66,.8,.04],[.46,.97,.065],[.7,.94,.055]].forEach((rk)=>{
     var rx2=W*rk[0],ry2=H*rk[1],rr2=u*rk[2];
     sh163(c,rx2+rr2*.2,ry2+rr2*.3,rr2*1.1,rr2*.3,.25);
@@ -16487,7 +16325,6 @@ function drawForestScene(c,W,H,t){
     dt169(c,W*.045,H*.9,u*.44,pal,607,t);
   dt169(c,W*.96,H*.92,u*.46,pal,613,t);
   dt169(c,W*.2,H*.84,u*.32,pal,617,t);
-    /* جذع واقع بحلقات */
   var lx=W*.24,ly=H*.95,lw=W*.17,lh=H*.045;
   sh163(c,lx+lw/2,ly+lh*.4,lw*.55,lh*.5,.28);
   var lg3=lg220(c,0,ly-lh,0,ly+lh,"#96602c",T209);
@@ -16502,7 +16339,6 @@ function drawForestScene(c,W,H,t){
     e161(c,lx+lw,ly-lh*.25,lh*.62*i/4,lh*.72*i/4,0,0,TAU142);}
   s152(c);
   fS150(c,"#3d8a4a");ef175(c,lx+lw*.4,ly-lh*.95,lw*.3,lh*.32,0);
-  /* سرخس وفطر وورد */
   [[.14,.93],[.36,.88],[.78,.9],[.9,.97],[.08,.82]].forEach((fr,fi)=>{
     var fx=W*fr[0],fy=H*fr[1],fs=u*.07;
     ss155(c,fi%2?V214:y213);lc179(c);
@@ -16520,7 +16356,6 @@ function drawForestScene(c,W,H,t){
   mushroomRich(c,W*.74,H*.97,u*.065,R208,641);
   mushroomRich(c,W*.13,H*.99,u*.055,K211,643);
   flowerBed(c,W*.16,H*.9,W*.15,pal,647,t);
-    /* بومة على فرع */
   var ox=W*.82,oy=H*.6,os=u*.045;
   sw200(c,x213,os*.22);lc155(c);
   mv155(c,ox-os*1.6,oy+os*1.15);
@@ -16541,7 +16376,6 @@ function drawForestScene(c,W,H,t){
       fS150(c,"#fff");cf201(c,ox+sg*os*.28,oy-os*.42,os*.04);}});
   fS150(c,"#f59e0b");ml217(c,ox-os*.12,oy-os*.02,ox+os*.12,oy-os*.02);
   l153(c,ox,oy+os*.16);f152(c);
-  /* يراعات مضيئة + فراشات */
   for(i=0;i<18;i++){var fx2=hash01(659+i*3.7)*W,
       fy2=H*(.42+hash01(659+i*9.1)*.5)+sn162(t*1.4+i*2.3)*H*.012,
       glow=.35+.65*ab139(sn162(t*2+i*1.9));
@@ -16554,7 +16388,6 @@ function drawForestScene(c,W,H,t){
     u*.022,K209,t,11);
   drawBirds(c,W,H,t,"rgba(20,60,35,.65)",4,661);
   vg163(c,W,H,.03,.3);}
-/* مزرعة */
 function drawFarmScene(c,W,H,t){
   var pal=cp163(false),u=n156(W,H),i;
   pal.sky=[[0,t214],[.45,a213],[.78,k214],[1,"#fff3cf"]];
@@ -16564,7 +16397,6 @@ function drawFarmScene(c,W,H,t){
   dc163(c,W*.78,H*.16,u*.045,pal,677);
   dc163(c,W*.93,H*.07,u*.036,pal,683);
   drawBirds(c,W,H,t,"rgba(40,80,50,.7)",6,691);
-  /* تلال بعيدة */
   fS150(c,"rgba(120,195,120,.6)");mq217(c,0,H*.56,W*.3,H*.46,W*.58,H*.55);
   q160(c,W*.82,H*.62,W,H*.54);ll218(c,W,H*.66,0,H*.66);
   f152(c);
@@ -16587,7 +16419,6 @@ function drawFarmScene(c,W,H,t){
   sx200(c,"rgba(90,60,25,.4)",1.4,H*.0024);bP151(c);
   for(i=0;i<=6;i++){ml218(c,vx+(W*i/6-vx)*.34,hy,W*i/6,H);}
   s152(c);
-  /* طريق ترابي للنص */
   var pg=lg220(c,0,hy,0,H,"#e0c491",P214);
   pf163(c,[[vx-W*.016,hy],[vx+W*.016,hy],[W*.56,H],[W*.36,H]],pg);
   speck(c,W,H*.72,H,60,701,"rgba(110,75,35,.35)",3);
@@ -16611,7 +16442,6 @@ function drawFarmScene(c,W,H,t){
   sx200(c,"rgba(90,15,15,.5)",1.2,H*.0022);bP151(c);
   for(i=1;i<8;i++){ml218(c,bx+bw*i/8,by-bh*.72,bx+bw*i/8,by);}
   s152(c);
-  /* سقف */
   var rg=lg220(c,0,by-bh*1.14,0,by-bh*.7,v213,T209);
   fs165(c,rg);ml217(c,bx-bw*.06,by-bh*.7,bx+bw*.14,by-bh*1.02);
   ll218(c,bx+bw*.3,by-bh*1.14,bx+bw*.7,by-bh*1.14);
@@ -16634,10 +16464,8 @@ function drawFarmScene(c,W,H,t){
   archWin(c,bx+bw*.08,by-bh*.62,bw*.13,bh*.24,true);
   archWin(c,bx+bw*.79,by-bh*.62,bw*.13,bh*.24,false);
   windmillRich(c,W*.16,H*.72,u*.42,t);
-  /* سور خشب + بوابة */
   fenceRow(c,-W*.01,H*.8,W*.4,H*.075,N213);
   fenceRow(c,W*.6,H*.8,W*.41,H*.075,N213);
-  /* خيال مآتة */
   var scx=W*.3,scy=H*.86,scs=u*.13;
   sh163(c,scx+scs*.15,scy,scs*.5,scs*.08,.2);
   sw200(c,b213,scs*.07);lc155(c);
@@ -16797,7 +16625,6 @@ function posterRich(c,x,y,w,h,col,title,seed){
       sx200(c,"rgba(90,70,40,.65)",1.6,w*.02);
       lc155(c);
       ml218(c,x+w*.26,ly,x+w*(.62+hash01(seed+i*7)*.24),ly);s152(c);}}
-  /* شريط لاصق على الركنين */
   fS150(c,"rgba(253,230,138,.75)");
   vt216(c,x+w*.08,y);ro163(c,-.6);
   fr163(c,-w*.09,-h*.035,w*.18,h*.07);r153(c);
@@ -16826,14 +16653,11 @@ function deskRich(c,x,baseY,w,h,col,seed){
   rf201(c,x+w*.73,topY+dep*.55+h*.12,w*.08,m156(3,h*.045),3);
   fS150(c,"rgba(0,0,0,.28)");
   fr163(c,x+w*.42,topY+dep*.6,w*.16,h*.62);
-  /* رجلين */
   fq219(c,shadeCol(col,.55),x+w*.05,baseY-h*.14,w*.045,h*.14);
   fr163(c,x+w*.905,baseY-h*.14,w*.045,h*.14);
-  /* لمعة حافة السطح */
   sw192(c,.5);lw170(c,1.4,w*.01);
   ln217(c,x,topY+dep*.35,x+w,topY+dep*.35);}
 function monitorRich(c,x,y,w,h,t,mode){
-  /* توهج الشاشة */
   var gl=rg220(c,x+w/2,y+h/2,4,x+w/2,y+h/2,w*.85,"rgba(120,200,255,.34)","rgba(120,200,255,0)");
   fc219(c,gl,x+w/2,y+h/2,w*.85);
   var bg=lg220(c,x,y,x+w,y+h,"#3a4356","#161c28");
@@ -16875,7 +16699,6 @@ function monitorRich(c,x,y,w,h,t,mode){
   r153(c);
   fS150(c,"#0b0f18");cf201(c,x+w/2,y+h*.945,m156(2,w*.014));
   fc219(c,(sn162(t*3)>-0.6)?M209:I211,x+w*.93,y+h*.945,m156(1.8,w*.011));
-  /* رقبة وقاعدة */
   var ng=lg159(c,x+w*.42,0,x+w*.58,0);
   a161(ng,0,"#4b5568");a161(ng,.5,"#232a38");a161(ng,1,"#39424f");
   fq219(c,ng,x+w*.455,y+h,w*.09,h*.2);
@@ -16962,7 +16785,6 @@ function trainRich(c,x,baseY,w,h,t){
   ll218(c,x+w*.985,y+h*.2,x+w*.015,y+h*.2);cf138(c);
   fS150(c,"#e63946");fr163(c,x,y+h*.66,w,h*.09);
   fS150(c,"#fbbf24");fr163(c,x,y+h*.75,w,h*.03);
-  /* شبابيك منورة بركاب */
   var n=m156(5,rnd137(w/(h*.62)));
   for(i=0;i<n;i++){var wx=x+w*(.045+i*(.91/n)),ww=w*.91/n*.68;
     var wg=lg220(c,wx,y+h*.26,wx,y+h*.58,R213,"#f5b93e");
@@ -16974,14 +16796,12 @@ function trainRich(c,x,baseY,w,h,t){
       bP151(c);e161(c,wx+ww/2,y+h*.62,ww*.26,h*.09,0,PI142,0);f152(c);}
     pf163(c,[[wx+ww*.1,y+h*.6],[wx+ww*.42,y+h*.26],[wx+ww*.6,y+h*.26],
       [wx+ww*.28,y+h*.6]],w154(.35));}
-  /* بابين */
   [.3,.72].forEach((fx)=>{
     sx200(c,"rgba(8,20,50,.75)",2,h*.02);
     rr(c,x+w*fx,y+h*.24,w*.075,h*.62,4);s152(c);
     ml217(c,x+w*(fx+.0375),y+h*.24,x+w*(fx+.0375),y+h*.86);s152(c);
     fS150(c,"#fbbf24");
     cc218(c,x+w*(fx+.028),y+h*.56,m156(2,h*.02),x+w*(fx+.047),y+h*.56,m156(2,h*.02));});
-  /* اسم ونمرة وكشاف */
   fS150(c,"#fff");c.font="900 "+m156(10,h*.13)+FT169;
   tc155(c);
   ft163(c,"سكك حديد مصر",x+w*.5,y+h*.705);
@@ -16989,12 +16809,10 @@ function trainRich(c,x,baseY,w,h,t){
   fc219(c,hl,x+w*.975,y+h*.5,h*.34);
   fS150(c,"#fef9c3");cf201(c,x+w*.975,y+h*.5,h*.055);
   fS150(c,"#f87171");cf201(c,x+w*.025,y+h*.5,h*.04);
-  /* بانتوجراف */
   sx200(c,C212,2,h*.022);lc179(c);
   ml217(c,x+w*.42,y+h*.02,x+w*.5,y-h*.16);
   l153(c,x+w*.58,y+h*.02);
   ml218(c,x+w*.44,y-h*.16,x+w*.56,y-h*.16);s152(c);
-  /* عجل وبوجي */
   fS150(c,"#141a26");fr163(c,x+w*.03,baseY-h*.13,w*.94,h*.1);
   [.14,.3,.68,.84].forEach((fx)=>{
     var wx2=x+w*fx,wr=h*.105;
@@ -17004,17 +16822,14 @@ function trainRich(c,x,baseY,w,h,t){
     bP151(c);for(var s2=0;s2<3;s2++){var a=t*1.2+s2*PI142/3;
       ml218(c,wx2-cs148(a)*wr*.72,baseY-h*.03-sn162(a)*wr*.72,wx2+cs148(a)*wr*.72,baseY-h*.03+sn162(a)*wr*.72);}s152(c);
     fS150(c,"#94a3b8");cf201(c,wx2,baseY-h*.03,wr*.2);});
-  /* بخار خفيف */
   for(i=0;i<5;i++){var ph=(t*.35+i*.21)%1;
     fc219(c,"rgba(240,245,250,"+g144((0.32*(1-ph)))+")",x+w*.9+ph*w*.05,y-h*.05-ph*h*.4,h*(.05+ph*.13));}}
 function floodlightRich(c,x,baseY,s,dir,t){
   var topY=baseY-s;
-  /* مخروط نور */
   var cg=lg220(c,x,topY,x+dir*s*.85,baseY,"rgba(254,249,195,.30)","rgba(254,249,195,0)");
   fs165(c,cg);ml217(c,x,topY+s*.06,x+dir*s*.95,baseY);
   l153(c,x+dir*s*.18,baseY);cf138(c);
   sh163(c,x+s*.08,baseY+s*.015,s*.22,s*.035,.25);
-  /* برج شبكي */
   sx200(c,"#8fa3b8",2,s*.022);lc179(c);
   ml217(c,x-s*.09,baseY,x-s*.03,topY+s*.12);
   ml218(c,x+s*.09,baseY,x+s*.03,topY+s*.12);s152(c);
@@ -17025,7 +16840,6 @@ function floodlightRich(c,x,baseY,s,dir,t){
     ml218(c,x-w0,y0,x+w1,y1);
     ml218(c,x+w0,y0,x-w1,y1);
     ml218(c,x-w0,y0,x+w0,y0);}s152(c);
-  /* رأس الكشافات */
   var hw=s*.34,hh=s*.2,hx=x-hw/2+dir*s*.03,hy=topY-hh*.4;
   var gl=rg220(c,x,hy+hh/2,3,x,hy+hh/2,s*.42,"rgba(254,249,195,.75)","rgba(254,249,195,0)");
   fc219(c,gl,x,hy+hh/2,s*.42);
@@ -17039,7 +16853,6 @@ function floodlightRich(c,x,baseY,s,dir,t){
     circ(c,lx,ly,s*.042);s152(c);}}
 function goalRich(c,x,baseY,w,h,dir){
   sh163(c,x+dir*w*.2,baseY+h*.03,w*.55,h*.06,.2);
-  /* شبكة بمنظور */
   var backX=x+dir*w*.42,topY=baseY-h;
   fS150(c,"rgba(240,248,255,.16)");
   pf163(c,[[x,topY],[backX,topY+h*.14],[backX,baseY],[x,baseY]],
@@ -17051,7 +16864,6 @@ function goalRich(c,x,baseY,w,h,dir){
   for(i=0;i<=5;i++){var fy=i/5;
     ml218(c,x,topY+h*fy,backX,topY+h*.14+(baseY-topY-h*.14)*fy);}
   s152(c);
-  /* قوائم بيضا بلمعة */
   lc179(c);
   sx200(c,I213,3,h*.045);
   ml217(c,backX,baseY,backX,topY+h*.14);
@@ -17062,7 +16874,6 @@ function goalRich(c,x,baseY,w,h,dir){
   ln217(c,x+h*.02,baseY,x+h*.02,topY+h*.02);}
 function drawClassroomScene(c,W,H,t){
   var u=n156(W,H),i,j,pal=cp163(false);
-  /* حيطة دافية + شريط سفلي */
   var wg=lg159(c,0,0,0,H*.78);
   a161(wg,0,"#fdf0d0");a161(wg,.7,aa213);a161(wg,1,"#eed49c");
   fq219(c,wg,0,0,W,H*.78);
@@ -17070,7 +16881,6 @@ function drawClassroomScene(c,W,H,t){
   fq219(c,lg,0,H*.6,W,H*.18);
   fS150(c,G208);fr163(c,0,H*.6,W,m156(3,H*.008));
   speck(c,W,0,H*.58,150,41,"rgba(180,140,70,.16)",3);
-  /* أرضية بلاط بمنظور */
   var fg=lg220(c,0,H*.78,0,H,"#d9b380","#b98d55");
   fq219(c,fg,0,H*.78,W,H*.22);
   sw200(c,"rgba(120,85,40,.45)",2);bP151(c);
@@ -17079,7 +16889,6 @@ function drawClassroomScene(c,W,H,t){
     ml218(c,0,fy,W,fy);}s152(c);
   ww192(c,.1);
   for(i=0;i<6;i++)if(i%2)fr163(c,W*i/6,H*.86,W/6,H*.07);
-  /* شبابيك شمال بنور داخل */
   [.035,.165].forEach((fx,wi)=>{
     var wx=W*fx,wy=H*.09,ww=W*.105,wh=H*.44;
     fS150(c,"#fff7ea");rf201(c,wx-6,wy-6,ww+12,wh+12,10);
@@ -17095,16 +16904,13 @@ function drawClassroomScene(c,W,H,t){
     r153(c);
     sx200(c,"#e8dcc0",3,ww*.05);ml217(c,wx+ww/2,wy,wx+ww/2,wy+wh);
     ml218(c,wx,wy+wh*.5,wx+ww,wy+wh*.5);s152(c);
-    /* ستارة */
     fS150(c,"rgba(224,64,154,.75)");ml217(c,wx-4,wy-4,wx+ww*.3,wy-4);
     q160(c,wx+ww*.14,wy+wh*.5,wx+ww*.26,wy+wh*.96);
     l153(c,wx-4,wy+wh*.96);cf138(c);
     fS150(c,"#b5651d");fr163(c,wx-8,wy+wh+4,ww+16,m156(4,H*.012));
     plantRich(c,wx+ww*.78,wy+wh+6,u*.075,31+wi,t);
-    /* شعاع نور على الأرض */
     pf163(c,[[wx,wy+wh],[wx+ww,wy+wh],[wx+ww+W*.16,H*.97],
       [wx+W*.05,H*.97]],"rgba(255,236,170,.20)");});
-  /* سبورة بدرس عربي */
   var bx=W*.315,by=H*.085,bw=W*.47,bh=H*.46;
   sh163(c,bx+bw*.54,by+bh+H*.015,bw*.54,H*.02,.18);
   var frg=lg220(c,bx,by,bx+bw,by+bh,N213,T214);
@@ -17137,7 +16943,6 @@ function drawClassroomScene(c,W,H,t){
   ll218(c,bx+bw*.84,by+bh*.66,bx+bw*.915,by+bh*.76);s152(c);
   ml217(c,bx+bw*.3,by+bh*.82,bx+bw*.62,by+bh*.82);
   ml218(c,bx+bw*.3,by+bh*.9,bx+bw*.52,by+bh*.9);s152(c);
-  /* رف طباشير */
   fS150(c,"#8b5e34");fr163(c,bx+bw*.06,by+bh+8,bw*.88,m156(4,H*.012));
   ["#fff",F211,C208].forEach((col,i2)=>{
     fu219(c,col,bx+bw*(.14+i2*.09),by+bh+2,bw*.055,m156(4,H*.01),3);});
@@ -17148,13 +16953,11 @@ function drawClassroomScene(c,W,H,t){
   posterRich(c,W*.805,H*.4,W*.085,H*.19,D211,"قواعدنا",2);
   posterRich(c,W*.9,H*.4,W*.085,H*.19,P208,"الحروف",0);
   posterRich(c,W*.03,H*.58,W*.075,H*.16,L209,"اقرأ",1);
-  /* زينة مثلثات فوق */
   sw200(c,"rgba(120,85,40,.6)",2);mq217(c,0,H*.015,W/2,H*.075,W,H*.015);s152(c);
   var bcols=[R208,Y208,D211,L209,P208,U213];
   for(i=0;i<18;i++){var fx=i/17,px=W*fx,
       py=H*.015+sn162(fx*PI142)*H*.045+sn162(t*2+i)*2;
     pf163(c,[[px-W*.016,py],[px+W*.016,py],[px,py+H*.045]],bcols[i%6]);}
-  /* مروحة سقف بتلف */
   var fanX=W*.55,fanY=H*.045;
   sx200(c,M211,3,H*.008);ln217(c,fanX,0,fanX,fanY);
   fS150(c,"rgba(148,163,184,.85)");
@@ -17180,21 +16983,17 @@ function drawClassroomScene(c,W,H,t){
   ef175(c,glX+glR*.1,glY-glR*.55,glR*.22,glR*.15,.2);
   sw192(c,.5);lw155(c,1.6);es175(c,glX,glY,glR*.45,glR,0);
   es175(c,glX,glY,glR,glR*.4,0);
-  /* تخت بمنظور: صفين × ٣ */
   var deskCols=["#b9743a",N213,"#c07f42"];
   for(j=0;j<2;j++){var rowY=H*(.9+j*.085),dw=W*(.17+j*.035),dh=H*(.1+j*.028);
     for(i=0;i<3;i++){var dx=W*(.3+i*.21)-(j?W*.02:0);
-      /* كرسي ورا التخت */
       fu219(c,shadeCol(L209,.8+j*.15),dx+dw*.18,rowY-dh*.62,dw*.64,dh*.5,5);
       sw192(c,.35);lw155(c,2);ln217(c,dx+dw*.24,rowY-dh*.44,dx+dw*.76,rowY-dh*.44);
       deskRich(c,dx,rowY,dw,dh,deskCols[(i+j)%3],i*7+j);
-      /* كتاب ومقلمة على التخت */
       fu219(c,bcols[(i*2+j)%6],dx+dw*.14,rowY-dh-dh*.24+2,dw*.3,dh*.13,3);
       ww192(c,.85);
       rf201(c,dx+dw*.17,rowY-dh-dh*.24+4,dw*.24,dh*.07,2);
       fu219(c,bcols[(i*3+j+2)%6],dx+dw*.6,rowY-dh-dh*.22,dw*.26,dh*.12,4);
       fS150(c,G208);cf201(c,dx+dw*.73,rowY-dh-dh*.16,m156(2,dh*.035));}}
-  /* شنط على الأرض */
   [[.27,.97,P208],[.72,.985,D211]].forEach((bp)=>{
     fu219(c,bp[2],W*bp[0],H*bp[1]-H*.075,W*.045,H*.075,8);
     fu219(c,shadeCol(bp[2],1.3),W*bp[0]+W*.008,H*bp[1]-H*.05,W*.029,H*.036,6);
@@ -17203,7 +17002,6 @@ function drawClassroomScene(c,W,H,t){
   vg163(c,W,H,.05,.12);}
 function drawOfficeScene(c,W,H,t){
   var u=n156(W,H),i,pal=cp163(false);
-  /* حيطة + ألواح */
   var wg=lg159(c,0,0,0,H*.8);
   a161(wg,0,"#dbe7f5");a161(wg,.65,"#c3d5ec");a161(wg,1,"#a9c0de");
   fq219(c,wg,0,0,W,H*.8);
@@ -17245,7 +17043,6 @@ function drawOfficeScene(c,W,H,t){
   sx200(c,L214,4,ww*.02);ml217(c,wx+ww/3,wy,wx+ww/3,wy+wh);
   ml218(c,wx+ww*2/3,wy,wx+ww*2/3,wy+wh);
   ml218(c,wx,wy+wh*.52,wx+ww,wy+wh*.52);s152(c);
-  /* ستارة شرائح فوق */
   fS150(c,"rgba(244,247,251,.92)");
   for(i=0;i<6;i++)fr163(c,wx+4,wy+4+i*H*.016,ww-8,H*.011);
   sw200(c,"rgba(120,140,170,.8)",2);ln217(c,wx+ww*.9,wy,wx+ww*.9,wy+H*.16);
@@ -17300,7 +17097,6 @@ function drawOfficeScene(c,W,H,t){
   deskRich(c,W*.27,H*.9,W*.46,H*.2,"#7a5230",9);
   monitorRich(c,W*.335,H*.47,W*.19,H*.21,t,"code");
   monitorRich(c,W*.545,H*.5,W*.155,H*.175,t,"chart");
-  /* كيبورد بمفاتيح */
   var kbX=W*.38,kbY=H*.715,kbW=W*.2,kbH=H*.045;
   fS150(c,"#232a38");rf201(c,kbX,kbY,kbW,kbH,6);
   for(var r2=0;r2<3;r2++)for(i=0;i<12;i++){
@@ -17325,7 +17121,6 @@ function drawOfficeScene(c,W,H,t){
   fS150(c,"#161c28");rf201(c,W*.655,H*.665,W*.026,H*.05,4);
   var pg=lg220(c,0,H*.665,0,H*.715,B212,V209);
   fu219(c,pg,W*.658,H*.67,W*.02,H*.04,3);
-  /* لمبة مكتب */
   sx200(c,C212,3,H*.008);lc179(c);
   bm140(c,W*.295,H*.75);
   q160(c,W*.27,H*.62,W*.315,H*.56);s152(c);
@@ -17336,7 +17131,6 @@ function drawOfficeScene(c,W,H,t){
   pf163(c,[[W*.3,H*.545],[W*.35,H*.545],[W*.365,H*.59],[W*.288,H*.59]],
     O208);
   fS150(c,"#fef3c4");ef175(c,W*.326,H*.59,W*.036,H*.01,0);
-  /* كرسي مكتب */
   var chX=W*.5,chY=H*.97;
   sh163(c,chX+W*.01,chY,W*.085,H*.018,.24);
   var chg=lg159(c,chX-W*.07,0,chX+W*.07,0);
@@ -17355,7 +17149,6 @@ function drawOfficeScene(c,W,H,t){
     cf201(c,chX+W*fx,chY,H*.011);});
   plantRich(c,W*.94,H*.97,u*.17,67,t);
   plantRich(c,W*.225,H*.93,u*.11,73,t);
-  /* إضاءة سقف */
   [.3,.62].forEach((fx)=>{
     var lx=W*fx;
     fS150(c,"#f4f7fb");rf201(c,lx-W*.07,H*.012,W*.14,H*.026,7);
@@ -17370,7 +17163,6 @@ function drawSunsetScene(c,W,H,t){
   a161(sg,.52,"#b23a6d");a161(sg,.7,"#ff7e47");
   a161(sg,.86,"#ffb75e");a161(sg,1,J213);
   fq219(c,sg,0,0,W,H);
-  /* نجوم فوق بتلمع */
   for(i=0;i<110;i++){var sx=hash01(i*3+1)*W,sy=hash01(i*7+2)*H*.4,
       tw=.35+.65*ab139(sn162(t*1.6+i*1.9));
     fc219(c,"rgba(255,255,240,"+g144((tw*(1-sy/(H*.45))))+")",sx,sy,i%11===0?2.4:1.4);}
@@ -17391,7 +17183,6 @@ function drawSunsetScene(c,W,H,t){
   ww192(c,.55);bP151(c);
   e161(c,sunX-sunR*.34,sunY-sunR*.42,sunR*.34,sunR*.18,-.6,0,TAU142);
   f152(c);r153(c);
-  /* سحاب ملوّن طبقات */
   var sunsetPal={cloud:"rgba(255,170,140,.92)",
     cloudShade:"rgba(140,60,110,.9)",cloudHi:"rgba(255,220,180,.95)",
     shadowA:.2};
@@ -17404,7 +17195,6 @@ function drawSunsetScene(c,W,H,t){
   dc163(c,W*.12,H*.14,u*.05,darkPal,17);
   dc163(c,W*.9,H*.38,u*.052,darkPal,19);
   drawBirds(c,W,H*.8,t,"rgba(35,16,60,.9)",7,23);
-  /* جبال بعيدة ضبابية */
   function ridge(baseY,amp,col,seed){
     var rgd=lg220(c,0,baseY-amp,0,H,col,"rgba(24,10,46,.96)");
     fs165(c,rgd);bm140(c,0,baseY);
@@ -17444,7 +17234,6 @@ function drawSunsetScene(c,W,H,t){
   dt169(c,W*.2,H*.965,u*.2,palD,83,t);
   dt169(c,W*.83,H*.96,u*.17,palD,89,t);
   grassBlades(c,W,H*.93,H,190,97,t);
-  /* مركب صياد ظل بيتمايل */
   var bx=W*.66+sn162(t*.3)*W*.012,by=H*.9+sn162(t*1.7)*H*.006;
   fS150(c,"#1d1038");
   ml217(c,bx-W*.055,by,bx+W*.055,by);
@@ -17460,7 +17249,6 @@ function drawSunsetScene(c,W,H,t){
   fc219(c,"rgba(255,214,110,"+g144((0.7+0.3*sn162(t*3)))+")",bx+W*.04,by-H*.012,3.4);
   var fg2=rg220(c,bx+W*.04,by-H*.012,1,bx+W*.04,by-H*.012,u*.05,"rgba(255,214,110,.5)","rgba(255,214,110,0)");
   fc219(c,fg2,bx+W*.04,by-H*.012,u*.05);
-  /* يراعات أول الليل */
   for(i=0;i<16;i++){var fx2=hash01(i*11+5)*W,
       fy2=H*(.82+hash01(i*13+7)*.15)+sn162(t*1.8+i*2)*5,
       pu=.4+.6*ab139(sn162(t*2.4+i*1.3));
@@ -17488,7 +17276,6 @@ function drawStationScene(c,W,H,t){
   for(i=0;i<16;i++){var vx=bx+bw*i/16;
     ml218(c,vx,by,vx,baseY);}s152(c);
   speck(c,W,by,baseY,140,113,"rgba(140,100,55,.18)",3);
-  /* كورنيش + سقف */
   fS150(c,"#8a5a2b");fr163(c,bx-W*.012,by-H*.018,bw+W*.024,H*.026);
   var rg=lg220(c,0,H*.13,0,by,o214,"#7c3f12");
   fs165(c,rg);bm140(c,bx-W*.03,by-H*.01);
@@ -17500,7 +17287,6 @@ function drawStationScene(c,W,H,t){
   for(i=0;i<=12;i++){var fx=i/12;
     ml218(c,bx-W*.03+(bw+W*.06)*fx,by-H*.01-sn162(fx*PI142)*H*.145,bx-W*.03+(bw+W*.06)*fx,by+H*.005-sn162(fx*PI142)*H*.1);}
   s152(c);
-  /* برج ساعة في النص */
   var tw=W*.13,tx=W*.5-tw/2,ty=H*.16;
   var tg=lg220(c,tx,0,tx+tw,0,"#f0d5ab","#c79a5e");
   fq219(c,tg,tx,ty,tw,by-ty+H*.02);
@@ -17510,7 +17296,6 @@ function drawStationScene(c,W,H,t){
   fS150(c,G208);cf201(c,tx+tw/2,ty-H*.082,H*.011);
   clockRich(c,W*.5,H*.255,u*.055,t);
   archWin(c,tx+tw*.22,H*.345,tw*.56,H*.09,true);
-  /* يافطة المحطة */
   var signW=W*.34,signX=W*.5-signW/2,signY=H*.445;
   sh163(c,W*.51,signY+H*.085,signW*.52,H*.014,.2);
   var sgr=lg220(c,signX,signY,signX,signY+H*.075,"#1f7a4d","#0f4d2e");
@@ -17520,7 +17305,6 @@ function drawStationScene(c,W,H,t){
   fS150(c,"#fde68a");c.font="900 "+(H*.05)+FT169;
   tc155(c);
   ft163(c,"🚉 محطة مصر",W*.5,signY+H*.04);
-  /* شبابيك مقوّسة + أبواب */
   for(i=0;i<6;i++){var wx2=bx+bw*(.055+i*.155);
     if(i===2||i===3)continue;
     archWin(c,wx2,H*.545,bw*.085,H*.15,i%2===0);}
@@ -17530,7 +17314,6 @@ function drawStationScene(c,W,H,t){
     var dg=lg220(c,0,H*.53,0,H*.72,S213,"#d98a2b");
     fs165(c,dg);archPath(c,dx+4,H*.535,dw-8,H*.185);f152(c);
     sw200(c,"rgba(90,55,20,.8)",2.6);ln217(c,dx+dw/2,H*.535,dx+dw/2,H*.72);});
-  /* مظلة رصيف بأعمدة */
   var canY=H*.565;
   pf163(c,[[W*.02,canY],[W*.98,canY],[W*.94,canY-H*.045],
     [W*.06,canY-H*.045]],"#2a6b8a");
@@ -17544,7 +17327,6 @@ function drawStationScene(c,W,H,t){
     fS150(c,"#33566b");fr163(c,px-4,canY,8,H*.72-canY);
     ww192(c,.35);fr163(c,px-4,canY,2.6,H*.72-canY);
     pf163(c,[[px-14,canY+H*.05],[px,canY],[px+14,canY+H*.05]],"#33566b");});
-  /* قطر واقف بيتحرك ببطء */
   var trx=W*.06+sn162(t*.22)*W*.018;
   trainRich(c,trx,H*.845,W*.88,H*.24,t);
   var pfY=H*.845;
@@ -17557,7 +17339,6 @@ function drawStationScene(c,W,H,t){
   fS150(c,"#1f2937");
   for(i=0;i<24;i++)if(i%2)fr163(c,W*i/24,H*.858,W/24,H*.014);
   speck(c,W,pfY,H*.93,150,127,"rgba(90,70,45,.25)",3);
-  /* قضبان وفلنكات وحصى */
   fS150(c,"#6b5a48");fr163(c,0,H*.93,W,H*.07);
   speck(c,W,H*.93,H,260,131,"rgba(50,40,30,.4)",4);
   speck(c,W,H*.93,H,160,137,"rgba(200,185,165,.35)",3);
@@ -17584,7 +17365,6 @@ function drawStationScene(c,W,H,t){
   drawLampRich(c,W*.955,H*.845,u*.3,pal,-1);
   plantRich(c,W*.35,H*.85,u*.09,139,t);
   plantRich(c,W*.65,H*.85,u*.09,149,t);
-  /* لوحة مواعيد */
   var tbX=W*.44,tbY=H*.6,tbW=W*.12,tbH=H*.1;
   fS150(c,"#161c28");rf201(c,tbX,tbY,tbW,tbH,7);
   sw200(c,G208,2.4);rr(c,tbX,tbY,tbW,tbH,7);s152(c);
@@ -17626,7 +17406,6 @@ function drawStadiumScene(c,W,H,t){
     ba216(c,cx,cy,cr,0,TAU142);f152(c);
     if(i%5===0){fS150(c,"rgba(242,196,155,.95)");
       ba216(c,cx,cy-cr*1.15,cr*.55,0,TAU142);f152(c);}}
-  /* أعلام جمهور بتموّج */
   for(i=0;i<7;i++){var fx=W*(.09+i*.135),fy=standY+H*(.06+hash01(i*7)*.1),
       wv=sn162(t*5+i*1.8)*3;
     sw200(c,L213,2.2);ln217(c,fx,fy+H*.05,fx,fy);
@@ -17636,7 +17415,6 @@ function drawStadiumScene(c,W,H,t){
       q160(c,fx+W*.02,fy+H*.024+wv,fx,fy+H*.026);
       cf138(c);}}
   r153(c);
-  /* سقف المدرجات + يافطة */
   pf163(c,[[0,standY+H*.055],[W,standY+H*.055],[W*.97,standY-H*.01],
     [W*.03,standY-H*.01]],"#141f42");
   fS150(c,"rgba(167,139,250,.5)");fr163(c,0,standY+H*.048,W,3);
@@ -17652,7 +17430,6 @@ function drawStadiumScene(c,W,H,t){
       on=sn162(t*6+i*1.4)>0;
     fs165(c,on?"#fef9c3":A211);
     cc218(c,lx,signY+5,3.2,lx,signY+H*.085-5,3.2);}
-  /* لوحة نتيجة */
   var sbX=W*.045,sbY=H*.075,sbW=W*.15,sbH=H*.11;
   fS150(c,"#0b1120");rf201(c,sbX,sbY,sbW,sbH,9);
   sw200(c,S209,2.6);rr(c,sbX,sbY,sbW,sbH,9);s152(c);
@@ -17684,7 +17461,6 @@ function drawStadiumScene(c,W,H,t){
       w154(.09));}
   grassBlades(c,W,pitchY+H*.02,H,230,151,t);
   speck(c,W,pitchY,H,180,157,"rgba(10,70,35,.3)",3);
-  /* خطوط الملعب بمنظور */
   sw192(c,.92);lc179(c);
   function pitchLine(x0,y0,x1,y1,wdt){
     lw155(c,wdt);ln217(c,x0,y0,x1,y1);}
@@ -17706,7 +17482,6 @@ function drawStadiumScene(c,W,H,t){
       dir>0?-PI142*.42:PI142*.58,dir>0?PI142*.42:PI142*1.42);
     s152(c);
     fS150(c,"#fff");cf201(c,sx+dir*W*.115,H*.83,3.6);});
-  /* أركان بعلم */
   [[.045,1],[.955,-1]].forEach((cn)=>{
     var cx=W*cn[0],cy=H*.645;
     sw200(c,Y208,3);ln217(c,cx,cy,cx,cy-H*.055);
@@ -17722,7 +17497,6 @@ function drawStadiumScene(c,W,H,t){
   for(i=0;i<5;i++){var a=i/5*TAU142-PI142/2+t*.4;
     cf201(c,W*.5+cs148(a)*u*.02,ballY+sn162(a)*u*.02,u*.0085);}
   cf201(c,W*.5,ballY,u*.009);
-  /* كونفيتي نازل */
   for(i=0;i<48;i++){var cfx=hash01(i*7.3)*W,
       cfy=(hash01(i*11.7)*H+t*H*.07*(0.6+hash01(i*3)))%H,
       rot=t*3+i;
@@ -17774,7 +17548,6 @@ function drawSchoolyardScene(c,W,H,t){
   vt216(c,W*.86,0);
   grassBlades(c,W*.14,gy+H*.015,H,26,413,t);r153(c);
   speck(c,W,gy,H,70,415,"rgba(120,90,50,.28)",3);
-  /* خطوط ملعب وحجلة */
   sw192(c,.85);lw170(c,2.4,H*.005);
   es175(c,W*.5,H*.935,W*.17,H*.052,0);
   ml217(c,W*.18,H*.905,W*.82,H*.905);
@@ -17810,7 +17583,6 @@ function drawSchoolyardScene(c,W,H,t){
     m156(4,u*.008),fy-H*.47);
   fS150(c,G208);cf201(c,fx,H*.462,u*.011);
   flagEgypt(c,fx+u*.006,H*.478,W*.08,H*.058,t);
-  /* زحليقة ملوّنة شمال */
   var sx=W*.1,sy=H*.86;
   sh163(c,sx+u*.1,sy+u*.01,u*.2,u*.03,.22);
   sw200(c,M211,u*.022);lc179(c);
@@ -17829,7 +17601,6 @@ function drawSchoolyardScene(c,W,H,t){
   bm140(c,sx-u*.06,sy-u*.34);
   q160(c,sx+u*.1,sy-u*.12,sx+u*.24,sy-u*.03);s152(c);
   fS150(c,"#f59e0b");rf201(c,sx-u*.13,sy-u*.42,u*.19,u*.07,u*.025);
-  /* مرجيحتين يمين بيتحركوا */
   var wx=W*.88,wy=H*.86;
   sh163(c,wx+u*.03,wy+u*.01,u*.22,u*.03,.22);
   sw200(c,D214,u*.026);lc179(c);
@@ -17845,7 +17616,6 @@ function drawSchoolyardScene(c,W,H,t){
     ml218(c,px+u*.035,py,bx+u*.04,by);s152(c);
     var bg2=lg220(c,bx-u*.06,by,bx+u*.06,by,j?F211:B212,j?g213:B209);
     fu219(c,bg2,bx-u*.065,by,u*.13,u*.035,u*.014);});
-  /* سيسو + كرة سلة */
   var seeA=sn162(t*1.7)*.14;
   vt216(c,W*.68,H*.9);ro163(c,seeA);
   var wg2=lg220(c,-u*.16,0,u*.16,0,Y208,A209);
@@ -17890,7 +17660,6 @@ function drawLibraryScene(c,W,H,t){
   a161(wg,0,D212);a161(wg,.6,"#5a3d22");
   a161(wg,1,"#472e17");
   fq219(c,wg,0,0,W,H*.82);
-  /* ألواح خشب حيطة */
   sx200(c,"rgba(30,18,8,.35)",1.4,H*.0025);
   bP151(c);
   for(i=1;i<10;i++){ml218(c,W*i/10,0,W*i/10,H*.82);}
@@ -17919,14 +17688,12 @@ function drawLibraryScene(c,W,H,t){
   shelfRich(c,W*.205,H*.16,W*.14,H*.54,463);
   shelfRich(c,W*.805,H*.12,W*.17,H*.62,467);
   shelfRich(c,W*.655,H*.16,W*.14,H*.54,469);
-  /* سلم متحرك على رف */
   sw200(c,N213,u*.018);lc179(c);
   ml217(c,W*.63,H*.78,W*.7,H*.2);
   ml218(c,W*.675,H*.78,W*.745,H*.2);s152(c);
   lw155(c,u*.012);bP151(c);
   for(i=0;i<7;i++){var ly=H*(.26+i*.075);
     ml218(c,W*(.695-i*.009),ly,W*(.74-i*.009),ly);}s152(c);
-  /* ساعة وملصقات */
   clockRich(c,W*.5,H*.62,u*.045,t);
   posterRich(c,W*.345,H*.16,W*.07,H*.17,B209,"اقرأ",471);
   posterRich(c,W*.585,H*.16,W*.07,H*.17,g213,"قصص",472);
@@ -21703,7 +21470,6 @@ function drawAnimal(c,kind,s,p,cu){
   if(p.zzz){fS150(c,"#7c3aed");c.font="900 "+(s*.13)+FT169;
     c.textAlign="center";ft163(c,"Z z",s*.42,-s*.5);}
   r153(c);}
-/*٢٥٢: رمز غمزة/قلوب لغير البشري*/
 function exprMark252(c,s,p,y,dx){
   dx=dx||s*.14;
   if(p.hearts){fS150(c,"#e11d48");
@@ -22259,7 +22025,6 @@ function drawPropArt44(c,kind,s,t,style,wheelAng){
   vt216(c,0,tr.dy*s);
   tn163(c,0,r.bottom);ro163(c,tr.rot);tn163(c,0,-r.bottom);
   c.drawImage(im,r.x,r.y,r.w,r.h);r153(c);
-  /*١١٢ محور عجل*/
   var wh112=(typeof WHEEL112!==UN172)?WHEEL112[kind]:null;
   if(wh112&&wheelAng!=null&&ab139(f148(wheelAng))>0.001){
     vt216(c,0,tr.dy*s);
@@ -26184,7 +25949,6 @@ function drawStrokesList(c,list,W,H,tr,tint,progress,layerVis){
   r153(c);}
 /*رسم عنصر عند الأصل وانعكاسه*/
 function drawElementContent(c,el,s,sc,t,W,H,tr,forExport){
-    /*٢١٥: عنصري للمعاينة بس*/
     if(forExport&&((el.type==="text"&&ph189(el.text))
       ||(el.type==="image"&&!el.src)))return;
     if(el.type==="char"){
@@ -26456,7 +26220,6 @@ function drawSceneInner46(c,W,H,sc,t,forExport,ghostAlpha,camOverride,opts){
         drawElementContent(c,el,gs,sc,gh.gt,W,H,gtr,forExport);
         r153(c);});}
     if(!ghostAlpha&&el.reflect&&!(!forExport&&typeof PREFS!==UN172&&lw182())){
-      /*٢٥٤: انعكاس أرضي حقيقي*/
       var im254=el.type==="image"?getImg(el.src):null;
       var rg=reflectPlan254(el,s,W,H,
         im254&&im254.naturalWidth?im254.naturalWidth/im254.naturalHeight:null,
@@ -26469,7 +26232,7 @@ function drawSceneInner46(c,W,H,sc,t,forExport,ghostAlpha,camOverride,opts){
         v153(c);
         ga169(c,c148(tr.opacity,1)
           *cf141(el.reflectOp,0.3,0,0.6)*fa266);
-        c.beginPath();c.rect(0,y0254+bi266*bh266,W,bh266+1);
+        c.beginPath();c.rect(0,y0254+bi266*bh266,W,bh266);
         c.clip();
         tn163(c,cx254,y0254);c.scale(1,-rg.squash);
         tn163(c,-cx254,-y0254);
@@ -27540,7 +27303,6 @@ da141("keydown",armAudio110,true);
 $("playBtn").onclick=()=>{playing?pausePlay():startPlay();};
 $("loopBtn").onclick=()=>{toggleLoop();};
 $("muteBtn").onclick=()=>{setMuted191(!muted190);};
-/*١٩١: كتم واحد من كل الأسطح*/
 function setMuted191(v,quiet192){muted190=!!v;
   if(typeof PREFS!=="undefined"&&PREFS){PREFS.muted192=muted190;
     if(!quiet192)sp142();}/*١٩٢*/
@@ -28174,6 +27936,8 @@ function addSceneAfter(){
    ns.fx=normalizeFx275(scene().fx);/*٢٧٥*/
    ns.transition=normTrans111(scene().transition);/*٢٧٧*/
    ns.cam=inheritCam278(scene().cam);/*٢٧٨*/
+   Object.assign(ns.audio,inheritMusic281(scene().audio));/*٢٨١*/
+   ns.duration=inheritDur283(scene().duration);/*٢٨٣*/
    ns.dof={bg:c148(scene().dof&&scene().dof.bg,6),
      fg:c148(scene().dof&&scene().dof.fg,6)};
   P.scenes.splice(cs173+1,0,ns);cs173++;
@@ -30196,6 +29960,7 @@ function audioHTML(sc){
      SH171+'قصّ أحلى حتة وتتكرر طول المشهد، ونفس الملف لأي مشهد من غير تخزين زيادة.</span></div>'
     :HN149+'>ارفع أغنية (لحد ٢.٥ ميجا) وقصّ أحلى حتة — بتتخلط في المصدّر زي الجاهزة.</div>')+
   LB174+'صوت الموسيقى</label>'+RI174+'musVol" min="0" max="1" step="0.05" value="'+a.musicVol+'"></div>'+
+  (ps181()>1?RW174+CI174+'musicAll282">🎵 طبّق الموسيقى على كل المشاهد'+BT149+DV149:'')+
   LB174+'صوتك</label>'+
     CI174+'recBtn">'+(recording?"⏹️ وقّف التسجيل":"🎙️ سجّل صوتك")+BT149+
     CI174+'upAudio">📁 ارفع ملف صوت'+BT149+
@@ -30803,6 +30568,7 @@ function bindPanel(sc,el){
   aH274("trAll236",transAll236,"الانتقال","🌊");
   aH274("fxAll276",fxAll276,"المؤثرات","🎉");/*٢٨٠: زرّاهما في المشهد*/
   aH274("camAll279",camAll279,"الكاميرا الآمنة","🎥");
+  aH274("musicAll282",musicAll282,"الموسيقى","🎵");/*٢٨٢: زره في الصوت*/
   so173("durR");
   db216("fx",b=>{
     sn156();sc.fx.type=b.dataset.fx;s141();});
@@ -33318,7 +33084,6 @@ function runDiagnostics(){
       else add("ترميز MP4 المباشر (WebCodecs)","warn",
         "موجود بس "+(!caps.avc?"H.264":"AAC")+" مش مدعوم — التصدير هيرجع للمسجّل العادي وهيتقالك قبل ما يبدأ");});
   });});
-  /* ٢) التقاط الكانفس */
   chain=chain.then(()=>{return step(()=>{
     var cv=mkC();cv.width=64;cv.height=64;
     if(cv.captureStream){
@@ -33353,14 +33118,12 @@ function runDiagnostics(){
       catch(e){done(null);return Promise.resolve();}} /* فايرفوكس بيرمي على اسم microphone */
     done(null);return Promise.resolve();
   });});
-  /* ٤) مشاركة الملفات */
   chain=chain.then(()=>{return step(()=>{
     if(shr164())add("مشاركة الملفات (Web Share)","pass",
       "تقدر تشارك الفيديو والصور وملف المشروع لواتساب وغيره مباشرة");
     else add("مشاركة الملفات (Web Share)","warn",
       "مش مدعومة هنا — التصدير هيتنزّل كملف بدل المشاركة المباشرة");
   });});
-  /* ٥) التخزين المحلي والحصّة */
   chain=chain.then(()=>{return step(()=>{
     var probe="animstudio_diag_probe",okWrite=false,used=0;
     try{ls141().setItem(probe,"1");
@@ -33401,14 +33164,12 @@ function runDiagnostics(){
         resolve();
       });});
   });});
-  /* ٧) اللمس والقرص */
   chain=chain.then(()=>{return step(()=>{
     var pe=("PointerEvent" in window),mt=navigator.maxTouchPoints||0;
     add("اللمس والقرص بإصبعين",pe&&mt>=2?"pass":(pe?"warn":"fail"),
       "Pointer Events: "+(pe?"موجودة":"مش موجودة")+
       " — أقصى نقط لمس: "+mt+(mt>=2?" (القرص للتكبير والتدوير المفروض يشتغل)":""));
   });});
-  /* ٨) النطق الآلي العربي */
   chain=chain.then(()=>{return step(()=>{
     if(!("speechSynthesis" in window)){
       add("النطق الآلي العربي","warn","مش مدعوم في المتصفح ده (معاينة بس أصلًا)");
@@ -33419,7 +33180,6 @@ function runDiagnostics(){
       ar.length?("فيه صوت عربي: "+ar[0].name+" ("+ar[0].lang+")")
         :"مفيش صوت عربي مثبّت — النطق ممكن يطلع بلكنة غريبة أو ميشتغلش");
   });});
-  /* ٩) الشاشة والبيئة */
   chain=chain.then(()=>{return step(()=>{
     add("الشاشة والبيئة","pass",
       window.innerWidth+"×"+window.innerHeight+" (نافذة)، الشاشة "+
@@ -33986,7 +33746,6 @@ function exportGIF(opts){
       (plan.dither?" • تنقيط ناعم":"")+DV149+
       GI174+'gifCancel">✖️ إلغاء'+BT149);
     k157("gifCancel",()=>{gifCancelled=true;});}
-  /*١٥٤: عيّنات لوحة*/
   var samples=[0,.25,.5,.75,1].map((u154)=>{
     var fi=n156(plan.frames-1,rnd137(u154*(plan.frames-1)));
     var cv=renderFrameCanvas(plan.w,plan.h,gifFrameTime(plan,fi));
