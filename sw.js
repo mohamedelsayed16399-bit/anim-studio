@@ -6,7 +6,7 @@
    تحديث فوري بعد كده: غيّر رقم CACHE110 وارفع الملفين معًا؛
    تحديث index.html لوحده بيوصّل في الفتحة اللي بعدها (تحديث خلفي). */
 "use strict";
-var CACHE110 = "animstudio-v119";
+var CACHE110 = "animstudio-v601";
 var SHELL110 = ["./", "./index.html"];
 
 self.addEventListener("install", function (e) {
@@ -49,6 +49,7 @@ self.addEventListener("fetch", function (e) {
             c.put("./index.html", copy);
           });
         }
+        if (!res || !res.ok) throw new Error("net");
         return res;
       }).catch(function () {
         /* أوفلاين: التنقّل يرجع لهيكل التطبيق المخزّن */
@@ -56,7 +57,9 @@ self.addEventListener("fetch", function (e) {
           return caches.match("./index.html", { ignoreSearch: true });
         return hit;
       });
-      return hit || net; /* cache-first، والتحديث بيحصل في الخلفية */
+      /* network-first: نسخة قديمة مكسورة في الكاش ما تحجبش الإصلاح؛
+         الكاش للرجوع أوفلاين بس */
+      return net.catch(function () { return hit; });
     })
   );
 });
