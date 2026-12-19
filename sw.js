@@ -6,7 +6,7 @@
    تحديث فوري بعد كده: غيّر رقم CACHE110 وارفع الملفين معًا؛
    تحديث index.html لوحده بيوصّل في الفتحة اللي بعدها (تحديث خلفي). */
 "use strict";
-var CACHE110 = "animstudio-v608";
+var CACHE110 = "animstudio-v616";
 var SHELL110 = ["./", "./index.html"];
 
 self.addEventListener("install", function (e) {
