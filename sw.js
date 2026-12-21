@@ -1,7 +1,7 @@
 /* AnimStudio service worker: network-first shell, offline fallback.
    Stale cache must never block a fix: always try the network first,
    fall back to the cached shell only when offline. */
-const CACHE110 = "animstudio-v984";
+const CACHE110 = "animstudio-v992";
 const SHELL110 = ["./", "./index.html"];
 
 self.addEventListener("install", (e) => {
