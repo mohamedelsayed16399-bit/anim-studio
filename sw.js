@@ -2,15 +2,33 @@
    app/merge scripts, font and art library. Scripts carry ?v= so a new
    index.html (network-first) always points at fresh code, while repeat
    visits and offline use the cached copy instantly. */
-const CACHE = "animstudio-unified-v12";
-const SHELL = ["./", "./index.html", "./app.js?v=r11", "./merge.js?v=r11",
+const CACHE = "animstudio-unified-v13";
+const SHELL = ["./", "./index.html", "./app.js?v=r11", "./merge.js?v=r12",
   "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
   "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  /* جولة 12: رحّل مكتبة الصور من الكاش القديم قبل حذفه، فلا تُعاد
+     تنزيل ~10MB ولا تضيع مكتبة الأوفلاين مع كل تحديث. */
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    for (const k of await caches.keys()) {
+      if (k === CACHE) continue;
+      try {
+        const old = await caches.open(k);
+        for (const req of await old.keys()) {
+          if (/\/assets\/art\//.test(new URL(req.url).pathname) && !(await cache.match(req))) {
+            const res = await old.match(req);
+            if (res) await cache.put(req, res);
+          }
+        }
+      } catch (_) {}
+      await caches.delete(k);
+    }
+    await self.clients.claim();
+  })());
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
