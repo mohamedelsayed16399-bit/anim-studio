@@ -1189,7 +1189,44 @@ var CHORDS={folk:[[0,0],[7,0],[9,1],[5,0]],calm:[[0,0],[9,1],[5,0],[7,0]],
   lullaby:[[0,0],[9,1],[5,0],[7,0]],kids:[[0,0],[5,0],[7,0],[0,0]],
   epic:[[0,1],[8,0],[3,0],[10,0]],march:[[0,0],[7,0],[0,0],[7,0]]};
 function chordProg(style){return (CHORDS[style]||CHORDS.folk).map(function(c){return c.slice()})}
-var musicStats={melody:0,bass:0,pad:0,perc:0,chordSeq:[]};
+/* لحن مولّد فوق التقدم الوتري: الجملة الأولى هي الموتيف الأصلي كما هو، وكل جملة
+   بعدها تنويع حتمي البذرة (نفس الأسلوب والجملة = نفس النغمات في التشغيل والتصدير):
+   التقاط نغمات الوتر الحالي، خطوات عابرة، سكتات، وزخارف قصيرة، وخاتمة تعود لبيت
+   الموتيف. لا عشوائية حرة فلا نشاز ولا اختلاف بين المعاينة والتصدير. */
+var MAJOR=[0,2,4,5,7,9,11],MINOR=[0,2,3,5,7,8,10];
+var MOTIFS={folk:[0,1,2,4,5,4,2,1],calm:[0,2,4,7,4,2],kids:[0,1,3,1,0,-2,-3,-2],
+  epic:[0,3,5,7,5,3,4,0],march:[0,0,4,4,5,4,2,1],lullaby:[2,4,5,4,2,1,0,1]};
+var MBASE={folk:262,calm:262,kids:392,epic:196,march:262,lullaby:262};
+function degSemi(scale,deg){var oct=Math.floor(deg/7);return scale[deg-oct*7]+12*oct}
+function melodyPhrase(style,phrase){
+  var motif=MOTIFS[style]||MOTIFS.folk,scale=style==='epic'?MINOR:MAJOR;
+  var prog=CHORDS[style]||CHORDS.folk;
+  if(!phrase)return motif.map(function(d){return{deg:d,semi:degSemi(scale,d),rest:false,orn:false}});
+  var seed=2166136261;for(var s=0;s<style.length;s++)seed=(seed^style.charCodeAt(s))*16777619;
+  seed=(seed^(phrase*2654435761))>>>0;
+  function rng(){seed=(seed+0x6D2B79F5)>>>0;var t=seed;t=Math.imul(t^(t>>>15),t|1);
+    t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
+  var out=motif.map(function(d,pos){
+    if(pos===motif.length-1)return{deg:motif[0],semi:degSemi(scale,motif[0]),rest:false,orn:false};
+    var r=rng(),deg=d,rest=false;
+    if(pos>0&&r<0.16)rest=true;
+    else if(r<0.50){ /* التقاط أقرب نغمة من وتر هذا الموضع */
+      var chord=prog[Math.floor(pos/2)%prog.length];
+      var cs=[chord[0],chord[0]+(chord[1]?3:4),chord[0]+7],best=d,bestScore=1e9;
+      for(var cand=d-4;cand<=d+4;cand++){var semi=((degSemi(scale,cand)%12)+12)%12;
+        for(var k=0;k<3;k++){var dist=Math.abs(semi-((cs[k]%12)+12)%12);dist=Math.min(dist,12-dist);
+          var score=dist+Math.abs(cand-d)*0.6;
+          if(score<bestScore){bestScore=score;best=cand}}}
+      deg=best;}
+    else if(r<0.66)deg=Math.max(-3,Math.min(9,d+(rng()<0.5?-1:1)));
+    return{deg:deg,semi:degSemi(scale,deg),rest:rest,orn:!rest&&pos>0&&rng()<0.16};
+  });
+  var same=out.every(function(n,pos){return !n.rest&&n.deg===motif[pos]});
+  if(same){var d2=motif[2]>6?motif[2]-1:motif[2]+1;
+    out[2]={deg:d2,semi:degSemi(scale,d2),rest:false,orn:false};}
+  return out;
+}
+var musicStats={melody:0,bass:0,pad:0,perc:0,rest:0,orn:0,chordSeq:[],melodySeq:[]};
 function startMusic(style,vol,dest){
   stopMusic();if(style==='none')return null;
   var ac=ensureAudio();if(!ac)return null;
@@ -1211,12 +1248,25 @@ function startMusic(style,vol,dest){
     var g=ac.createGain();g.gain.value=accent?0.5:0.22;
     src.connect(f);f.connect(g);g.connect(gain);src.start();musicStats.perc++;}catch(e){}}
   var prog=CHORDS[style]||CHORDS.folk;
+  var mBase=MBASE[style]||262,mScale=style==='epic'?MINOR:MAJOR;
+  var curPhrase=-1,phraseNotes=null;
   function tick(){if(!alive)return;
     var idx=i%notes.length;
     var chord=prog[Math.floor(i/2)%prog.length];
     var cRoot=root*Math.pow(2,chord[0]/12);
-    tone(notes[idx],style==='epic'?'sawtooth':style==='kids'?'square':'triangle',style==='kids'?0.4:0.9,0.42);
-    musicStats.melody++;i++;
+    var phrase=Math.floor(i/notes.length);
+    if(phrase!==curPhrase){curPhrase=phrase;phraseNotes=melodyPhrase(style,phrase);}
+    var mn=phraseNotes[idx];
+    if(mn.rest)musicStats.rest++;
+    else{var mType=style==='epic'?'sawtooth':style==='kids'?'square':'triangle';
+      var mPeak=style==='kids'?0.4:0.9,mDur=Math.min(0.6,tempo/1000*1.05);
+      if(mn.orn){tone(mBase*Math.pow(2,degSemi(mScale,mn.deg-1)/12),mType,mPeak*0.55,0.09);
+        musicStats.orn++;}
+      tone(mBase*Math.pow(2,mn.semi/12),mType,mPeak,mDur,mn.orn?0.08:0);
+      musicStats.melodySeq.push(mn.semi);
+      if(musicStats.melodySeq.length>128)musicStats.melodySeq.shift();
+      musicStats.melody++;}
+    i++;
     if(i%2===0){ /* الباس على جذر الوتر الحالي، ويتناوب مع خامسته */
       tone((i/2)%2===1?cRoot:cRoot*1.5,'sine',0.7,0.6);musicStats.bass++;}
     if(idx%2===0){ /* وسادة الوتر الحالي: جذر + ثالثة (صغيرة/كبيرة) + خامسة لمدة وترين */
@@ -1420,8 +1470,8 @@ window.__proEditor={
   getCaption:function(){return capOf(scene())},setCaption:setCap,sanitizeCaption:sanitizeCap,
   captionStyles:CAP_STYLES.map(function(x){return x[0]}),
   musicStats:function(){return JSON.parse(JSON.stringify(musicStats))},
-  resetMusicStats:function(){musicStats={melody:0,bass:0,pad:0,perc:0,chordSeq:[]}},
-  chordProg:chordProg,
+  resetMusicStats:function(){musicStats={melody:0,bass:0,pad:0,perc:0,rest:0,orn:0,chordSeq:[],melodySeq:[]}},
+  chordProg:chordProg,melodyPhrase:melodyPhrase,
   startMusic:startMusic,stopMusic:stopMusic,musicInWindow:musicInWindow,
   setTab:function(t){tab=t;renderTabs();renderPanel()},
   drawStoryFrame:drawStoryFrame,playSfx:playSfx,
