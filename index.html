@@ -210,7 +210,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r32';
+  var s=document.createElement('script');s.src='merge.js?v=r33';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -218,7 +218,7 @@
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  var edLoaded=false,edLoading=false;
  function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
-  var s=document.createElement('script');s.src='editor.js?v=r17';
+  var s=document.createElement('script');s.src='editor.js?v=r18';
   s.onload=function(){edLoaded=true;edLoading=false;window.__proEditor.open()};
   s.onerror=function(){edLoading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل محرر المسارات — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -241,7 +241,7 @@
  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
-   if(!list.length)return;var cache=await caches.open("animstudio-unified-v33");
+   if(!list.length)return;var cache=await caches.open("animstudio-unified-v34");
    for(var i=0;i<list.length;i++){var f=list[i].file;
      while(document.hidden||!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
      if(await cache.match(f))continue;
@@ -251,6 +251,56 @@
  }).catch(()=>{})};
  if("requestIdleCallback" in window)requestIdleCallback(()=>setTimeout(run,15000),{timeout:60000});
  else setTimeout(run,20000);
+}catch(e){}})();
+</script>
+
+<script>
+/* جولة 33: جولة تعريفية أول فتح تغطي الشاشة (4 خطوات، تخطي/التالي،
+   تُحفظ على الجهاز فلا تظهر ثانية، وزر «🧭 جولة» يعيدها أي وقت). */
+(function(){try{
+ var KEY='animstudio_tour_v1';
+ var STEPS=[
+  ['🎬 أهلًا بيك في استوديو الأنيميشن الموحد','حرّك × استوديو الرسوم في مكان واحد: 36 شخصية و41 خلفية و43 قالبًا، وكل شغلك محفوظ على جهازك ويشتغل أوفلاين.'],
+  ['🔀 مركز الدمج والقصة العمودية','من زر «الدمج» اكتب سكربت وحوّله لمشاهد عمودية 9:16: بطل وخلفية وكاميرا وانتقال وفرع تفاعلي يختار فيه المشاهد، ثم صدّر فيديو جاهزًا للنشر.'],
+  ['🎬 محرر المسارات','خط زمني متعدد المسارات: شخصيات وحيوانات وعناصر وحركات وكاميرا وكابشن وموسيقى — وابحث في المكتبة بالعربي من أي تبويب.'],
+  ['📲 ثبّته وصدّر','زر «ثبّت APK» فوق بيخلي الاستوديو تطبيقًا على موبايلك، والتصدير MP4 من المحرر والقصة العمودية. يلا نبدأ!']];
+ var idx=0,ov=null;
+ function seen(){try{return localStorage.getItem(KEY)==='1'}catch(e){return true}}
+ function mark(){try{localStorage.setItem(KEY,'1')}catch(e){}}
+ function close(){mark();if(ov)ov.style.display='none'}
+ function render(){
+  if(!ov){ov=document.createElement('div');ov.id='tourOverlay';
+   ov.setAttribute('role','dialog');ov.setAttribute('aria-label','جولة تعريفية');
+   ov.style.cssText='position:fixed;inset:0;z-index:700;display:none;align-items:center;justify-content:center;background:rgba(8,2,24,.86);padding:18px';
+   ov.innerHTML='<div style="background:#1f0d38;border:2px solid #7c3aed;border-radius:22px;padding:22px;max-width:480px;width:100%;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.65)">'+
+    '<h2 id="tourTitle" style="margin:0 0 10px;font-size:22px;color:#fff"></h2>'+
+    '<p id="tourBody" style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#e9d5ff"></p>'+
+    '<div id="tourDots" aria-hidden="true" style="letter-spacing:6px;margin-bottom:14px;color:#f472b6"></div>'+
+    '<button id="tourNext" type="button" style="display:block;width:100%;min-height:56px;border:none;border-radius:14px;background:linear-gradient(90deg,#c2187a,#7c3aed);color:#fff;font-size:17px;font-weight:900;cursor:pointer"></button>'+
+    '<button id="tourSkip" type="button" style="display:block;width:100%;min-height:48px;margin-top:8px;border:1px solid #4c2a8a;border-radius:14px;background:#2a1450;color:#e9d5ff;font-size:15px;font-weight:800;cursor:pointer">تخطي الجولة</button></div>';
+   document.body.appendChild(ov);
+   document.getElementById('tourSkip').onclick=close;
+   document.getElementById('tourNext').onclick=function(){
+    if(idx>=STEPS.length-1)close();else{idx++;render()}};
+   document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&ov&&ov.style.display==='flex')close()});}
+  document.getElementById('tourTitle').textContent=STEPS[idx][0];
+  document.getElementById('tourBody').textContent=STEPS[idx][1];
+  document.getElementById('tourDots').textContent=
+   STEPS.map(function(_,i){return i===idx?'●':'○'}).join('');
+  document.getElementById('tourNext').textContent=
+   idx>=STEPS.length-1?'🚀 يلا نبدأ':'التالي ←';
+  ov.style.display='flex';
+  var nx=document.getElementById('tourNext');if(nx)nx.focus();}
+ function open(){idx=0;render()}
+ window.__animTour={open:open,close:close,seen:seen,steps:STEPS.length};
+ function addBtn(host){if(!host||host.querySelector('#tourBtn'))return;
+  var b=document.createElement('button');b.id='tourBtn';b.type='button';
+  b.textContent='🧭 جولة';b.setAttribute('aria-label','إعادة الجولة التعريفية');
+  b.style.cssText='background:#2a1450;color:#e9d5ff;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px';
+  b.onclick=open;host.appendChild(b)}
+ addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
+ if(!seen())open();
 }catch(e){}})();
 </script>
 </body>

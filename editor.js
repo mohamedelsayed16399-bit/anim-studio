@@ -1,4 +1,4 @@
-/* محرر المسارات الاحترافي — استوديو الأنيميشن الموحد (جولة 15: مكتبات موسعة + مؤثرات/إضاءة/انتقالات/كاميرا + كي-فريم مواضع + مؤثرات صوتية + قوالب قصص + تصدير أنعم)
+/* محرر المسارات الاحترافي — استوديو الأنيميشن الموحد (جولة 33: بحث عربي مطبَّع داخل مكتبات المحرر كلها + جولة 15: مكتبات موسعة + مؤثرات/إضاءة/انتقالات/كاميرا + كي-فريم مواضع + مؤثرات صوتية + قوالب قصص + تصدير أنعم)
    خط زمني متعدد المسارات + حيوانات وشخصيات متحركة + خلفيات غنية
    قابلة للسحب والتكبير + تبويبات سفلية + تصدير فيديو. هوية أصلية:
    برقوقي غامق × فيروزي × كهرماني. كل الرسم إجرائي أصلي بلا أصول خارجية. */
@@ -992,6 +992,28 @@ function addItem(kind,type,name){
   sc.items.push(it);selId=it.id;selClip=it.id;save();renderAll();
   toast('أُضيف '+name+' — اسحبه على الشاشة');
 }
+/* جولة 33: بحث داخل مكتبة عناصر المحرر نفسها (شخصيات/حيوانات/عناصر/
+   حركات/خلفيات/مؤثرات/صوت) بتطبيع عربي: همزات وتاء مربوطة وألف
+   مقصورة وأرقام عربية وتشكيل، مع بقاء تركيز البحث وموضع المؤشر. */
+var libQuery='';
+try{libQuery=String(localStorage.getItem('animProLibSearch')||'').slice(0,60)}catch(e){}
+function normAr(v){return String(v==null?'':v)
+  .replace(/[\u064B-\u0652\u0640]/g,'')
+  .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+  .replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})
+  .replace(/[^\u0621-\u064A0-9a-zA-Z ]/g,' ')
+  .replace(/\s+/g,' ').trim().toLowerCase()}
+function libMatch(label){var q=normAr(libQuery);if(!q)return true;
+  return normAr(label).indexOf(q)>=0}
+function libFilter(list){return list.filter(function(x){return libMatch(x[1])})}
+function libSearchHtml(total,shown){
+  return '<div class="proCtl"><input type="text" id="ppLibSearch" maxlength="60" '+
+   'placeholder="🔍 ابحث في المكتبة… (بقره، طبيبه، نيل، مطر)" '+
+   'aria-label="بحث في مكتبة المحرر" value="'+esc(libQuery)+'" '+
+   'style="min-height:48px;font-size:16px">'+
+   '<b aria-live="polite">'+shown+' من '+total+'</b></div>'+
+   (shown?'':'<p style="color:#fbbf24;margin:6px 4px">لا نتيجة مطابقة — جرّب كلمة تانية أو امسح البحث.</p>')}
 function renderPanel(){
   var p=$('proPanel'),sc=scene(),it=selItem(),h='';
   if(tab==='add'){
@@ -1011,15 +1033,21 @@ function renderPanel(){
     '<div class="proCtl"><label>مدة المشهد</label><input type="range" id="ppDur" min="3" max="15" step="0.5" value="'+sc.dur+'"><b>'+sc.dur+'ث</b></div>'+
     '<div class="proCtl"><label>اسم المشهد</label><input type="text" id="ppName" value="'+esc(sc.name)+'"></div>';
   }else if(tab==='chars'){
-    h='<p style="margin:0 0 8px;color:#c4b5e8">اضغط شخصية لإضافتها للمشهد، ثم اسحبها وحرّكها من تبويب «حركات»:</p><div class="proGrid">'+
-      HUMANS.map(function(x){return '<button class="proCard" data-char="'+x[0]+'" data-name="'+x[1].split(' ')[1]+'">'+x[1]+'</button>'}).join('')+'</div>';
+    var charsF=libFilter(HUMANS);
+    h=libSearchHtml(HUMANS.length,charsF.length)+
+    '<p style="margin:0 0 8px;color:#c4b5e8">اضغط شخصية لإضافتها للمشهد، ثم اسحبها وحرّكها من تبويب «حركات»:</p><div class="proGrid">'+
+      charsF.map(function(x){return '<button class="proCard" data-char="'+x[0]+'" data-name="'+x[1].split(' ').slice(1).join(' ')+'">'+x[1]+'</button>'}).join('')+'</div>';
   }else if(tab==='props'){
-    h='<p style="margin:0 0 8px;color:#c4b5e8">حيوانات متحركة وعناصر مشهد:</p><div class="proGrid">'+
-      ANIMALS.map(function(x){return '<button class="proCard" data-animal="'+x[0]+'" data-name="'+x[1].split(' ')[1]+'">'+x[1]+'</button>'}).join('')+
-      PROPS.map(function(x){return '<button class="proCard" data-prop="'+x[0]+'" data-name="'+x[1].split(' ')[1]+'">'+x[1]+'</button>'}).join('')+'</div>';
+    var animF=libFilter(ANIMALS),propF=libFilter(PROPS);
+    h=libSearchHtml(ANIMALS.length+PROPS.length,animF.length+propF.length)+
+    '<p style="margin:0 0 8px;color:#c4b5e8">حيوانات متحركة وعناصر مشهد:</p><div class="proGrid">'+
+      animF.map(function(x){return '<button class="proCard" data-animal="'+x[0]+'" data-name="'+x[1].split(' ').slice(1).join(' ')+'">'+x[1]+'</button>'}).join('')+
+      propF.map(function(x){return '<button class="proCard" data-prop="'+x[0]+'" data-name="'+x[1].split(' ').slice(1).join(' ')+'">'+x[1]+'</button>'}).join('')+'</div>';
   }else if(tab==='moves'){
-    h='<p style="margin:0 0 8px;color:#c4b5e8">'+(it?('حركة «'+esc(it.name)+'» الحالية — اختر حركة:'):'اختر عنصرًا من الشاشة أو الخط الزمني أولًا، ثم طبّق الحركة:')+'</p><div class="proGrid">'+
-      MOTIONS.map(function(m){return '<button class="proCard" data-motion="'+m[0]+'" '+(it&&it.motion===m[0]?'style="background:#0d9488"':'')+'>'+m[1]+'</button>'}).join('')+'</div>';
+    var motF=libFilter(MOTIONS);
+    h=libSearchHtml(MOTIONS.length,motF.length)+
+    '<p style="margin:0 0 8px;color:#c4b5e8">'+(it?('حركة «'+esc(it.name)+'» الحالية — اختر حركة:'):'اختر عنصرًا من الشاشة أو الخط الزمني أولًا، ثم طبّق الحركة:')+'</p><div class="proGrid">'+
+      motF.map(function(m){return '<button class="proCard" data-motion="'+m[0]+'" '+(it&&it.motion===m[0]?'style="background:#0d9488"':'')+'>'+m[1]+'</button>'}).join('')+'</div>';
   }else if(tab==='anim'){
     if(!it)h='<p style="color:#c4b5e8;margin:4px">اختر عنصرًا من الشاشة أو الخط الزمني لتعديل حجمه وسرعته ومسافته واتجاهه.</p>';
     else h='<b>'+esc(it.name)+'</b>'+
@@ -1033,23 +1061,30 @@ function renderPanel(){
     '<button class="proBtn" data-act="dupitem">📄 تكرار العنصر</button>'+
     '<button class="proBtn" data-act="delitem">🗑 حذف العنصر</button></div>';
   }else if(tab==='bg'){
-    h='<div class="proGrid">'+BGS.map(function(b){
+    var bgF=libFilter(BGS),artF=libFilter(ART_BGS);
+    h=libSearchHtml(BGS.length+ART_BGS.length,bgF.length+artF.length)+
+    '<div class="proGrid">'+bgF.map(function(b){
       return '<button class="proCard" data-bg="'+b[0]+'" '+(sc.bg===b[0]?'style="background:#0d9488"':'')+'>'+b[1]+'</button>'}).join('')+
-      ART_BGS.map(function(b){
+      artF.map(function(b){
       return '<button class="proCard" data-bg="'+b[0]+'" '+(sc.bg===b[0]?'style="background:#0d9488"':'')+'>🖼 '+b[1]+'</button>'}).join('')+'</div>'+
     '<div class="proCtl"><label>تكبير الخلفية</label><input type="range" id="ppBgZoom" min="1" max="2.2" step="0.05" value="'+(sc.bgZoom||1)+'"><b>'+Math.round((sc.bgZoom||1)*100)+'%</b></div>'+
     '<p style="color:#c4b5e8;margin:4px">اسحب أي مكان فارغ على الشاشة لتحريك الخلفية، أو كبّرها من هنا.</p>';
   }else if(tab==='fx'){
-    h='<p style="margin:0 0 6px;color:#e9d5ff;font-weight:800">✨ مؤثرات المشهد</p><div class="proGrid">'+
-      FX.map(function(x){return '<button class="proCard" data-fx="'+x[0]+'" '+(sc.fx===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
+    var fxF=libFilter(FX),liF=libFilter(LIGHTS),trF=libFilter(TRANS),camF=libFilter(CAMS);
+    h=libSearchHtml(FX.length+LIGHTS.length+TRANS.length+CAMS.length,
+      fxF.length+liF.length+trF.length+camF.length)+
+    '<p style="margin:0 0 6px;color:#e9d5ff;font-weight:800">✨ مؤثرات المشهد</p><div class="proGrid">'+
+      fxF.map(function(x){return '<button class="proCard" data-fx="'+x[0]+'" '+(sc.fx===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
     '<p style="margin:10px 0 6px;color:#e9d5ff;font-weight:800">💡 إضاءة</p><div class="proGrid">'+
-      LIGHTS.map(function(x){return '<button class="proCard" data-light="'+x[0]+'" '+(sc.light===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
+      liF.map(function(x){return '<button class="proCard" data-light="'+x[0]+'" '+(sc.light===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
     '<p style="margin:10px 0 6px;color:#e9d5ff;font-weight:800">🎞 انتقال من المشهد السابق</p><div class="proGrid">'+
-      TRANS.map(function(x){return '<button class="proCard" data-trans="'+x[0]+'" '+(sc.trans===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
+      trF.map(function(x){return '<button class="proCard" data-trans="'+x[0]+'" '+(sc.trans===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
     '<p style="margin:10px 0 6px;color:#e9d5ff;font-weight:800">🎥 حركة كاميرا</p><div class="proGrid">'+
-      CAMS.map(function(x){return '<button class="proCard" data-cam="'+x[0]+'" '+(sc.cam===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>';
+      camF.map(function(x){return '<button class="proCard" data-cam="'+x[0]+'" '+(sc.cam===x[0]?'style="background:#0d9488"':'')+'>'+x[1]+'</button>'}).join('')+'</div>';
   }else if(tab==='audio'){
-    h='<div class="proGrid">'+MUSIC.map(function(m){
+    var musF=libFilter(MUSIC),sfxF=libFilter(SFX);
+    h=libSearchHtml(MUSIC.length+SFX.length,musF.length+sfxF.length)+
+    '<div class="proGrid">'+musF.map(function(m){
       return '<button class="proCard" data-music="'+m[0]+'" '+(sc.music.style===m[0]?'style="background:#0d9488"':'')+'>'+m[1]+'</button>'}).join('')+'</div>'+
     '<div class="proCtl"><label>مستوى الموسيقى</label><input type="range" id="ppVol" min="0" max="1" step="0.05" value="'+sc.music.vol+'"><b>'+Math.round(sc.music.vol*100)+'%</b></div>'+
     '<div class="proCtl"><label>نص الكابشن</label><input type="text" id="ppCap" maxlength="140" value="'+esc(sc.caption.text)+'"></div>'+
@@ -1061,12 +1096,19 @@ function renderPanel(){
     '<div class="proCtl"><button class="proBtn" id="ppKaraoke" aria-pressed="'+capOf(sc).karaoke+'">'+(capOf(sc).karaoke?'🎤 تتبع الكلمة: يعمل':'🎤 تتبع الكلمة: مقفل')+'</button>'+
     '<button class="proBtn" id="ppCapAll">📋 طبّق الكابشن على كل المشاهد</button></div>'+
     '<p style="margin:10px 0 6px;color:#e9d5ff;font-weight:800">🔊 مؤثر صوتي عند رأس التشغيل ('+playT.toFixed(1)+'ث)</p><div class="proGrid">'+
-      SFX.map(function(x){return '<button class="proCard" data-sfx="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+      sfxF.map(function(x){return '<button class="proCard" data-sfx="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
     '<div class="proCtl"><button class="proBtn" id="ppSpeak">🗣 اسمع الكابشن</button>'+
     '<button class="proBtn" id="ppSfxClear">🧹 مسح مؤثرات المشهد ('+(sc.sfx?sc.sfx.length:0)+')</button></div>'+
     '<p style="color:#c4b5e8;margin:4px">الموسيقى والمؤثرات مولّدة داخل التطبيق وتُدمج في الفيديو المصدَّر في توقيتها.</p>';
   }
   p.innerHTML=h;
+  var libIn=$('ppLibSearch');
+  if(libIn)libIn.addEventListener('input',function(){
+    libQuery=libIn.value.slice(0,60);
+    try{localStorage.setItem('animProLibSearch',libQuery)}catch(e){}
+    var pos=libIn.selectionStart;renderPanel();
+    var again=$('ppLibSearch');
+    if(again){again.focus();try{again.setSelectionRange(pos,pos)}catch(e){}}});
   p.querySelectorAll('[data-char]').forEach(function(b){b.onclick=function(){addItem('char',b.getAttribute('data-char'),b.getAttribute('data-name'))}});
   p.querySelectorAll('[data-animal]').forEach(function(b){b.onclick=function(){addItem('animal',b.getAttribute('data-animal'),b.getAttribute('data-name'))}});
   p.querySelectorAll('[data-prop]').forEach(function(b){b.onclick=function(){addItem('prop',b.getAttribute('data-prop'),b.getAttribute('data-name'))}});
@@ -1474,6 +1516,9 @@ window.__proEditor={
   chordProg:chordProg,melodyPhrase:melodyPhrase,
   startMusic:startMusic,stopMusic:stopMusic,musicInWindow:musicInWindow,
   setTab:function(t){tab=t;renderTabs();renderPanel()},
+  libSearch:function(q){if(q!=null){libQuery=String(q).slice(0,60);
+    try{localStorage.setItem('animProLibSearch',libQuery)}catch(e){}renderPanel()}
+    return libQuery},normAr:normAr,
   drawStoryFrame:drawStoryFrame,playSfx:playSfx,
   sfxStats:function(){return JSON.parse(JSON.stringify(sfxStats))},
   libs:{animals:ANIMALS.map(function(x){return x[0]}),humans:HUMANS.map(function(x){return x[0]}),
