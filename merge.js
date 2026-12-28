@@ -346,8 +346,35 @@ $('mgFxVid').onclick=function(){
 var VBG=['assets/art/bg-street-eg.webp','assets/art/bg-living-room.webp','assets/art/bg-garden.webp',
  'assets/art/bg-library.webp','assets/art/bg-city-night.webp','assets/art/bg-cafe.webp'];
 var vImgs={},vPlaying=false;
-var VCHAR=['char-kid-stand','char-kid-walk','char-kid-wave','char-kid-jump']; /* بطل واحد ثابت طوال القصة */
-VCHAR.forEach(function(n){var f='assets/art/'+n+'.webp';var im=new Image();im.onload=function(){if(!vPlaying&&lastScenes.length)drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1)};im.src=f;vImgs[f]=im});
+/* جولة 9: بطل القصة العمودية قابل للاختيار من ٨ شخصيات مرسومة،
+   مرساة فم ولون بشرة وعرض فم مضبوطة لكل بطل، والاختيار محفوظ على
+   الجهاز. أوضاع البطل المختار فقط تُحمَّل (كسول) فلا يثقل الفتح. */
+var HEROES={kid:{label:'🧒 ولد',mouth:[.51,.258],mw:.115,skin:'#e79a63',dx:{walk:.115,wave:.035,jump:.01}},
+ man:{label:'🧑 راجل',mouth:[.50,.155],mw:.055,skin:'#e8a06a',dx:{walk:.05,wave:.02,jump:0},dy:{wave:.032}},
+ woman:{label:'👩 ست',mouth:[.50,.148],mw:.050,skin:'#f0b183',dx:{walk:.05,wave:.01,jump:0},dy:{wave:.028}},
+ grandma:{label:'👵 جدة',mouth:[.50,.165],mw:.060,skin:'#eebd93',dx:{walk:.03,wave:-.07,jump:0},dy:{wave:.012}},
+ hero:{label:'🦸 بطل خارق',mouth:[.50,.135],mw:.050,skin:'#e8a06a',dx:{walk:.05,wave:.01,jump:0},dy:{wave:.032}},
+ pharaoh:{label:'👑 فرعون',mouth:[.50,.195],mw:.055,skin:'#d99e6a',dx:{walk:.03,wave:-.07,jump:0},dy:{wave:.012}},
+ queen:{label:'👸 ملكة',mouth:[.50,.200],mw:.050,skin:'#eebd93',dx:{walk:.03,wave:-.04,jump:0},dy:{wave:.030}},
+ doctor:{label:'🩺 دكتور',mouth:[.50,.195],mw:.075,skin:'#e8a06a',dx:{walk:.06,wave:.02,jump:0}}};
+var vertHero='kid';
+try{var vh=localStorage.getItem('animstudio_vert_hero_v1');if(vh&&HEROES[vh])vertHero=vh}catch(e){}
+function loadHeroPoses(){['stand','walk','wave','jump'].forEach(function(p){
+ var f='assets/art/char-'+vertHero+'-'+p+'.webp';if(vImgs[f])return;
+ var im=new Image();im.onload=function(){if(!vPlaying&&lastScenes.length)drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1)};
+ im.src=f;vImgs[f]=im})}
+function setVertHero(id){if(!HEROES[id])return false;vertHero=id;
+ try{localStorage.setItem('animstudio_vert_hero_v1',id)}catch(e){}
+ loadHeroPoses();
+ [].forEach.call(document.querySelectorAll('[data-hero]'),function(b){b.classList.toggle('on',b.dataset.hero===id)});
+ if(lastScenes.length)drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
+ return true}
+Object.keys(HEROES).forEach(function(id){var b=document.createElement('button');
+ b.className='mergeBtn2'+(id===vertHero?' on':'');b.textContent=HEROES[id].label;b.dataset.hero=id;
+ b.setAttribute('aria-label','بطل القصة: '+HEROES[id].label);
+ b.onclick=function(){setVertHero(id);voiceOut('بطل القصة العمودية دلوقتي: '+HEROES[id].label+' — هيظهر في المعاينة والتصدير وفمه هيتحرك مع التعليق.')};
+ $('mgHeroes').appendChild(b)});
+loadHeroPoses();
 VBG.forEach(function(f){var im=new Image();im.onload=function(){if(!vPlaying&&lastScenes.length)drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1)};im.src=f;vImgs[f]=im});
 function wrapText(c,text,maxW){var words=text.split(/\s+/),lines=[],line='';
  words.forEach(function(w){var t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});
@@ -363,7 +390,18 @@ function vertPoseFor(idx,p,total){
  return 'stand';
 }
 /* جولة 8: مزامنة شفاه البطل مع مستوى صوت التعليق (مرساة فم لكل وضع) */
-var MOUTH_AT={stand:[.51,.258],walk:[.625,.252],wave:[.545,.258],jump:[.52,.258]};
+
+/* جولة 9: شكل الفم حسب حرف الكابشن الحالي (viseme عربي تقريبي):
+   م/ب إغلاق، و/ش/ج تدوير، س/ز/ف أسنان، ا/ع/ه فتح واسع */
+function mouthShapeAt(text,frac){
+ var letters=String(text||'').replace(/[^\u0621-\u064A]/g,'');
+ if(!letters.length)return 'open';
+ var ch=letters[Math.min(letters.length-1,Math.max(0,Math.floor(frac*letters.length)))];
+ if('مب'.indexOf(ch)>=0)return 'closed';
+ if('وشج'.indexOf(ch)>=0)return 'round';
+ if('سزصثذظف'.indexOf(ch)>=0)return 'teeth';
+ if('اآأإعهحخغ'.indexOf(ch)>=0)return 'wide';
+ return 'open'}
 var voiceEnv=null,ttsTalking=false;
 function voiceLevelAt(t){
  if(voiceEnv&&voiceEnv.length&&t>=0&&t<voiceDur){
@@ -372,20 +410,24 @@ function voiceLevelAt(t){
   return Math.max(0,Math.min(1,(a+b*2+d)/4));}
  if(ttsTalking)return Math.max(0,Math.min(1,.38+.34*Math.sin(t*12.7)*Math.sin(t*5.3+1.2)));
  return -1;}
-function drawTalkMouth(c,cx,top,cw,ch,pose,level,u){
+function drawTalkMouth(c,cx,top,cw,ch,pose,level,u,shape){
  if(level<0)return;
- var at=MOUTH_AT[pose]||MOUTH_AT.stand;
- var mx=cx-cw/2+at[0]*cw,my=top+at[1]*ch;
- var mw=cw*.30,mh=(3+level*ch*.052)*1;
- /* تغطية الفم المرسوم بلون البشرة ثم فم يتكلم بارتفاع حسب الصوت */
- c.fillStyle='#e79a63';c.beginPath();c.ellipse(mx,my,mw*.60,ch*.042,0,0,7);c.fill();
- if(level<.08){c.strokeStyle='#7c2d12';c.lineWidth=Math.max(2,3*u);c.lineCap='round';
-  c.beginPath();c.arc(mx,my-ch*.012,mw*.34,Math.PI*.18,Math.PI*.82);c.stroke();return}
- c.fillStyle='#5b1a10';c.beginPath();c.ellipse(mx,my+mh*.18,mw*.40,mh*.62,0,0,7);c.fill();
- c.fillStyle='#fff';c.beginPath();c.ellipse(mx,my-mh*.10,mw*.34,Math.max(1.6*u,mh*.20),0,Math.PI,0);c.fill();
- c.fillStyle='#d95d6a';c.beginPath();c.ellipse(mx,my+mh*.48,mw*.24,mh*.24,0,0,7);c.fill();
+ var hero=HEROES[vertHero]||HEROES.kid;
+ var mx=cx-cw/2+(hero.mouth[0]+((hero.dx&&hero.dx[pose])||0))*cw,my=top+(hero.mouth[1]+((hero.dy&&hero.dy[pose])||0))*ch;
+ var mw=ch*hero.mw,mh=2+level*ch*.030;
+ /* تغطية الفم المرسوم بلون بشرة البطل ثم فم يتشكل حسب الحرف والصوت */
+ c.fillStyle=hero.skin;c.beginPath();c.ellipse(mx,my,mw*.62,mw*.52,0,0,7);c.fill();
+ if(level<.08||shape==='closed'){c.strokeStyle='#7c2d12';c.lineWidth=Math.max(2,3*u);c.lineCap='round';
+  c.beginPath();c.arc(mx,my-ch*.012,mw*(shape==='closed'?.26:.34),Math.PI*.18,Math.PI*.82);c.stroke();return}
+ var rx=mw*.40,ry=mh*.62;
+ if(shape==='round'){rx=mw*.20;ry=mh*.78}
+ else if(shape==='teeth'){rx=mw*.46;ry=Math.max(2.2*u,mh*.30)}
+ else if(shape==='wide'){rx=mw*.38;ry=mh*.85}
+ c.fillStyle='#5b1a10';c.beginPath();c.ellipse(mx,my+mh*.18,rx,ry,0,0,7);c.fill();
+ c.fillStyle='#fff';c.beginPath();c.ellipse(mx,my+mh*.18-ry*.55,rx*.85,Math.max(1.6*u,ry*(shape==='teeth'?.62:.34)),0,Math.PI,0);c.fill();
+ if(shape!=='teeth'){c.fillStyle='#d95d6a';c.beginPath();c.ellipse(mx,my+mh*.18+ry*.55,rx*.6,ry*.38,0,0,7);c.fill()}
  c.strokeStyle='rgba(90,35,15,.85)';c.lineWidth=Math.max(1.4,2*u);
- c.beginPath();c.ellipse(mx,my+mh*.18,mw*.40,mh*.62,0,0,7);c.stroke();}
+ c.beginPath();c.ellipse(mx,my+mh*.18,rx,ry,0,0,7);c.stroke();}
 function drawVert(c,W,H,scenes,t){
  var acc=0,idx=0,local=0;
  for(var i=0;i<scenes.length;i++){if(t<acc+scenes[i].dur||i===scenes.length-1){idx=i;local=Math.min(scenes[i].dur,t-acc);break}acc+=scenes[i].dur}
@@ -411,12 +453,12 @@ function drawVert(c,W,H,scenes,t){
  var bob=(poseName==='walk'?Math.abs(Math.sin(t*9))*12:poseName==='jump'?Math.abs(Math.sin(p*Math.PI))*46:Math.abs(Math.sin(t*5))*7)*u;
  var drift=poseName==='walk'?Math.sin(p*Math.PI*2)*26*u:0;
  var squash=poseName==='jump'?1+Math.sin(p*Math.PI)*.06:1;
- var cimg=vImgs['assets/art/char-kid-'+poseName+'.webp'];
+ var cimg=vImgs['assets/art/char-'+vertHero+'-'+poseName+'.webp'];
  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(W*.42+drift,H*.735,W*.17*(1-bob/(220*u)),16*u,0,0,7);c.fill();
  if(cimg&&cimg.complete&&cimg.naturalWidth){
   var ch2=H*.34*squash,cw2=(H*.34)*cimg.naturalWidth/cimg.naturalHeight/Math.sqrt(squash);
   c.drawImage(cimg,W*.42+drift-cw2/2,H*.735-ch2-bob,cw2,ch2);
-  drawTalkMouth(c,W*.42+drift,H*.735-ch2-bob,cw2,ch2,poseName,voiceLevelAt(t),u);
+  drawTalkMouth(c,W*.42+drift,H*.735-ch2-bob,cw2,ch2,poseName,voiceLevelAt(t),u,mouthShapeAt(sc.text,p));
  }else{drawChar(c,W*.42+drift,H*.72-bob,2.5*u,CHARS[0],0,poseName==='walk'?t*9:0,
   poseName==='wave'?POSES['تلويح']:poseName==='jump'?POSES['تشجيع']:null,'happy',5)}
  /* caption above bottom safe zone (14.5%) */
@@ -558,7 +600,7 @@ function runVert(exporting,narrate){
   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   rec.onstop=function(){var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv)};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:true};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+VERT_EXPORT_W+'×'+VERT_EXPORT_H+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
@@ -590,10 +632,10 @@ drawVert($('mgVert').getContext('2d'),540,960,vertScenes(),0.1);
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'1.6',vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
+window.__mergeUnified={version:'1.7',vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
- getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0}},voiceLevelAt:voiceLevelAt,drawTalkMouth:drawTalkMouth,speakScenes:speakScenes,
+ getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0}},voiceLevelAt:voiceLevelAt,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
  drawVert:drawVert,runVert:runVert,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
