@@ -106,6 +106,23 @@ function drawChar(c,x,y,s,ch,dir,step,pose,expr,talk){
   else{c.arc(ex,9,9,Math.PI*.15,Math.PI*.85);c.stroke()}}
  c.restore();c.restore();
 }
+
+/* ===== جولة 4: إرسال ناتج مركز الدمج للمشهد الحالي كعنصر حقيقي =====
+   البوز والسبرايت يُرسمان على خلفية شفافة حتى يندمجا في المشهد،
+   ولقطة المؤثرات تذهب كما هي. الإضافة تمر بجسر المحرر نفسه
+   (ميزانية صور + حفظ تلقائي + تراجع) فلا يُكسر حفظ أي تطبيق. */
+function sendToScene(canvas,label,scale){
+ if(!window.__animAddImage){toast2('المحرر لسه بيحمّل — جرّب بعد ثانية');return}
+ var ok=false;
+ try{ok=window.__animAddImage(canvas.toDataURL('image/png'),label,scale)}catch(e){ok=false}
+ if(ok){$('mergeRoot').classList.remove('open');toast2('اتضاف للمشهد ✅ اسحبه لمكانه وحرّكه من تبويب الحركة')}
+ else toast2('ما اتضافش — يمكن المشهد مليان عناصر أو الصورة كبيرة');
+}
+function transparentChar(draw){
+ var cv=document.createElement('canvas');cv.width=420;cv.height=420;
+ draw(cv.getContext('2d'));return cv;
+}
+
 /* ===== ٣) سبرايت 8 اتجاهات ===== */
 var DIRS=['جنوب','جنوب شرق','شرق','شمال شرق','شمال','شمال غرب','غرب','جنوب غرب'];
 var spr={dir:0,x:210,y:300,path:[],walking:false,step:0};
@@ -145,6 +162,12 @@ $('mgSheet').onclick=function(){
  for(var d=0;d<8;d++)for(var f=0;f<4;f++)drawChar(c,d*140+70,f*180+160,.92,CHARS[+$('mgChar').value],d,f*Math.PI/2,null,'happy',0);
  sheet.toBlob(function(b){dl(b,'sprite-8-directions.png');toast2('نزلت ورقة السبرايت 🖼️')});
 };
+$('mgSpriteAdd').onclick=function(){
+ sendToScene(transparentChar(function(c){
+  c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(210,396,64,15,0,0,7);c.fill();
+  drawChar(c,210,392,1.95,CHARS[+$('mgChar').value],spr.dir,spr.walking?spr.step:0,null,'happy',0);
+ }),'شخصية سبرايت '+DIRS[spr.dir]);
+};
 drawSprite();
 /* ===== ٤) مفاصل وبوزات ===== */
 var POSES={'واقف':{armL:16,armR:-16,legL:7,legR:-7,head:0,lean:0},
@@ -183,6 +206,12 @@ $('mgTalk').onclick=function(){var t0=performance.now();
   if(t<2.4)requestAnimationFrame(tick)})(t0);
  try{var u=new SpeechSynthesisUtterance('أهلًا بيك في استوديو الأنيميشن الموحد');u.lang='ar-EG';speechSynthesis.speak(u)}catch(e){}};
 $('mgJointPng').onclick=function(){jc.toBlob(function(b){dl(b,'joint-pose.png');toast2('نزل البوز 🖼️')})};
+$('mgJointAdd').onclick=function(){
+ sendToScene(transparentChar(function(c){
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(210,396,84,17,0,0,7);c.fill();
+  drawChar(c,210,392,1.95,CHARS[1],0,0,joint,expr,talkAmp);
+ }),'بوز مفصلي');
+};
 drawJoint();
 /* ===== ٥) مؤثرات ===== */
 var fxMode='stars',fxT=0,fxRun=false;
@@ -226,6 +255,7 @@ new MutationObserver(function(){if(fxWanted())startFx()}).observe($('mergeRoot')
 document.addEventListener('visibilitychange',function(){if(fxWanted())startFx()});
 drawFx();
 $('mgFxPng').onclick=function(){fc.toBlob(function(b){dl(b,'fx-scene.png');toast2('نزلت لقطة المؤثرات 🖼️')})};
+$('mgFxAdd').onclick=function(){drawFx();sendToScene(fc,'لقطة مؤثرات',3.4)};
 $('mgFxVid').onclick=function(){
  if(!fc.captureStream||!window.MediaRecorder){$('mgFxOut').textContent='تسجيل الفيديو من اللوحة غير مدعوم في هذا المتصفح؛ استخدم تصدير MP4 من المحرر.';return}
  var mime=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})[0];
@@ -337,7 +367,7 @@ drawVert($('mgVert').getContext('2d'),540,960,vertScenes(),0.1);
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'1.1',drawVert:drawVert,runVert:runVert,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
+window.__mergeUnified={version:'1.2',drawVert:drawVert,runVert:runVert,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
 /* boot banner cleanup (round2) */
