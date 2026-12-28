@@ -580,27 +580,54 @@ function voiceShapeAt(t,text,frac){
  if(voiceSpec&&voiceSpec.length&&t>=0&&t<voiceDur)
   return voiceSpec[Math.min(voiceSpec.length-1,Math.floor(t/.05))];
  return mouthShapeAt(text,frac);}
+/* جولة 19: FFT حقيقي 1024 بدل غورتزل أحادي التردد — غورتزل كان
+   يفوّت فورمانت «إي» الثاني (~2290 هرتز بين نطاقيه) فيصنّفها تدويرًا،
+   ويفوّت طاقة «س» عريضة النطاق فيصنّفها فتحًا واسعًا. نطاقات FFT:
+   منخفض 120-450، متوسط 450-1200، علوي 1200-1900، مفرود 1900-3400
+   (فورمانت إي)، عالٍ 4000-9500 (صفير س/ش)، وجزئي 90-260 لهمهمة م.
+   عالٍ+عبور صفر كثير=أسنان، مفرود قوي=أسنان مفرودة (إي)، همهمة
+   منخفضة شبه خالصة=إغلاق (م/ب)، منخفض مهيمن=تدوير (و)،
+   متوسط/علوي مهيمن=فتح واسع (ا/ع)، غيره فتح. */
+function fftBands1024(re,im){
+ var n=1024;
+ for(var i=1,j=0;i<n;i++){var bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j|=bit;
+  if(i<j){var tr=re[i];re[i]=re[j];re[j]=tr;var ti=im[i];im[i]=im[j];im[j]=ti}}
+ for(var len=2;len<=n;len<<=1){var ang=-2*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang);
+  for(var i2=0;i2<n;i2+=len){var cwr=1,cwi=0;
+   for(var k=0;k<len/2;k++){var a=i2+k,b=a+len/2;
+    var vr=re[b]*cwr-im[b]*cwi,vi=re[b]*cwi+im[b]*cwr;
+    re[b]=re[a]-vr;im[b]=im[a]-vi;re[a]+=vr;im[a]+=vi;
+    var nwr=cwr*wr-cwi*wi;cwi=cwr*wi+cwi*wr;cwr=nwr}}}
+ return [re,im]}
 function computeVoiceSpec(buf,env){try{
  var sr=buf.sampleRate,win=Math.max(1,Math.floor(sr*.05)),n=Math.ceil(buf.length/win),chs=[];
  for(var k=0;k<buf.numberOfChannels;k++)chs.push(buf.getChannelData(k));
- var freqs=[300,700,1500,3500,6500],shapes=[];
+ var ranges=[[90,260],[120,450],[450,1200],[1200,1900],[1900,3400],[4000,9500]],shapes=[];
+ var re=new Float64Array(1024),im=new Float64Array(1024);
  for(var i=0;i<n;i++){
   if(env&&env[i]<.08){shapes.push('closed');continue}
   var start=i*win,len=Math.min(1024,buf.length-start);
   if(len<64){shapes.push('closed');continue}
-  var bands=[0,0,0,0,0],zcr=0,prev=0;
-  for(var f=0;f<freqs.length;f++){
-   var w=2*Math.PI*freqs[f]/sr,coef=2*Math.cos(w),s1=0,s2=0;
-   for(var j=0;j<len;j++){var v=0;for(var k2=0;k2<chs.length;k2++)v+=chs[k2][start+j];v/=chs.length;
-    v*=.5-.5*Math.cos(2*Math.PI*j/(len-1)); /* نافذة هان */
-    var s0=v+coef*s1-s2;s2=s1;s1=s0}
-   bands[f]=s1*s1+s2*s2-coef*s1*s2;}
-  for(var j2=0;j2<len;j2++){var v2=0;for(var k3=0;k3<chs.length;k3++)v2+=chs[k3][start+j2];
-   if(j2&&((v2>=0)!==(prev>=0)))zcr++;prev=v2}
+  var zcr=0,prev=0;
+  for(var j=0;j<1024;j++){
+   var v=0;
+   if(j<len){for(var k2=0;k2<chs.length;k2++)v+=chs[k2][start+j];v/=chs.length;
+    if(j&&((v>=0)!==(prev>=0)))zcr++;prev=v}
+   re[j]=v*(.5-.5*Math.cos(2*Math.PI*j/1023));im[j]=0}
   zcr/=len;
-  var tot=bands[0]+bands[1]+bands[2]+bands[3]+bands[4]+1e-12;
-  var hi=(bands[3]+bands[4])/tot,low=bands[0]/tot,mid=(bands[1]+bands[2])/tot;
-  shapes.push(hi>.42&&zcr>.06?'teeth':low>.52?'round':mid>.48?'wide':'open');}
+  fftBands1024(re,im);
+  var bands=[0,0,0,0,0,0],binHz=sr/1024;
+  for(var b=1;b<512;b++){var f=b*binHz,e=re[b]*re[b]+im[b]*im[b];
+   for(var r=0;r<6;r++)if(f>=ranges[r][0]&&f<ranges[r][1])bands[r]+=e}
+  var tot=bands[1]+bands[2]+bands[3]+bands[4]+bands[5]+1e-12;
+  var sub=bands[0]/tot,low=bands[1]/tot,mid=bands[2]/tot,up=bands[3]/tot,
+      spread=bands[4]/tot,hi=bands[5]/tot;
+  shapes.push(
+   hi>.32&&zcr>.12?'teeth':
+   spread>.20&&spread>mid?'teeth':
+   low>.85&&sub>.32?'closed':
+   low>.50?'round':
+   mid+up>.48?'wide':'open');}
  /* تنعيم وسيطي: إطار شاذ وحده بين جارين متفقين يُصحَّح فلا يرفّ الفم */
  for(var m=1;m<shapes.length-1;m++)
   if(shapes[m-1]===shapes[m+1]&&shapes[m]!==shapes[m-1])shapes[m]=shapes[m-1];
