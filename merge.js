@@ -355,14 +355,19 @@ var vImgs={},vPlaying=false;
    نفسها — كانت أعلى من الفم الحقيقي بـ٠٫٠٣–٠٫٠٧٥ عند ٦ من ٨ أبطال
    (فم الكلام كان يُرسم على الأنف/الخد)، وأُضيفت مراسي عين لكل بطل
    [عين يسرى، عين يمنى، ارتفاع، نصف عرض] لرمش طبيعي. */
-var HEROES={kid:{label:'🧒 ولد',mouth:[.50,.270],eyes:[.37,.63,.190,.060],mw:.115,skin:'#e79a63',dx:{walk:.115,wave:.035,jump:.01}},
- man:{label:'🧑 راجل',mouth:[.50,.205],eyes:[.37,.58,.135,.045],mw:.055,skin:'#e8a06a',dx:{walk:.05,wave:.02,jump:0},dy:{wave:.032}},
- woman:{label:'👩 ست',mouth:[.50,.175],eyes:[.42,.59,.120,.042],mw:.050,skin:'#f0b183',dx:{walk:.05,wave:.01,jump:0},dy:{wave:.028}},
- grandma:{label:'👵 جدة',mouth:[.50,.225],eyes:[.38,.60,.165,.050],mw:.060,skin:'#eebd93',dx:{walk:.03,wave:-.07,jump:0},dy:{wave:.012}},
- hero:{label:'🦸 بطل خارق',mouth:[.50,.175],eyes:[.42,.55,.125,.042],mw:.050,skin:'#e8a06a',dx:{walk:.05,wave:.01,jump:0},dy:{wave:.032}},
- pharaoh:{label:'👑 فرعون',mouth:[.50,.195],eyes:[.40,.56,.140,.044],mw:.055,skin:'#d99e6a',dx:{walk:.03,wave:-.07,jump:0},dy:{wave:.012}},
- queen:{label:'👸 ملكة',mouth:[.54,.275],eyes:[.43,.65,.225,.052],mw:.050,skin:'#eebd93',dx:{walk:.03,wave:-.04,jump:0},dy:{wave:.030}},
- doctor:{label:'🩺 دكتور',mouth:[.50,.255],eyes:[.35,.63,.180,.060],mw:.070,skin:'#e8a06a',dx:{walk:.06,wave:.02,jump:0}}};
+/* جولة 26: مراسي مطلقة لكل وضع (مشي/تلويح/قفز) مقاسة على شبكة
+   إحداثيات فوق صور كل بطل، بدل إزاحات dx/dy النسبية غير المقاسة:
+   كان فم القفز عند البطل الخارق/الفرعون/الملكة/الدكتور أعلى من الفم
+   الحقيقي بـ٠٫٠٣–٠٫١١٥ (يُرسم على الأنف/الجبين) والرمش على الحواجب. */
+var HEROES={kid:{label:'🧒 ولد',mouth:[.50,.270],eyes:[.37,.63,.190,.060],mw:.115,skin:'#e79a63',poses:{walk:{mouth:[0.610,0.262],eyes:[0.515,0.695,0.178,0.058]},wave:{mouth:[0.615,0.268],eyes:[0.488,0.732,0.185,0.065]},jump:{mouth:[0.508,0.285],eyes:[0.405,0.597,0.192,0.061]}}},
+ man:{label:'🧑 راجل',mouth:[.50,.205],eyes:[.37,.58,.135,.045],mw:.055,skin:'#e8a06a',poses:{walk:{mouth:[0.405,0.196],eyes:[0.340,0.485,0.133,0.046]},wave:{mouth:[0.600,0.215],eyes:[0.525,0.675,0.143,0.048]},jump:{mouth:[0.495,0.247],eyes:[0.415,0.555,0.174,0.045]}}},
+ woman:{label:'👩 ست',mouth:[.50,.175],eyes:[.42,.59,.120,.042],mw:.050,skin:'#f0b183',poses:{walk:{mouth:[0.631,0.182],eyes:[0.588,0.688,0.121,0.035]},wave:{mouth:[0.566,0.189],eyes:[0.510,0.628,0.134,0.038]},jump:{mouth:[0.500,0.230],eyes:[0.448,0.552,0.176,0.035]}}},
+ grandma:{label:'👵 جدة',mouth:[.50,.225],eyes:[.38,.60,.165,.050],mw:.060,skin:'#eebd93',poses:{walk:{mouth:[0.588,0.226],eyes:[0.493,0.667,0.154,0.056]},wave:{mouth:[0.388,0.232],eyes:[0.302,0.475,0.160,0.055]},jump:{mouth:[0.415,0.238],eyes:[0.330,0.473,0.162,0.046]}}},
+ hero:{label:'🦸 بطل خارق',mouth:[.50,.175],eyes:[.42,.55,.125,.042],mw:.050,skin:'#e8a06a',poses:{walk:{mouth:[0.595,0.198],eyes:[0.528,0.645,0.146,0.037]},wave:{mouth:[0.528,0.210],eyes:[0.472,0.574,0.156,0.035]},jump:{mouth:[0.462,0.298],eyes:[0.408,0.538,0.242,0.042]}}},
+ pharaoh:{label:'👑 فرعون',mouth:[.50,.195],eyes:[.40,.56,.140,.044],mw:.055,skin:'#d99e6a',poses:{walk:{mouth:[0.620,0.215],eyes:[0.540,0.675,0.149,0.043]},wave:{mouth:[0.375,0.238],eyes:[0.287,0.460,0.163,0.055]},jump:{mouth:[0.478,0.322],eyes:[0.405,0.545,0.242,0.045]}}},
+ queen:{label:'👸 ملكة',mouth:[.54,.275],eyes:[.43,.65,.225,.052],mw:.050,skin:'#eebd93',poses:{walk:{mouth:[0.572,0.278],eyes:[0.488,0.650,0.215,0.052]},wave:{mouth:[0.527,0.262],eyes:[0.450,0.602,0.208,0.049]},jump:{mouth:[0.540,0.306],eyes:[0.466,0.603,0.242,0.044]}}},
+ doctor:{label:'🩺 دكتور',mouth:[.50,.255],eyes:[.35,.63,.180,.060],mw:.070,skin:'#e8a06a',poses:{walk:{mouth:[0.595,0.262],eyes:[0.480,0.702,0.184,0.065]},wave:{mouth:[0.520,0.265],eyes:[0.400,0.640,0.185,0.065]},jump:{mouth:[0.498,0.278],eyes:[0.398,0.582,0.195,0.059]}}}};
+function heroAnchor(hero,pose){var a=hero&&hero.poses&&hero.poses[pose];return a||{mouth:hero.mouth,eyes:hero.eyes}}
 var vertHero='kid';
 try{var vh=localStorage.getItem('animstudio_vert_hero_v1');if(vh&&HEROES[vh])vertHero=vh}catch(e){}
 function loadHeroPoses(heroId){var hid=HEROES[heroId]?heroId:vertHero;
@@ -687,7 +692,7 @@ function computeVoiceSpec(buf,env){try{
 function drawTalkMouth(c,cx,top,cw,ch,pose,level,u,shape,heroId){
  if(level<0)return;
  var hero=HEROES[heroId]||HEROES[vertHero]||HEROES.kid;
- var mx=cx-cw/2+(hero.mouth[0]+((hero.dx&&hero.dx[pose])||0))*cw,my=top+(hero.mouth[1]+((hero.dy&&hero.dy[pose])||0))*ch;
+ var an26=heroAnchor(hero,pose);var mx=cx-cw/2+an26.mouth[0]*cw,my=top+an26.mouth[1]*ch;
  var mw=ch*hero.mw,mh=2+level*ch*.030;
  /* تغطية الفم المرسوم بلون بشرة البطل ثم فم يتشكل حسب الحرف والصوت */
  var covRx=Math.min(mw*.88,ch*.050);c.fillStyle=hero.skin;c.beginPath();c.ellipse(mx,my,covRx,covRx*.74,0,0,7);c.fill();
@@ -719,7 +724,7 @@ function heroAliveAngles(t,pose,level){
 function drawHeroAlive(c,img,cx,top,cw,ch,hero,t,pose,level){
  var a=heroAliveAngles(t,pose,level);
  if(!a.head&&!a.torso&&a.breath===1){c.drawImage(img,cx-cw/2,top,cw,ch);return a}
- var neck=Math.min(.42,(hero.mouth[1]+.095)),waist=.60,ov=.03;
+ var neck=Math.min(.42,(heroAnchor(hero,pose).mouth[1]+.095)),waist=.60,ov=.03;
  var bands=[[waist,1,0,waist],[neck,waist+ov,a.torso,waist],[0,neck+ov,a.head,neck]];
  for(var i=0;i<bands.length;i++){var b=bands[i];
   c.save();c.beginPath();c.rect(cx-cw,top+b[0]*ch,cw*2,(b[1]-b[0])*ch);c.clip();
@@ -743,12 +748,12 @@ function drawBlink(c,cx,top,cw,ch,pose,t,headAng,heroId){
  var amt=blinkPhase(t);if(amt<=0)return 0;
  var hero=HEROES[heroId]||HEROES[vertHero]||HEROES.kid;
  if(!hero.eyes)return 0;
- var neck=Math.min(.42,hero.mouth[1]+.095);
- var dxp=(hero.dx&&hero.dx[pose])||0,dyp=(hero.dy&&hero.dy[pose])||0;
+ var an26=heroAnchor(hero,pose);if(!an26.eyes)return 0;
+ var neck=Math.min(.42,an26.mouth[1]+.095);
  for(var i=0;i<2;i++){
-  var ey=hero.eyes[2]+dyp;
-  var ex=cx-cw/2+(hero.eyes[i]+dxp)*cw-(ey-neck)*ch*Math.sin(headAng||0);
-  var eyy=top+ey*ch,rx=hero.eyes[3]*cw,ry=rx*.78*amt;
+  var ey=an26.eyes[2];
+  var ex=cx-cw/2+an26.eyes[i]*cw-(ey-neck)*ch*Math.sin(headAng||0);
+  var eyy=top+ey*ch,rx=an26.eyes[3]*cw,ry=rx*.78*amt;
   c.fillStyle=hero.skin;c.beginPath();c.ellipse(ex,eyy-ry*.18,rx*1.12,Math.max(1,ry),0,0,7);c.fill();
   if(amt>.55){c.strokeStyle='rgba(60,30,15,.9)';c.lineWidth=Math.max(1.6,ch*.004);c.lineCap='round';
    c.beginPath();c.arc(ex,eyy-ry*.55,rx*.92,Math.PI*.22,Math.PI*.78);c.stroke()}}
@@ -790,8 +795,8 @@ function drawSceneFrame(c,W,H,scenes,idx,local,t){
   var lvl24=voiceLevelAt(t);
   var ang24=drawHeroAlive(c,cimg,W*.42+drift,H*.735-ch2-bob,cw2,ch2,HEROES[heroId],t,poseName,lvl24);
   /* الفم يتبع دوران الرأس حول الرقبة فلا ينفصل عن الوجه */
-  var neck24=Math.min(.42,HEROES[heroId].mouth[1]+.095);
-  var mdx24=-(HEROES[heroId].mouth[1]-neck24)*ch2*Math.sin(ang24.head);
+  var neck24=Math.min(.42,heroAnchor(HEROES[heroId],poseName).mouth[1]+.095);
+  var mdx24=-(heroAnchor(HEROES[heroId],poseName).mouth[1]-neck24)*ch2*Math.sin(ang24.head);
   drawBlink(c,W*.42+drift,H*.735-ch2-bob,cw2,ch2,poseName,t,ang24.head,heroId);
   drawTalkMouth(c,W*.42+drift+mdx24,H*.735-ch2-bob,cw2,ch2,poseName,lvl24,u,voiceShapeAt(t,sc.text,p),heroId);
  }else{drawChar(c,W*.42+drift,H*.72-bob,2.5*u,CHARS[0],0,poseName==='walk'?t*9:0,
@@ -1095,7 +1100,7 @@ function runVert(exporting,narrate){
   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   rec.onstop=function(){var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,music:{style:vertMusic.style,vol:vertMusic.vol},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur}})};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,heroPoseAnchors:true,music:{style:vertMusic.style,vol:vertMusic.vol},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur}})};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+VERT_EXPORT_W+'×'+VERT_EXPORT_H+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
@@ -1132,7 +1137,7 @@ window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyD
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
  getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes}});return o},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
+ drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
 /* boot banner cleanup (round2) */
