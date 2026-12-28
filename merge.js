@@ -602,7 +602,7 @@ function fftBands1024(re,im){
 function computeVoiceSpec(buf,env){try{
  var sr=buf.sampleRate,win=Math.max(1,Math.floor(sr*.05)),n=Math.ceil(buf.length/win),chs=[];
  for(var k=0;k<buf.numberOfChannels;k++)chs.push(buf.getChannelData(k));
- var ranges=[[90,260],[120,450],[450,1200],[1200,1900],[1900,3400],[4000,9500]],shapes=[];
+ var ranges=[[90,260],[120,450],[450,1200],[1200,1900],[1900,3800],[4000,9500]],shapes=[];
  var re=new Float64Array(1024),im=new Float64Array(1024);
  for(var i=0;i<n;i++){
   if(env&&env[i]<.08){shapes.push('closed');continue}
@@ -616,16 +616,23 @@ function computeVoiceSpec(buf,env){try{
    re[j]=v*(.5-.5*Math.cos(2*Math.PI*j/1023));im[j]=0}
   zcr/=len;
   fftBands1024(re,im);
-  var bands=[0,0,0,0,0,0],binHz=sr/1024;
+  var bands=[0,0,0,0,0,0],binHz=sr/1024,cenN=0,cenD=0;
   for(var b=1;b<512;b++){var f=b*binHz,e=re[b]*re[b]+im[b]*im[b];
-   for(var r=0;r<6;r++)if(f>=ranges[r][0]&&f<ranges[r][1])bands[r]+=e}
+   for(var r=0;r<6;r++)if(f>=ranges[r][0]&&f<ranges[r][1])bands[r]+=e;
+   if(f>=90&&f<9500){cenN+=f*e;cenD+=e}}
   var tot=bands[1]+bands[2]+bands[3]+bands[4]+bands[5]+1e-12;
-  var sub=bands[0]/tot,low=bands[1]/tot,mid=bands[2]/tot,up=bands[3]/tot,
-      spread=bands[4]/tot,hi=bands[5]/tot;
+  var low=bands[1]/tot,mid=bands[2]/tot,up=bands[3]/tot,
+      spread=bands[4]/tot,hi=bands[5]/tot,cen=cenD?cenN/cenD:0,
+      rest=mid+up+spread;
+  /* جولة 20: ضبط لأصوات نسائية/أطفال (f0 أعلى وفورمانت مزاحة لأعلى):
+     نطاق المفرود اتسع لـ3800 (فورمانت إي الطفل ~3200) وعتبته نزلت،
+     والإغلاق لم يعد يشترط نطاق 90-260 (f0 الطفل فوقه أصلًا) بل منخفض
+     مهيمن + بقية طيفية ضعيفة لكن موجودة + مركز طيفي منخفض — فالنغمة
+     النقية 300 بلا بقية تظل تدويرًا لا إغلاقًا. */
   shapes.push(
    hi>.32&&zcr>.12?'teeth':
-   spread>.20&&spread>mid?'teeth':
-   low>.85&&sub>.32?'closed':
+   spread>.13&&spread>mid*1.4?'teeth':
+   low>.72&&rest>.015&&rest<.28&&cen<620?'closed':
    low>.50?'round':
    mid+up>.48?'wide':'open');}
  /* تنعيم وسيطي: إطار شاذ وحده بين جارين متفقين يُصحَّح فلا يرفّ الفم */
