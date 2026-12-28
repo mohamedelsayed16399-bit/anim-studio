@@ -68,9 +68,9 @@ $('mgStoryTpl').onclick=function(){
  if(!lastScenes.length)$('mgScenes').click();
  var tpl={app:'anim-studio-unified',template:'vertical-story-9x16',aspect:'9:16',width:1080,height:1920,
   safeZones:{tiktok:{top:.085,bottom:.145,right:.185}},scenes:lastScenes.map(function(s){return{dur:s.dur,caption:s.text,
-   camera:s.cam||'auto',transition:s.trans||'fade',background:s.bg||'',pose:s.pose||'auto',music:'egyptian-shaabi'}})};
+   camera:s.cam||'auto',transition:s.trans||'fade',background:s.bg||'',pose:s.pose||'auto',music:vertMusic.style,volume:vertMusic.vol}})};
  dl(new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'}),'vertical-story-template.json');
- $('mgScenesOut').textContent='اتعمل قالب قصة عمودية 9:16 بـ'+lastScenes.length+' مشهد ومناطق أمان تيك توك وموسيقى شعبية، ونزّل ملفه. استورده من شاشة المشاريع أو ابنِ عليه في المحرر.';
+ $('mgScenesOut').textContent='اتعمل قالب قصة عمودية 9:16 بـ'+lastScenes.length+' مشهد ومناطق أمان تيك توك وموسيقى «'+musicLabel()+'»، ونزّل ملفه. استورده من شاشة المشاريع أو ابنِ عليه في المحرر.';
 };
 /* ===== رسم شخصية كودية ===== */
 var CHARS=[{skin:'#f2c79b',hair:'#2b2118',shirt:'#2563eb',pants:'#1e3a5f',hijab:null},
@@ -433,13 +433,13 @@ function setSceneDir(patch){var sc=lastScenes[dirScene];if(!sc)return;
 /* واجهة مخرج المشاهد + قوالب عمودية جاهزة (تُبنى برمجيًا، بلا تضخيم هيكل) */
 var V_TEMPLATES=[
  ['🏺 حكاية مصرية','في حارة مصرية قديمة، كان يا ما كان ولد اسمه سليم بيحب الرسم.\nفي يوم لقى صندوق خشب صغير تحت السلم.\nفتح الصندوق ولقى جواه مفتاح دهبي بيلمع.\nجري على جدته وحكى لها، فابتسمت وقالت: ده مفتاح باب الحكايات.\nومن يومها، كل ليلة سليم يفتح الباب ويسمع حكاية جديدة.',
-  [['bg-old-cairo','zoom-in','fade','wave'],['bg-living-room','static','slide','stand'],['bg-library','zoom-in','zoom','jump'],['bg-living-room','pan-r','fade','wave'],['bg-city-night','zoom-out','fade','jump']]],
+  [['bg-old-cairo','zoom-in','fade','wave'],['bg-living-room','static','slide','stand'],['bg-library','zoom-in','zoom','jump'],['bg-living-room','pan-r','fade','wave'],['bg-city-night','zoom-out','fade','jump']],'shaabi'],
  ['🔢 تعليمي للأطفال','أهلًا يا أبطال! النهاردة هنتعلم الألوان.\nده اللون الأحمر، زي التفاحة.\nوده اللون الأزرق، زي السما والبحر.\nوده اللون الأخضر، زي الشجر والعشب.\nبرافو عليكم! قولوا معايا: أحمر، أزرق، أخضر.',
-  [['bg-classroom','zoom-in','fade','wave'],['bg-garden','pan-r','slide','jump'],['bg-beach','pan-l','slide','walk'],['bg-garden','zoom-in','zoom','wave'],['bg-schoolyard','zoom-out','fade','jump']]],
+  [['bg-classroom','zoom-in','fade','wave'],['bg-garden','pan-r','slide','jump'],['bg-beach','pan-l','slide','walk'],['bg-garden','zoom-in','zoom','wave'],['bg-schoolyard','zoom-out','fade','jump']],'kids'],
  ['📣 إعلان منتج','استنى! قبل ما تعدي، شوف ده.\nمنتجنا الجديد بيحل مشكلتك في ثواني.\nجودة عالية وسعر على قد الإيد.\nاطلبه دلوقتي قبل ما العرض يخلص!',
-  [['bg-market','zoom-in','zoom','wave'],['bg-office','static','slide','stand'],['bg-cafe','pan-r','fade','walk'],['bg-city-day','zoom-out','zoom','jump']]],
+  [['bg-market','zoom-in','zoom','wave'],['bg-office','static','slide','stand'],['bg-cafe','pan-r','fade','walk'],['bg-city-day','zoom-out','zoom','jump']],'epic'],
  ['❓ لغز وسؤال','عندي لك لغز صعب، ركز معايا.\nحاجة كل ما تاخد منها تكبر، إيه هي؟\nفكر ثواني قبل ما أقول الإجابة.\nالإجابة: الحفرة، كتبتها في التعليقات؟',
-  [['bg-library','zoom-in','fade','wave'],['bg-desert','pan-r','slide','walk'],['bg-city-night','static','fade','stand'],['bg-garden','zoom-out','zoom','jump']]]];
+  [['bg-library','zoom-in','fade','wave'],['bg-desert','pan-r','slide','walk'],['bg-city-night','static','fade','stand'],['bg-garden','zoom-out','zoom','jump']],'mystery']];
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
  if(txt!=null)e.textContent=txt;return e}
 var dirBox=el('div');dirBox.id='mgDirector';
@@ -451,7 +451,7 @@ V_TEMPLATES.forEach(function(t){var b=el('button','mergeBtn2',t[0]);
  b.onclick=function(){$('mgScript').value=t[1];$('mgScenes').click();
   lastScenes.forEach(function(sc,i){var p=t[2][Math.min(i,t[2].length-1)];
    dirStore[dirKey(sc)]={bg:p[0],cam:p[1],trans:p[2],pose:p[3]}});
-  saveDirector();applyDirector(lastScenes);dirScene=0;renderDirector();
+  saveDirector();applyDirector(lastScenes);dirScene=0;renderDirector();if(t[3])setMusic({style:t[3]});
   drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
   voiceOut('اتحمل قالب «'+t[0]+'» بمشاهده وخلفياته وكاميراته ✅ عدّل النص أو أي مشهد ثم عاين وصدّر.')};
  tplRow.appendChild(b)});
@@ -633,23 +633,82 @@ function drawVert(c,W,H,scenes,t){
  return idx;
 }
 function vertScenes(){if(!lastScenes.length)$('mgScenes').click();return lastScenes}
-function shaabi(ctx,dest,seconds,vol){vol=vol==null?1:vol;
- var notes=[220,261.6,329.6,392,329.6,261.6,293.7,220],t0=ctx.currentTime+.05;
- for(var t=0,i=0;t<seconds;t+=.42,i++){
+/* ===== جولة 11: مخرج موسيقى القصة العمودية (أسلوب + مستوى + معاينة) ===== */
+var MUSIC_STYLES=[
+ ['shaabi','🥁 شعبي مصري',{notes:[220,261.6,329.6,392,329.6,261.6,293.7,220],step:.42,wave:'triangle',gain:.14,bassEvery:2,bass:110}],
+ ['calm','🌙 هادئ',{notes:[261.6,329.6,392,523.3,392,329.6,293.7,261.6],step:.8,wave:'sine',gain:.11,bassEvery:4,bass:130.8}],
+ ['epic','⚔️ ملحمي',{notes:[110,110,130.8,164.8,196,164.8,146.8,110],step:.5,wave:'sawtooth',gain:.055,bassEvery:1,bass:55}],
+ ['kids','🧒 أطفال مرح',{notes:[523.3,587.3,659.3,784,659.3,587.3,523.3,587.3],step:.3,wave:'square',gain:.045,bassEvery:4,bass:261.6}],
+ ['mystery','🕵️ غموض',{notes:[220,233.1,220,174.6,164.8,174.6,196,220],step:.7,wave:'sine',gain:.12,bassEvery:4,bass:73.4}],
+ ['none','🔇 بدون موسيقى',null]];
+function sanitizeMusic(m){var o={style:'shaabi',vol:70};
+ if(m&&typeof m==='object'){
+  if(MUSIC_STYLES.some(function(x){return x[0]===m.style}))o.style=m.style;
+  var v=+m.vol;if(isFinite(v))o.vol=Math.max(0,Math.min(100,Math.round(v/5)*5));}
+ return o}
+var vertMusic=sanitizeMusic(null);
+try{vertMusic=sanitizeMusic(JSON.parse(localStorage.getItem('animstudio_vert_music_v1')||'null'))}catch(e){}
+function musicLabel(){var f=MUSIC_STYLES.filter(function(x){return x[0]===vertMusic.style})[0];
+ return f?f[1].replace(/^\S+\s/,''):vertMusic.style}
+function setMusic(patch){var cur={style:vertMusic.style,vol:vertMusic.vol};
+ Object.keys(patch||{}).forEach(function(k){cur[k]=patch[k]});
+ vertMusic=sanitizeMusic(cur);
+ try{localStorage.setItem('animstudio_vert_music_v1',JSON.stringify(vertMusic))}catch(e){}
+ renderMusic();
+ voiceOut('موسيقى القصة: «'+musicLabel()+'» بمستوى '+vertMusic.vol+'٪ ✅ هتظهر في المعاينة والتصدير'+(vertMusic.style==='none'||!vertMusic.vol?' (صامتة)':'')+'، واتحفظت على جهازك.')}
+function playMusic(ctx,dest,seconds,duck){
+ var st=MUSIC_STYLES.filter(function(x){return x[0]===vertMusic.style})[0];
+ if(!st||!st[2]||!vertMusic.vol||seconds<=0)return 0;
+ var cfg=st[2],vol=(vertMusic.vol/100)*(duck==null?1:duck),t0=ctx.currentTime+.05,n=0;
+ for(var t=0,i=0;t<seconds;t+=cfg.step,i++){
+  var fade=Math.min(1,t/.3+ .2)*Math.min(1,Math.max(0,(seconds-t)/.8));
+  if(fade<=0)continue;
   var o=ctx.createOscillator(),g=ctx.createGain();
-  o.type='triangle';o.frequency.value=notes[i%notes.length];
-  g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(.14*vol,t0+t+.04);
-  g.gain.exponentialRampToValueAtTime(.0001,t0+t+.4);
+  o.type=cfg.wave;o.frequency.value=cfg.notes[i%cfg.notes.length];
+  g.gain.setValueAtTime(.0001,t0+t);
+  g.gain.exponentialRampToValueAtTime(Math.max(.0002,cfg.gain*vol*fade),t0+t+.04);
+  g.gain.exponentialRampToValueAtTime(.0001,t0+t+cfg.step*.95);
   o.connect(g);g.connect(dest);if(dest!==ctx.destination)g.connect(ctx.destination);
-  o.start(t0+t);o.stop(t0+t+.42);
-  if(i%2===0){var b=ctx.createOscillator(),bg=ctx.createGain(); /* باس + ضربة إيقاع */
-   b.type='sine';b.frequency.setValueAtTime(110,t0+t);
-   b.frequency.exponentialRampToValueAtTime(55,t0+t+.16);
-   bg.gain.setValueAtTime(.16*vol,t0+t);bg.gain.exponentialRampToValueAtTime(.0001,t0+t+.2);
+  o.start(t0+t);o.stop(t0+t+cfg.step);n++;
+  if(i%cfg.bassEvery===0){var b=ctx.createOscillator(),bg=ctx.createGain();
+   b.type='sine';b.frequency.setValueAtTime(cfg.bass,t0+t);
+   b.frequency.exponentialRampToValueAtTime(cfg.bass/2,t0+t+.16);
+   bg.gain.setValueAtTime(Math.max(.0002,.16*vol*fade),t0+t);
+   bg.gain.exponentialRampToValueAtTime(.0001,t0+t+.2);
    b.connect(bg);bg.connect(dest);if(dest!==ctx.destination)bg.connect(ctx.destination);
-   b.start(t0+t);b.stop(t0+t+.22)}
- }
-}
+   b.start(t0+t);b.stop(t0+t+.22);n++}}
+ return n}
+function shaabi(ctx,dest,seconds,vol){return playMusic(ctx,dest,seconds,vol)}
+/* واجهة الموسيقى تحت مخرج المشاهد */
+var musBox=el('div');musBox.id='mgMusic';
+musBox.setAttribute('aria-label','موسيقى القصة العمودية');
+musBox.appendChild(el('h3',null,'🎵 موسيقى القصة — أسلوب ومستوى'));
+var musRow=el('div','mergeRow');musRow.id='mgMusicStyles';
+musRow.setAttribute('role','group');musRow.setAttribute('aria-label','أسلوب الموسيقى');
+MUSIC_STYLES.forEach(function(st){var b=el('button','mergeBtn2',st[1]);b.dataset.val=st[0];
+ b.onclick=function(){setMusic({style:st[0]})};musRow.appendChild(b)});
+var musVolRow=el('div','mergeRow');
+var musVol=el('input');musVol.type='range';musVol.id='mgMusicVol';
+musVol.min='0';musVol.max='100';musVol.step='5';
+musVol.setAttribute('aria-label','مستوى الموسيقى');
+musVol.style.cssText='flex:1;min-height:48px;accent-color:#db2777';
+var musVolLbl=el('span',null,'');musVolLbl.id='mgMusicVolLbl';
+musVolLbl.style.cssText='align-self:center;font-weight:800;min-width:120px;text-align:center';
+musVol.oninput=function(){setMusic({vol:+musVol.value})};
+var musPrev=el('button','mergeBtn2','▶️ اسمع ٣ ثوانٍ');musPrev.id='mgMusicPreview';
+musPrev.onclick=function(){
+ if(vertMusic.style==='none'||!vertMusic.vol){voiceOut('الموسيقى صامتة حاليًا — اختر أسلوبًا وارفع المستوى عشان تسمعها.');return}
+ try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+  playMusic(ctx,ctx.destination,3,1);
+  voiceOut('بتسمع «'+musicLabel()+'» بمستوى '+vertMusic.vol+'٪…');
+  setTimeout(function(){ctx.close().catch(function(){})},3600)}catch(e){voiceOut('تعذر تشغيل المعاينة الصوتية في هذا المتصفح.')}};
+musVolRow.appendChild(musVol);musVolRow.appendChild(musVolLbl);musVolRow.appendChild(musPrev);
+musBox.appendChild(musRow);musBox.appendChild(musVolRow);
+if(dirBox.parentNode)dirBox.parentNode.insertBefore(musBox,dirBox.nextSibling);
+function renderMusic(){
+ [].forEach.call(musRow.children,function(b){b.classList.toggle('on',b.dataset.val===vertMusic.style)});
+ if(document.activeElement!==musVol)musVol.value=vertMusic.vol;
+ musVolLbl.textContent='المستوى: '+vertMusic.vol+'٪'}
 
 /* ===== جولة 7: تعليق صوتي للقصة العمودية (تسجيل/رفع/حفظ/مزج في التصدير) ===== */
 var voiceBlob=null,voiceName='',voiceDur=0,voiceRec=null,voiceChunks=[];
@@ -747,7 +806,7 @@ function runVert(exporting,narrate){
   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   rec.onstop=function(){var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:true,director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,dur:x.dur}})};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:true,music:{style:vertMusic.style,vol:vertMusic.vol},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,dur:x.dur}})};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+VERT_EXPORT_W+'×'+VERT_EXPORT_H+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
@@ -774,17 +833,17 @@ function runVert(exporting,narrate){
 $('mgVertPlay').onclick=function(){runVert(false)};
 $('mgVertNarrate').onclick=function(){if(voiceBlob){runVert(false)}else{voiceOut('معاينة بتعليق منطوق من الجهاز… لو عايز صوتك داخل الفيديو المصدَّر سجّله أو ارفعه الأول.');runVert(false,true)}};
 $('mgVertExport').onclick=function(){runVert(true)};
-applyDirector(vertScenes());renderDirector();
+applyDirector(vertScenes());renderDirector();renderMusic();
 drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
 
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'1.8',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
+window.__mergeUnified={version:'1.9',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
  getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0}},voiceLevelAt:voiceLevelAt,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,runVert:runVert,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
+ drawVert:drawVert,runVert:runVert,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
 /* boot banner cleanup (round2) */
