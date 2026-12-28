@@ -53,7 +53,8 @@ function scriptScenes(text){var parts=text.split(/\n+|(?<=[.!؟?])\s+/).map(func
   var sc={i:i+1,text:s,start:t,dur:Math.round(dur*10)/10};t+=sc.dur;return sc})}
 function fmtT(s){var m=Math.floor(s/60),x=s-m*60;return String(m).padStart(2,'0')+':'+x.toFixed(1).padStart(4,'0')}
 $('mgScenes').onclick=function(){
- lastScenes=scriptScenes($('mgScript').value);
+ lastScenes=applyDirector(scriptScenes($('mgScript').value));
+ if(dirScene>=lastScenes.length)dirScene=0;renderDirector();
  var total=lastScenes.reduce(function(a,s){return a+s.dur},0);
  $('mgScenesOut').textContent=lastScenes.map(function(s){return 'مشهد '+s.i+' · '+fmtT(s.start)+' · '+s.dur+'ث — '+s.text}).join('\n')+'\nالإجمالي: '+total.toFixed(1)+' ثانية في '+lastScenes.length+' مشهد.';
 };
@@ -67,7 +68,7 @@ $('mgStoryTpl').onclick=function(){
  if(!lastScenes.length)$('mgScenes').click();
  var tpl={app:'anim-studio-unified',template:'vertical-story-9x16',aspect:'9:16',width:1080,height:1920,
   safeZones:{tiktok:{top:.085,bottom:.145,right:.185}},scenes:lastScenes.map(function(s){return{dur:s.dur,caption:s.text,
-   camera:s.i%2?'zoom-in':'pan',transition:'fade',music:'egyptian-shaabi'}})};
+   camera:s.cam||'auto',transition:s.trans||'fade',background:s.bg||'',pose:s.pose||'auto',music:'egyptian-shaabi'}})};
  dl(new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'}),'vertical-story-template.json');
  $('mgScenesOut').textContent='اتعمل قالب قصة عمودية 9:16 بـ'+lastScenes.length+' مشهد ومناطق أمان تيك توك وموسيقى شعبية، ونزّل ملفه. استورده من شاشة المشاريع أو ابنِ عليه في المحرر.';
 };
@@ -375,7 +376,143 @@ Object.keys(HEROES).forEach(function(id){var b=document.createElement('button');
  b.onclick=function(){setVertHero(id);voiceOut('بطل القصة العمودية دلوقتي: '+HEROES[id].label+' — هيظهر في المعاينة والتصدير وفمه هيتحرك مع التعليق.')};
  $('mgHeroes').appendChild(b)});
 loadHeroPoses();
-VBG.forEach(function(f){var im=new Image();im.onload=function(){if(!vPlaying&&lastScenes.length)drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1)};im.src=f;vImgs[f]=im});
+/* جولة 10: الخلفيات تُحمَّل كسولًا عند الحاجة فقط (كانت 6 خلفيات ~600KB
+   تُحمَّل كلها عند فتح مركز الدمج) — فتح أخف وبيانات موبايل أقل. */
+function ensureBg(f){if(!f||vImgs[f])return;var im=new Image();
+ im.onload=function(){if(!vPlaying&&lastScenes.length)drawVert($('mgVert').getContext('2d'),540,960,lastScenes,vertPreviewT())};
+ im.src=f;vImgs[f]=im}
+function vertPreviewT(){var acc=0;for(var i=0;i<Math.min(dirScene,lastScenes.length);i++)acc+=lastScenes[i].dur;return acc+0.1}
+/* ===== جولة 10: مخرج المشاهد العمودية =====
+   لكل مشهد: خلفية من مكتبة الـ41 ببحث عربي، حركة كاميرا، انتقال،
+   وضع بطل، ومدة قابلة للضبط. الاختيارات محفوظة على الجهاز وتُستعاد
+   عند إعادة بناء نفس السكربت، والقيم التالفة/المستحيلة تُطهَّر. */
+var BG_LIB=[['bg-street-eg','حارة مصرية'],['bg-old-cairo','القاهرة القديمة'],['bg-ancient-market','سوق قديم'],
+['bg-market','سوق'],['bg-living-room','غرفة معيشة'],['bg-kids-bedroom','غرفة أطفال'],['bg-garden','حديقة'],
+['bg-library','مكتبة'],['bg-city-night','مدينة ليلًا'],['bg-city-day','مدينة نهارًا'],['bg-cafe','مقهى'],
+['bg-school','مدرسة'],['bg-schoolyard','فناء مدرسة'],['bg-classroom','فصل دراسي'],['bg-beach','شاطئ'],
+['bg-nile','النيل'],['bg-nile-boat','مركب في النيل'],['bg-pyramid-in','داخل هرم'],['bg-temple','معبد'],
+['bg-tomb','مقبرة فرعونية'],['bg-desert','صحراء'],['bg-forest','غابة'],['bg-farm','مزرعة'],
+['bg-ramadan','رمضان'],['bg-eid','عيد'],['bg-birthday-party','حفلة عيد ميلاد'],['bg-hospital','مستشفى'],
+['bg-office','مكتب'],['bg-gym','صالة رياضة'],['bg-stadium','استاد'],['bg-station','محطة'],
+['bg-sunset','غروب'],['bg-rain','مطر'],['bg-space','فضاء'],['bg-space-station','محطة فضاء'],
+['bg-moon-surface','سطح القمر'],['bg-planet-bg','كوكب'],['bg-underwater','تحت الماء'],
+['bg-seabed','قاع البحر'],['bg-reef','شعاب مرجانية'],['bg-shipwreck','حطام سفينة']];
+var CAMS=[['auto','🎥 كاميرا تلقائية'],['zoom-in','🔍 زوم للداخل'],['zoom-out','🔎 زوم للخارج'],
+['pan-r','➡️ بان يمين'],['pan-l','⬅️ بان شمال'],['static','⏸️ ثابتة']];
+var TRANS=[['fade','🌫️ تلاشي'],['slide','↔️ انزلاق'],['zoom','🌀 زوم دخول'],['none','🚫 بلا انتقال']];
+var POSE_OV=[['auto','🤖 وضع تلقائي'],['stand','🧍 وقوف'],['walk','🚶 مشي'],['wave','👋 تلويح'],['jump','🦘 قفز']];
+var dirScene=0,dirStore={};
+try{var _ds=JSON.parse(localStorage.getItem('animstudio_vert_director_v1')||'{}');
+ if(_ds&&typeof _ds==='object'&&!Array.isArray(_ds))dirStore=_ds}catch(e){dirStore={}}
+function dirKey(sc){return sc.i+'|'+String(sc.text||'').slice(0,40)}
+function sanitizeDir(d){if(!d||typeof d!=='object')return null;var o={};
+ if(BG_LIB.some(function(b){return b[0]===d.bg}))o.bg=d.bg;
+ if(CAMS.some(function(c){return c[0]===d.cam}))o.cam=d.cam;
+ if(TRANS.some(function(c){return c[0]===d.trans}))o.trans=d.trans;
+ if(POSE_OV.some(function(c){return c[0]===d.pose}))o.pose=d.pose;
+ var dur=+d.dur;if(isFinite(dur)&&dur>=1.5&&dur<=10)o.dur=Math.round(dur*10)/10;
+ return Object.keys(o).length?o:null}
+function applyDirector(scenes){var t=0;scenes.forEach(function(sc){
+ var d=sanitizeDir(dirStore[dirKey(sc)]);
+ sc.bg=d&&d.bg?'assets/art/'+d.bg+'.webp':VBG[(sc.i-1)%VBG.length];
+ sc.cam=d&&d.cam?d.cam:'auto';sc.trans=d&&d.trans?d.trans:'fade';
+ sc.pose=d&&d.pose?d.pose:'auto';
+ if(d&&d.dur)sc.dur=d.dur;
+ sc.start=t;t+=sc.dur;ensureBg(sc.bg)});return scenes}
+function saveDirector(){try{var keys=Object.keys(dirStore);
+ if(keys.length>300)keys.slice(0,keys.length-300).forEach(function(k){delete dirStore[k]});
+ localStorage.setItem('animstudio_vert_director_v1',JSON.stringify(dirStore))}catch(e){}}
+function setSceneDir(patch){var sc=lastScenes[dirScene];if(!sc)return;
+ var cur=sanitizeDir(dirStore[dirKey(sc)])||{};
+ Object.keys(patch).forEach(function(k){cur[k]=patch[k]});
+ dirStore[dirKey(sc)]=sanitizeDir(cur);saveDirector();
+ applyDirector(lastScenes);renderDirector();
+ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,vertPreviewT());
+ voiceOut('مشهد '+(dirScene+1)+' اتضبط ✅ الخلفية والكاميرا والانتقال والوضع والمدة هيظهروا في المعاينة والتصدير، واتحفظوا على جهازك.')}
+
+/* واجهة مخرج المشاهد + قوالب عمودية جاهزة (تُبنى برمجيًا، بلا تضخيم هيكل) */
+var V_TEMPLATES=[
+ ['🏺 حكاية مصرية','في حارة مصرية قديمة، كان يا ما كان ولد اسمه سليم بيحب الرسم.\nفي يوم لقى صندوق خشب صغير تحت السلم.\nفتح الصندوق ولقى جواه مفتاح دهبي بيلمع.\nجري على جدته وحكى لها، فابتسمت وقالت: ده مفتاح باب الحكايات.\nومن يومها، كل ليلة سليم يفتح الباب ويسمع حكاية جديدة.',
+  [['bg-old-cairo','zoom-in','fade','wave'],['bg-living-room','static','slide','stand'],['bg-library','zoom-in','zoom','jump'],['bg-living-room','pan-r','fade','wave'],['bg-city-night','zoom-out','fade','jump']]],
+ ['🔢 تعليمي للأطفال','أهلًا يا أبطال! النهاردة هنتعلم الألوان.\nده اللون الأحمر، زي التفاحة.\nوده اللون الأزرق، زي السما والبحر.\nوده اللون الأخضر، زي الشجر والعشب.\nبرافو عليكم! قولوا معايا: أحمر، أزرق، أخضر.',
+  [['bg-classroom','zoom-in','fade','wave'],['bg-garden','pan-r','slide','jump'],['bg-beach','pan-l','slide','walk'],['bg-garden','zoom-in','zoom','wave'],['bg-schoolyard','zoom-out','fade','jump']]],
+ ['📣 إعلان منتج','استنى! قبل ما تعدي، شوف ده.\nمنتجنا الجديد بيحل مشكلتك في ثواني.\nجودة عالية وسعر على قد الإيد.\nاطلبه دلوقتي قبل ما العرض يخلص!',
+  [['bg-market','zoom-in','zoom','wave'],['bg-office','static','slide','stand'],['bg-cafe','pan-r','fade','walk'],['bg-city-day','zoom-out','zoom','jump']]],
+ ['❓ لغز وسؤال','عندي لك لغز صعب، ركز معايا.\nحاجة كل ما تاخد منها تكبر، إيه هي؟\nفكر ثواني قبل ما أقول الإجابة.\nالإجابة: الحفرة، كتبتها في التعليقات؟',
+  [['bg-library','zoom-in','fade','wave'],['bg-desert','pan-r','slide','walk'],['bg-city-night','static','fade','stand'],['bg-garden','zoom-out','zoom','jump']]]];
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+ if(txt!=null)e.textContent=txt;return e}
+var dirBox=el('div');dirBox.id='mgDirector';
+dirBox.setAttribute('aria-label','مخرج المشاهد العمودية');
+var dirTitle=el('h3',null,'🎬 مخرج المشاهد — خلفية وكاميرا وانتقال لكل مشهد');
+var tplRow=el('div','mergeRow');tplRow.setAttribute('role','group');
+tplRow.setAttribute('aria-label','قوالب قصة عمودية جاهزة');
+V_TEMPLATES.forEach(function(t){var b=el('button','mergeBtn2',t[0]);
+ b.onclick=function(){$('mgScript').value=t[1];$('mgScenes').click();
+  lastScenes.forEach(function(sc,i){var p=t[2][Math.min(i,t[2].length-1)];
+   dirStore[dirKey(sc)]={bg:p[0],cam:p[1],trans:p[2],pose:p[3]}});
+  saveDirector();applyDirector(lastScenes);dirScene=0;renderDirector();
+  drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
+  voiceOut('اتحمل قالب «'+t[0]+'» بمشاهده وخلفياته وكاميراته ✅ عدّل النص أو أي مشهد ثم عاين وصدّر.')};
+ tplRow.appendChild(b)});
+var sceneRow=el('div','mergeRow');sceneRow.id='mgDirScenes';
+sceneRow.setAttribute('role','group');sceneRow.setAttribute('aria-label','اختيار المشهد');
+var bgSearch=el('input');bgSearch.type='text';bgSearch.id='mgBgSearch';
+bgSearch.placeholder='🔍 ابحث في 41 خلفية… (نيل، هرم، مدرسة)';
+bgSearch.setAttribute('aria-label','بحث في مكتبة الخلفيات');
+bgSearch.style.cssText='width:100%;min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px;margin:6px 0';
+var bgSel=el('select');bgSel.id='mgBgSel';
+bgSel.setAttribute('aria-label','خلفية المشهد المختار');
+bgSel.style.cssText='width:100%;min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:15px;margin:6px 0';
+function fillBgSel(q){var cur=lastScenes[dirScene];
+ var curBg=cur&&cur.bg?cur.bg.replace('assets/art/','').replace('.webp',''):'';
+ bgSel.innerHTML='';var n=0;
+ if(q&&curBg&&!BG_LIB.some(function(b){return b[0]===curBg&&(b[1].indexOf(q)>=0||b[0].indexOf(q)>=0)})){
+  var co=el('option',null,'🖼️ الحالية: '+((BG_LIB.filter(function(b){return b[0]===curBg})[0]||[])[1]||curBg));
+  co.value=curBg;co.selected=true;bgSel.appendChild(co);n++}
+ BG_LIB.forEach(function(b){if(q&&b[1].indexOf(q)<0&&b[0].indexOf(q)<0)return;
+  var o=el('option',null,'🖼️ '+b[1]);o.value=b[0];
+  if(b[0]===curBg)o.selected=true;bgSel.appendChild(o);n++});
+ if(!n){var o2=el('option',null,'لا خلفية مطابقة — جرّب كلمة تانية');o2.value='';bgSel.appendChild(o2)}}
+bgSearch.oninput=function(){fillBgSel(bgSearch.value.trim())};
+bgSel.onchange=function(){if(bgSel.value)setSceneDir({bg:bgSel.value})};
+function chipRow(id,label,opts,key){var row=el('div','mergeRow');row.id=id;
+ row.setAttribute('role','group');row.setAttribute('aria-label',label);
+ opts.forEach(function(o){var b=el('button','mergeBtn2',o[1]);b.dataset.val=o[0];
+  b.onclick=function(){var p={};p[key]=o[0];setSceneDir(p)};row.appendChild(b)});
+ return row}
+var camRow=chipRow('mgDirCam','حركة الكاميرا',CAMS,'cam');
+var transRow=chipRow('mgDirTrans','انتقال المشهد',TRANS,'trans');
+var poseRow=chipRow('mgDirPose','وضع البطل',POSE_OV,'pose');
+var durRow=el('div','mergeRow');
+var durMinus=el('button','mergeBtn2','⏱️ −٠٫٥ث'),durLbl=el('span',null,''),
+ durPlus=el('button','mergeBtn2','⏱️ +٠٫٥ث');
+durLbl.style.cssText='align-self:center;font-weight:800;min-width:110px;text-align:center';
+durMinus.onclick=function(){var sc=lastScenes[dirScene];
+ if(sc)setSceneDir({dur:Math.max(1.5,Math.round((sc.dur-.5)*10)/10)})};
+durPlus.onclick=function(){var sc=lastScenes[dirScene];
+ if(sc)setSceneDir({dur:Math.min(10,Math.round((sc.dur+.5)*10)/10)})};
+durRow.appendChild(durMinus);durRow.appendChild(durLbl);durRow.appendChild(durPlus);
+dirBox.appendChild(dirTitle);dirBox.appendChild(tplRow);dirBox.appendChild(sceneRow);
+dirBox.appendChild(bgSearch);dirBox.appendChild(bgSel);
+dirBox.appendChild(camRow);dirBox.appendChild(transRow);
+dirBox.appendChild(poseRow);dirBox.appendChild(durRow);
+var heroesRow=$('mgHeroes');
+if(heroesRow&&heroesRow.parentNode)heroesRow.parentNode.insertBefore(dirBox,heroesRow.nextSibling);
+function renderDirector(){
+ sceneRow.innerHTML='';
+ lastScenes.forEach(function(sc,i){var b=el('button','mergeBtn2'+(i===dirScene?' on':''),
+   'مشهد '+(i+1)+' · '+sc.dur+'ث');
+  b.setAttribute('aria-label','تعديل المشهد '+(i+1)+': '+String(sc.text||'').slice(0,40));
+  b.onclick=function(){dirScene=i;renderDirector();
+   drawVert($('mgVert').getContext('2d'),540,960,lastScenes,vertPreviewT())};
+  sceneRow.appendChild(b)});
+ var sc=lastScenes[dirScene];
+ [[camRow,sc?sc.cam:'auto'],[transRow,sc?sc.trans:'fade'],[poseRow,sc?sc.pose:'auto']]
+ .forEach(function(pair){[].forEach.call(pair[0].children,function(b){
+   b.classList.toggle('on',b.dataset.val===pair[1])})});
+ durLbl.textContent=sc?'مدة المشهد: '+sc.dur+' ثانية':'';
+ fillBgSel(bgSearch.value.trim())}
 function wrapText(c,text,maxW){var words=text.split(/\s+/),lines=[],line='';
  words.forEach(function(w){var t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});
  if(line)lines.push(line);return lines.slice(0,4)}
@@ -432,9 +569,14 @@ function drawVert(c,W,H,scenes,t){
  var acc=0,idx=0,local=0;
  for(var i=0;i<scenes.length;i++){if(t<acc+scenes[i].dur||i===scenes.length-1){idx=i;local=Math.min(scenes[i].dur,t-acc);break}acc+=scenes[i].dur}
  var sc=scenes[idx],p=sc.dur?local/sc.dur:0,u=W/540; /* وحدة قياس: المعاينة 540 والتصدير 720 */
- var img=vImgs[VBG[idx%VBG.length]];
+ var img=vImgs[sc.bg||VBG[idx%VBG.length]];ensureBg(sc.bg||VBG[idx%VBG.length]);
  if(img&&img.complete&&img.naturalWidth){
-  var zoom=idx%2?1.12-p*.1:1.02+p*.1,pan=idx%2?(p-.5)*40*u:0;
+  var zoom,pan=0,cam=sc.cam||'auto';
+  if(cam==='zoom-in')zoom=1.02+p*.14;else if(cam==='zoom-out')zoom=1.16-p*.14;
+  else if(cam==='pan-r'){zoom=1.12;pan=(p-.5)*70*u}
+  else if(cam==='pan-l'){zoom=1.12;pan=(.5-p)*70*u}
+  else if(cam==='static')zoom=1.04;
+  else{zoom=idx%2?1.12-p*.1:1.02+p*.1;pan=idx%2?(p-.5)*40*u:0}
   var scale=Math.max(W/img.naturalWidth,H/img.naturalHeight)*zoom;
   var dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
   c.drawImage(img,(W-dw)/2+pan,(H-dh)/2,dw,dh);
@@ -449,7 +591,7 @@ function drawVert(c,W,H,scenes,t){
  c.beginPath();c.roundRect((W-hw)/2,H*.095,hw,58*u,29*u);c.fill();
  c.fillStyle='#fff';c.fillText(hook,W/2,H*.095+40*u);
  /* talking character, clear of right action rail */
- var poseName=vertPoseFor(idx,p,scenes.length);
+ var poseName=(sc.pose&&sc.pose!=='auto')?sc.pose:vertPoseFor(idx,p,scenes.length);
  var bob=(poseName==='walk'?Math.abs(Math.sin(t*9))*12:poseName==='jump'?Math.abs(Math.sin(p*Math.PI))*46:Math.abs(Math.sin(t*5))*7)*u;
  var drift=poseName==='walk'?Math.sin(p*Math.PI*2)*26*u:0;
  var squash=poseName==='jump'?1+Math.sin(p*Math.PI)*.06:1;
@@ -477,8 +619,13 @@ function drawVert(c,W,H,scenes,t){
     c.fillStyle='#1b0b2e'}else c.fillStyle='#fff';
    c.fillText(w,cx,y);x-=widths[j]+gap});
   seen+=ws.length});
- /* تلاشي دخول المشهد */
- if(idx>0&&local<.35){c.fillStyle='rgba(5,2,16,'+(0.45*(1-local/.35)).toFixed(3)+')';c.fillRect(0,0,W,H)}
+ /* انتقال دخول المشهد حسب اختيار المخرج */
+ if(idx>0&&local<.4){var tk=1-local/.4,tr=sc.trans||'fade';
+  if(tr==='fade'){c.fillStyle='rgba(5,2,16,'+(0.45*tk).toFixed(3)+')';c.fillRect(0,0,W,H)}
+  else if(tr==='slide'){c.fillStyle='rgba(219,39,119,'+(0.55*tk).toFixed(3)+')';
+   c.fillRect(0,0,W*tk*.85,H)}
+  else if(tr==='zoom'){c.strokeStyle='rgba(255,255,255,'+(0.8*tk).toFixed(3)+')';
+   c.lineWidth=10*u;c.beginPath();c.arc(W/2,H/2,(1-tk)*W*.62,0,7);c.stroke()}}
  /* progress */
  var total=scenes.reduce(function(a,x){return a+x.dur},0);
  c.fillStyle='rgba(255,255,255,.35)';c.fillRect(0,H-8*u,W,8*u);
@@ -600,7 +747,7 @@ function runVert(exporting,narrate){
   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   rec.onstop=function(){var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:true};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:true,director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,dur:x.dur}})};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+VERT_EXPORT_W+'×'+VERT_EXPORT_H+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
@@ -627,12 +774,13 @@ function runVert(exporting,narrate){
 $('mgVertPlay').onclick=function(){runVert(false)};
 $('mgVertNarrate').onclick=function(){if(voiceBlob){runVert(false)}else{voiceOut('معاينة بتعليق منطوق من الجهاز… لو عايز صوتك داخل الفيديو المصدَّر سجّله أو ارفعه الأول.');runVert(false,true)}};
 $('mgVertExport').onclick=function(){runVert(true)};
-drawVert($('mgVert').getContext('2d'),540,960,vertScenes(),0.1);
+applyDirector(vertScenes());renderDirector();
+drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
 
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'1.7',vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
+window.__mergeUnified={version:'1.8',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
  getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0}},voiceLevelAt:voiceLevelAt,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
