@@ -1,9 +1,9 @@
-/* AnimStudio unified SW v3: network-first shell, cache-first versioned
+/* AnimStudio unified SW v4: network-first shell, cache-first versioned
    app/merge scripts, font and art library. Scripts carry ?v= so a new
    index.html (network-first) always points at fresh code, while repeat
    visits and offline use the cached copy instantly. */
-const CACHE = "animstudio-unified-v3";
-const SHELL = ["./", "./index.html", "./app.js?v=r2", "./merge.js?v=r2",
+const CACHE = "animstudio-unified-v4";
+const SHELL = ["./", "./index.html", "./app.js?v=r3", "./merge.js?v=r3",
   "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
   "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
