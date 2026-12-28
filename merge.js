@@ -1014,6 +1014,36 @@ function leanAt(pose,p,t){
  if(pose==='walk')return .042*Math.cos(2*Math.PI*p)+.010*Math.sin(t*9-.4); /* مع اتجاه/سرعة الانجراف */
  if(pose==='wave')return .020*Math.sin(t*3)+.008;
  return .006*Math.sin(t*1.1-.6)}
+/* جولة 34: مزامنة نبض الموسيقى — خطوة النغمة في أسلوب الموسيقى
+   الحالي هي النبضة نفسها (playMusic يبدأ من t=0 بخطوات cfg.step
+   وباص كل bassEvery)، فنحسب طور النبضة حتميًا من زمن القصة t:
+   نبضة قوية عند الباص وضعيفة بينها، تنبض بها حركة البطل وجسيمات
+   المشاعر وحلقة عند القدمين، فتتطابق المعاينة والتصدير إطارًا
+   بإطار مع ما يُسمع فعلًا. صامت/بدون موسيقى/تقليل حركة/إيقاف
+   المزامنة = صفر نبض. */
+var vertBeatSync=true;
+try{var _bs=localStorage.getItem('animstudio_vert_beatsync_v1');if(_bs!==null)vertBeatSync=_bs==='1'}catch(e){}
+function setBeatSync(on){vertBeatSync=!!on;
+ try{localStorage.setItem('animstudio_vert_beatsync_v1',vertBeatSync?'1':'0')}catch(e){}
+ if(typeof renderMusic==='function')renderMusic();
+ voiceOut('مزامنة نبض الموسيقى '+(vertBeatSync?'شغالة: البطل والجسيمات ينبضون مع إيقاع الموسيقى 🎵':'مقفولة')+' — هتظهر في المعاينة والتصدير واتحفظت على جهازك.')}
+function beatAt(t){
+ var off={pulse:0,accent:0,phase:0,step:0,bpm:0,active:false};
+ if(reduceMotion||!vertBeatSync||typeof MUSIC_STYLES==='undefined'||typeof vertMusic==='undefined')return off;
+ var st=MUSIC_STYLES.filter(function(x){return x[0]===vertMusic.style})[0];
+ if(!st||!st[2]||!vertMusic.vol||!(t>=0))return off;
+ var cfg=st[2],idx=Math.floor(t/cfg.step),phase=(t-idx*cfg.step)/cfg.step;
+ var accent=(idx%cfg.bassEvery===0)?1:0;
+ var decay=Math.pow(1-phase,2.2);
+ var pulse=decay*(accent?1:.45)*(0.35+0.65*vertMusic.vol/100);
+ return{pulse:pulse,accent:accent,phase:phase,step:cfg.step,bpm:Math.round(60/cfg.step),active:true}}
+function drawBeatRing(c,cx,groundY,u,t){
+ var b=beatAt(t);if(!b.active||!b.accent||b.phase>.55)return b;
+ var k=b.phase/.55,r=(26+k*86)*u;
+ c.save();c.globalAlpha=(1-k)*.5*b.pulse+.08*(1-k);
+ c.strokeStyle='#f472b6';c.lineWidth=Math.max(1.5,(4.5-k*3)*u);
+ c.beginPath();c.ellipse(cx,groundY,r,r*.26,0,0,7);c.stroke();c.restore();
+ return b}
 /* جولة 32: جسيمات مشاعر مرتبطة بالوضع والصوت — تلويح=قلوب وردية،
    قفز=نجوم ذهبية تبلغ ذروتها عند قمة القوس، مشي=بريق خفيف عند
    القدمين، وكلام حماسي (مستوى صوت عالٍ)=نغمات موسيقية تصعد من
@@ -1030,6 +1060,8 @@ function emotionAt(t,pose,level,p){
  else if(pose==='walk'){kind='spark';inten=.34}
  if(lv>.5&&pose!=='jump'){kind='notes';inten=Math.max(inten,.45+lv*.55)}
  else if(lv>.22)inten=Math.min(1,inten+lv*.3);
+ var bt=beatAt(t); /* جولة 34: النبضة ترفع كثافة الجسيمات لحظيًا */
+ if(bt.active)inten=Math.min(1,inten+bt.pulse*.34);
  inten=Math.max(0,Math.min(1,inten));
  return{kind:kind,intensity:inten,count:Math.round(3+inten*11)}}
 function drawEmotionShape(c,kind,x,y,r,rot,alpha){
@@ -1057,7 +1089,7 @@ function drawEmotionShape(c,kind,x,y,r,rot,alpha){
  c.restore()}
 function drawEmotion(c,cx,top,cw,ch,pose,t,level,p,u){
  var e=emotionAt(t,pose,level,p);if(!e.count)return e;
- var cyc=1.7;
+ var bt34=beatAt(t),cyc=1.7;
  for(var i=0;i<e.count;i++){
   var h1=((i*2654435761)>>>8)%1000/1000,h2=((i*40503+97)>>>4)%1000/1000;
   var ph=((t/cyc)+h1)%1;                     /* دورة صعود وتلاشٍ */
@@ -1066,9 +1098,9 @@ function drawEmotion(c,cx,top,cw,ch,pose,t,level,p,u){
   var x=cx+side*cw*(.30+h2*.34)+Math.sin(t*2.1+i*1.7)*7*u;
   var y=baseY-ph*ch*(pose==='walk'?.20:.34);
   var fade=Math.sin(Math.PI*ph);
-  var r=(7+h2*7)*u*(0.7+e.intensity*.55)*(0.55+fade*.45);
+  var r=(7+h2*7)*u*(0.7+e.intensity*.55)*(0.55+fade*.45)*(1+bt34.pulse*.38);
   drawEmotionShape(c,e.kind,x,y,r,Math.sin(t*1.6+i)*.35,
-   Math.min(.92,fade*(.35+e.intensity*.65)))}
+   Math.min(.95,fade*(.35+e.intensity*.65)+bt34.pulse*.22))}
  return e}
 function drawSceneFrame(c,W,H,scenes,idx,local,t){
  var sc=scenes[idx],p=sc.dur?local/sc.dur:0,u=W/540; /* وحدة قياس: المعاينة 540 والتصدير 720 */
@@ -1096,12 +1128,15 @@ function drawSceneFrame(c,W,H,scenes,idx,local,t){
  /* talking character, clear of right action rail */
  var poseName=(sc.pose&&sc.pose!=='auto')?sc.pose:vertPoseFor(idx,p,scenes.length);
  var bob=(poseName==='walk'?Math.abs(Math.sin(t*9))*12:poseName==='jump'?Math.abs(Math.sin(p*Math.PI))*46:Math.abs(Math.sin(t*5))*7)*u;
+ var beat34=beatAt(t); /* جولة 34: قفزة نبض صغيرة على الإيقاع (أخف في القفز نفسه) */
+ bob+=beat34.pulse*(poseName==='jump'?2.5:poseName==='walk'?4:6.5)*u;
  var drift=poseName==='walk'?Math.sin(p*Math.PI*2)*26*u:0;
  var squash=squashAt(poseName,p,t);
  var heroId=(sc.hero&&sc.hero!=='auto'&&HEROES[sc.hero])?sc.hero:vertHero;
  var cimg=vImgs['assets/art/char-'+heroId+'-'+poseName+'.webp'];
  if(!cimg)loadHeroPoses(heroId);
  drawContactShadow(c,W*.42+drift,H*.735,W,u,poseName,p,t,bob/u);
+ drawBeatRing(c,W*.42+drift,H*.735,u,t);
  drawDust(c,W*.42+drift,H*.735,u,poseName,p,t);
  var lean30=leanAt(poseName,p,t);
  c.save();c.translate(W*.42+drift,H*.735);c.rotate(lean30);c.translate(-(W*.42+drift),-H*.735);
@@ -1282,6 +1317,9 @@ musVolRow.appendChild(musVol);musVolRow.appendChild(musVolLbl);musVolRow.appendC
 var sfxBtn=el('button','mergeBtn2','');sfxBtn.id='mgSfxToggle';
 sfxBtn.onclick=function(){setSfx(!vertSfx)};
 var sfxRow=el('div','mergeRow');sfxRow.appendChild(sfxBtn);musBox.appendChild(sfxRow);
+var beatBtn=el('button','mergeBtn2','');beatBtn.id='mgBeatSyncToggle';
+beatBtn.onclick=function(){setBeatSync(!vertBeatSync)};
+sfxRow.appendChild(beatBtn);
 musBox.appendChild(musRow);musBox.appendChild(musVolRow);
 if(dirBox.parentNode)dirBox.parentNode.insertBefore(musBox,dirBox.nextSibling);
 function renderMusic(){
@@ -1290,7 +1328,10 @@ function renderMusic(){
  musVolLbl.textContent='المستوى: '+vertMusic.vol+'٪';
  sfxBtn.textContent='🎧 مؤثرات المشاهد: '+(vertSfx?'شغالة':'مقفولة');
  sfxBtn.classList.toggle('on',vertSfx);
- sfxBtn.setAttribute('aria-pressed',vertSfx?'true':'false')}
+ sfxBtn.setAttribute('aria-pressed',vertSfx?'true':'false');
+ beatBtn.textContent='🥁 نبض الموسيقى: '+(vertBeatSync?'شغال':'مقفول');
+ beatBtn.classList.toggle('on',vertBeatSync);
+ beatBtn.setAttribute('aria-pressed',vertBeatSync?'true':'false')}
 
 /* واجهة مخرج الكابشن تحت مخرج الموسيقى */
 function setCaption(patch){var cur={style:vertCaption.style,size:vertCaption.size,
@@ -1441,7 +1482,7 @@ function runVert(exporting,narrate){
   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   rec.onstop=function(){var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,heroGaze:!reduceMotion,heroSmile:!reduceMotion,heroSquash:!reduceMotion,heroContactShadow:true,heroDust:!reduceMotion,heroLean:!reduceMotion,heroFollowThrough:!reduceMotion,heroSecondary:!reduceMotion,heroEmotion:!reduceMotion,heroPoseAnchors:true,music:{style:vertMusic.style,vol:vertMusic.vol},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur,choice:x.choiceOn?{q:x.choice.q,pick:x.choice.pick}:null,branchAlt:!!x.branchAlt,textEff:x.textEff||x.text}})};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,heroGaze:!reduceMotion,heroSmile:!reduceMotion,heroSquash:!reduceMotion,heroContactShadow:true,heroDust:!reduceMotion,heroLean:!reduceMotion,heroFollowThrough:!reduceMotion,heroSecondary:!reduceMotion,heroEmotion:!reduceMotion,heroPoseAnchors:true,music:{style:vertMusic.style,vol:vertMusic.vol,beatSync:vertBeatSync,bpm:beatAt(0).bpm},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur,choice:x.choiceOn?{q:x.choice.q,pick:x.choice.pick}:null,branchAlt:!!x.branchAlt,textEff:x.textEff||x.text}})};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+VERT_EXPORT_W+'×'+VERT_EXPORT_H+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
@@ -1499,7 +1540,7 @@ window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyD
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
  getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
+ drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
 /* boot banner cleanup (round2) */
