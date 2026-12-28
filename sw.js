@@ -1,9 +1,11 @@
-/* AnimStudio unified SW v2: network-first shell, cache-first art library.
-   Art (237 webp) lives in assets/art/ and loads on demand; runtime cache
-   makes every used asset available offline. Idle precache in index.html
-   fills the rest on good connections. */
-const CACHE = "animstudio-unified-v2";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+/* AnimStudio unified SW v3: network-first shell, cache-first versioned
+   app/merge scripts, font and art library. Scripts carry ?v= so a new
+   index.html (network-first) always points at fresh code, while repeat
+   visits and offline use the cached copy instantly. */
+const CACHE = "animstudio-unified-v3";
+const SHELL = ["./", "./index.html", "./app.js?v=r2", "./merge.js?v=r2",
+  "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
+  "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
@@ -23,8 +25,8 @@ self.addEventListener("fetch", (e) => {
     }).catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./"))));
     return;
   }
-  if (/\/(assets\/art\/|icon-|manifest)/.test(url.pathname)) {
-    e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {
+  if (/\/(assets\/|icon-|manifest|app\.js|merge\.js)/.test(url.pathname)) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
       return res;
     })));
