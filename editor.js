@@ -1183,7 +1183,13 @@ function ensureAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||wind
 var NOTES={folk:[262,294,330,392,440,392,330,294],calm:[262,330,392,523,392,330],
   kids:[392,440,523,440,392,330,294,330],epic:[196,262,330,392,330,262,294,196],
   march:[262,262,392,392,440,392,330,294],lullaby:[330,392,440,392,330,294,262,294]};
-var musicStats={melody:0,bass:0,pad:0,perc:0};
+/* تقدم وتري لكل أسلوب: [نصف-درجات من الجذر, صغير؟] — الوتر يتغير كل نغمتين
+   والوسادة والباس يتبعانه، فلا هارموني ثابتة الجذر طوال الجملة. */
+var CHORDS={folk:[[0,0],[7,0],[9,1],[5,0]],calm:[[0,0],[9,1],[5,0],[7,0]],
+  lullaby:[[0,0],[9,1],[5,0],[7,0]],kids:[[0,0],[5,0],[7,0],[0,0]],
+  epic:[[0,1],[8,0],[3,0],[10,0]],march:[[0,0],[7,0],[0,0],[7,0]]};
+function chordProg(style){return (CHORDS[style]||CHORDS.folk).map(function(c){return c.slice()})}
+var musicStats={melody:0,bass:0,pad:0,perc:0,chordSeq:[]};
 function startMusic(style,vol,dest){
   stopMusic();if(style==='none')return null;
   var ac=ensureAudio();if(!ac)return null;
@@ -1204,15 +1210,20 @@ function startMusic(style,vol,dest){
     var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=accent?1800:3200;f.Q.value=1.1;
     var g=ac.createGain();g.gain.value=accent?0.5:0.22;
     src.connect(f);f.connect(g);g.connect(gain);src.start();musicStats.perc++;}catch(e){}}
+  var prog=CHORDS[style]||CHORDS.folk;
   function tick(){if(!alive)return;
     var idx=i%notes.length;
+    var chord=prog[Math.floor(i/2)%prog.length];
+    var cRoot=root*Math.pow(2,chord[0]/12);
     tone(notes[idx],style==='epic'?'sawtooth':style==='kids'?'square':'triangle',style==='kids'?0.4:0.9,0.42);
     musicStats.melody++;i++;
-    if(i%2===0){tone(notes[(i>>1)%notes.length]/2,'sine',0.7,0.6);musicStats.bass++;}
-    if(idx===0){ /* وسادة هارموني: جذر + خامسة + ثالثة هادئة طوال الجملة */
-      var third=style==='epic'?1.189:1.26; /* ثالثة صغيرة للملحمي، كبيرة لغيره */
-      [root,root*third,root*1.5].forEach(function(fr,j){
-        tone(fr,'sine',0.16-j*0.03,tempo/1000*notes.length*0.95);musicStats.pad++;});}
+    if(i%2===0){ /* الباس على جذر الوتر الحالي، ويتناوب مع خامسته */
+      tone((i/2)%2===1?cRoot:cRoot*1.5,'sine',0.7,0.6);musicStats.bass++;}
+    if(idx%2===0){ /* وسادة الوتر الحالي: جذر + ثالثة (صغيرة/كبيرة) + خامسة لمدة وترين */
+      var third=chord[1]?1.189:1.26;
+      [cRoot,cRoot*third,cRoot*1.5].forEach(function(fr,j){
+        tone(fr,'sine',0.16-j*0.03,tempo/1000*2*0.98);musicStats.pad++;});
+      musicStats.chordSeq.push(chord[0]);if(musicStats.chordSeq.length>64)musicStats.chordSeq.shift();}
     if(style==='folk'||style==='kids'||style==='march')perc(idx%4===0);
     else if(style==='epic'&&idx%2===0)perc(true);
     musicNodes._t=setTimeout(tick,tempo);}
@@ -1400,7 +1411,7 @@ document.addEventListener('keydown',function(e){
   if(e.key===' '&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();play();}
 });
 window.__proEditor={
-  version:'1.2',
+  version:'1.3',
   open:function(){root.classList.add('open');renderTabs();renderAll();draw()},
   state:function(){return JSON.parse(JSON.stringify(S))},
   setTime:function(t){playT=t;draw()},
@@ -1409,7 +1420,8 @@ window.__proEditor={
   getCaption:function(){return capOf(scene())},setCaption:setCap,sanitizeCaption:sanitizeCap,
   captionStyles:CAP_STYLES.map(function(x){return x[0]}),
   musicStats:function(){return JSON.parse(JSON.stringify(musicStats))},
-  resetMusicStats:function(){musicStats={melody:0,bass:0,pad:0,perc:0}},
+  resetMusicStats:function(){musicStats={melody:0,bass:0,pad:0,perc:0,chordSeq:[]}},
+  chordProg:chordProg,
   startMusic:startMusic,stopMusic:stopMusic,musicInWindow:musicInWindow,
   setTab:function(t){tab=t;renderTabs();renderPanel()},
   drawStoryFrame:drawStoryFrame,playSfx:playSfx,
