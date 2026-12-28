@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="استوديو الرسوم">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="script" href="app.js?v=r23">
+<link rel="preload" as="script" href="app.js?v=r24">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/kufi.woff2">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -53,8 +53,8 @@
 </select>
 <span id="saveState" class="hint" style="white-space:nowrap"></span>
 <div class="spacer"></div>
-<button class="tbtn" id="undoBtn" title="تشوف (Ctrl+Z)" aria-label="تشوف" aria-keyshortcuts="Control+Z">↩️</button>
-<button class="tbtn" id="redoBtn" title="إعادة (Ctrl+Y)" aria-label="إعادة" aria-keyshortcuts="Control+Y">↪️</button>
+<button class="tbtn" id="undoBtn" title="تراجع (Ctrl+Z) — بيرجع آخر تعديل" aria-label="تراجع عن آخر تعديل" aria-keyshortcuts="Control+Z">↩️</button>
+<button class="tbtn" id="redoBtn" title="إعادة (Ctrl+Y) — بيرجع اللي تراجعت عنه" aria-label="إعادة" aria-keyshortcuts="Control+Y">↪️</button>
 <button class="tbtn" id="voiceBtn" title="أوامر صوتية بالعربي" aria-label="أوامر صوتية بالعربي" aria-pressed="false">🎤 صوت</button>
 <button class="tbtn" id="helpBtn" title="مساعدة واختصارات (?)" aria-label="مساعدة واختصارات لوحة المفاتيح" aria-keyshortcuts="?">❓</button>
 <button class="tbtn" id="myProjectsBtn">📁 مشاريعي</button>
@@ -109,7 +109,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="srAnn118" class="sr94" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" class="hidden" aria-hidden="true" tabindex="-1">
-<script defer src="app.js?v=r23" onload="window.__appLoaded=true;window.__bootDone=true;var b=document.getElementById('bootR2');if(b)b.remove()" onerror="var b=document.getElementById('bootR2');if(b)b.textContent='⚠️ تعذر تحميل الاستوديو — حدّث الصفحة'"></script>
+<script defer src="app.js?v=r24" onload="window.__appLoaded=true;window.__bootDone=true;var b=document.getElementById('bootR2');if(b)b.remove()" onerror="var b=document.getElementById('bootR2');if(b)b.textContent='⚠️ تعذر تحميل الاستوديو — حدّث الصفحة'"></script>
 <!-- ===== وحدة الدمج: حرّك × استوديو الرسوم — تطبيق واحد بقدرات كاملة ===== -->
 <style>#mergeBtn{background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:44px}#apkBtnMerge{position:fixed;inset-inline-start:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:15px;box-shadow:0 8px 24px #00000059;cursor:pointer;min-height:48px}.mergeBtn2:focus-visible,.mergeClose:focus-visible,#apkBtnMerge:focus-visible,#mergeBtn:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}#mgVert{max-width:300px;aspect-ratio:9/16}#mergeRoot{position:fixed;inset:0;z-index:90;background:#080a18b8;display:none;overflow-y:auto;padding:14px}#mergeRoot.open{display:block}.mergeCard{max-width:880px;margin:0 auto;background:#12162e;color:#eef2ff;border:1px solid #2b3263;border-radius:20px;padding:18px}.mergeCard h2{margin:4px 0 6px;font-size:24px;background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}.mergeCard h3{margin:20px 0 8px;font-size:18px;color:#c4b5fd}.mergeCard p{line-height:1.8;color:#cbd5f5}.mergeRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mergeBtn2{background:#232a52;color:#fff;border:1px solid #3b4480;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer;min-height:44px}.mergeBtn2.on{background:linear-gradient(90deg,#db2777,#7c3aed)}.mergeBtn2:active{transform:scale(.98)}.mergeCard textarea,.mergeCard input[type=text]{width:100%;box-sizing:border-box;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:12px;font-size:15px;line-height:1.8}.mergeCard canvas{width:100%;max-width:420px;display:block;margin:8px auto;background:#0b0f24;border-radius:16px;border:1px solid #2b3263;touch-action:none}.mergeOut{background:#0b0f24;border:1px solid #2b3263;border-radius:12px;padding:12px;white-space:pre-wrap;line-height:1.9;font-size:14px;max-height:260px;overflow:auto}.mergeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mergeSl{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}.mergeSl input{width:100%}.mergeClose{float:inline-end;background:#3b1226;color:#fecdd3;border:1px solid #7f1d3d;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}.mergeBadge{display:inline-block;background:#1e2a4a;border:1px solid #33507e;color:#bae6fd;border-radius:999px;padding:3px 10px;margin:2px;font-size:13px}</style>
 <div id="mergeRoot" role="dialog" aria-label="مركز الدمج">
@@ -117,6 +117,7 @@
   <button class="mergeClose" id="mergeClose">✕ إغلاق</button>
   <h2>🔀 استوديو الأنيميشن الموحد</h2>
   <p>ده التطبيق الواحد بعد دمج <b>«حرّك»</b> و<b>«استوديو الرسوم»</b>: مكتبة الشخصيات والخلفيات والعناصر والقوالب والمشاهد والقصة والصوت، مع كي-فريم لكل خاصية وتسجيل مفاتيح تلقائي وخط زمني وتصدير MP4 حقيقي، وطبقات وفرش ورسم، وشخصيات مفصلية وتعابير وشفاه، وكاميرا وإضاءة وجسيمات، وكابشن وتعليق صوتي، وحفظ واستيراد وتصدير، وقوالب عمودية 9:16، ومعاينة فورية وأوفلاين.</p>
+  <p id="mgFinalNote" style="background:#0b2e1f;border:1px solid #16a34a;border-radius:12px;padding:10px 12px"><b>🏁 الخطوة الأخيرة هنا واحدة:</b> للقصة العمودية دوس «📤 صدّر فيديو عمودي 9:16» وخلاص. مركز الدمج نفسه أداة إضافية اختيارية — فيديو المشروع العادي خطوته الأخيرة هي «📤 تصدير» في المحرر، ومش لازم تعدي على الدمج ولا محرر المسارات.</p>
   <div>
    <span class="mergeBadge">🎭 36 شخصية</span><span class="mergeBadge">🖼️ 41 خلفية</span><span class="mergeBadge">🧸 عناصر</span><span class="mergeBadge">🎞️ 43 قالبًا</span><span class="mergeBadge">◆ كي-فريم تلقائي</span><span class="mergeBadge">📤 MP4 حقيقي</span><span class="mergeBadge">🎵 موسيقى شعبية مولّدة</span><span class="mergeBadge">💬 كابشن VAD</span><span class="mergeBadge">📦 تصدير جماعي</span><span class="mergeBadge">💾 حفظ شكل</span>
   </div>
@@ -210,7 +211,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r36';
+  var s=document.createElement('script');s.src='merge.js?v=r37';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -241,7 +242,7 @@
  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
-   if(!list.length)return;var cache=await caches.open("animstudio-unified-v37");
+   if(!list.length)return;var cache=await caches.open("animstudio-unified-v38");
    for(var i=0;i<list.length;i++){var f=list[i].file;
      while(document.hidden||!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
      if(await cache.match(f))continue;
@@ -260,7 +261,7 @@
 (function(){try{
  var KEY='animstudio_tour_v1';
  var STEPS=[
-  ['🎬 أهلًا بيك في استوديو الأنيميشن الموحد','حرّك × استوديو الرسوم في مكان واحد: 36 شخصية و41 خلفية و43 قالبًا، وكل شغلك محفوظ على جهازك ويشتغل أوفلاين.'],
+  ['🎬 أهلًا بيك في استوديو الأنيميشن الموحد','مسار واحد بس: ١ اختر قالبًا جاهزًا أو مشروعًا جديدًا، ٢ عدّل المشاهد والشخصيات، ٣ الخطوة الأخيرة: 📤 تصدير الفيديو. الدمج ومحرر المسارات أدوات إضافية اختيارية، مش خطوات إلزامية. شغلك محفوظ على جهازك ويشتغل أوفلاين.'],
   ['🔀 مركز الدمج والقصة العمودية','من زر «الدمج» اكتب سكربت وحوّله لمشاهد عمودية 9:16: بطل وخلفية وكاميرا وانتقال وفرع تفاعلي يختار فيه المشاهد، ثم صدّر فيديو جاهزًا للنشر.'],
   ['🎬 محرر المسارات','خط زمني متعدد المسارات: شخصيات وحيوانات وعناصر وحركات وكاميرا وكابشن وموسيقى — وابحث في المكتبة بالعربي من أي تبويب.'],
   ['📲 ثبّته وصدّر','زر «ثبّت APK» فوق بيخلي الاستوديو تطبيقًا على موبايلك، والتصدير MP4 من المحرر والقصة العمودية. يلا نبدأ!']];
@@ -301,6 +302,45 @@
   b.onclick=open;host.appendChild(b)}
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  if(!seen())open();
+}catch(e){}})();
+</script>
+<script>
+/* جولة 37 (إصلاح قبول #2/#5): مسار بداية واحد معلن، كل قفل بسبب وشرط فتح،
+   خطوة أخيرة واحدة لا لبس فيها. إضافي فقط — لا يمس الحفظ/الدمج/التصدير. */
+(function(){try{
+ // 1) بطاقة البداية في شاشة المشاريع/القوالب
+ var proj=document.getElementById('projects');
+ if(proj&&!document.getElementById('startPath37')){
+  var card=document.createElement('div');card.id='startPath37';
+  card.style.cssText='background:linear-gradient(135deg,#2a1450,#123524);border:2px solid #22c55e;border-radius:16px;padding:14px;margin:12px 0;text-align:right';
+  card.innerHTML='<div style="font-weight:900;font-size:17px;margin-bottom:6px">🏁 ابدأ من هنا — مسار واحد</div>'+
+   '<div style="line-height:1.9;font-size:15px">١ اختر قالبًا جاهزًا من تحت (أو مشروعًا جديدًا) ← ٢ عدّل المشاهد والشخصيات والصوت ← ٣ <b>الخطوة الأخيرة: 📤 تصدير الفيديو</b>.<br>'+
+   '🔀 الدمج و🎬 محرر المسارات أدوات إضافية اختيارية، مش خطوات لازم تعدي عليها.</div>'+
+   '<button id="startTpl37" type="button" style="display:block;width:100%;min-height:52px;margin-top:10px;border:none;border-radius:13px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-size:16px;font-weight:900;cursor:pointer">▶ ابدأ: اختر قالبًا جاهزًا</button>'+
+   '<button id="startNew37" type="button" style="display:block;width:100%;min-height:48px;margin-top:8px;border:1px solid #4c2a8a;border-radius:13px;background:#2a1450;color:#e9d5ff;font-size:15px;font-weight:800;cursor:pointer">➕ أو ابدأ مشروعًا فاضيًا</button>';
+  var hint=proj.querySelector('.hint');
+  if(hint&&hint.nextSibling)proj.insertBefore(card,hint.nextSibling);else proj.appendChild(card);
+  document.getElementById('startTpl37').onclick=function(){
+   var g=document.getElementById('tplGrid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+   var s=document.getElementById('tplSearch83');if(s)setTimeout(function(){s.focus()},450);};
+  document.getElementById('startNew37').onclick=function(){
+   var b=document.getElementById('newProj');if(b)b.click();};
+ }
+ // 2) شريط المسار والأقفال داخل المحرر
+ var app=document.getElementById('app'),top=document.getElementById('topbar');
+ if(app&&top&&!document.getElementById('pathBar37')){
+  var bar=document.createElement('div');bar.id='pathBar37';
+  bar.setAttribute('role','note');
+  bar.style.cssText='background:#123524;border-bottom:1px solid #16a34a;color:#dcfce7;padding:7px 10px;font-size:13px;line-height:1.7;text-align:center;flex:none';
+  bar.innerHTML='🏁 <b>المسار:</b> ١ عدّل المشاهد ← ٢ راجع بالتشغيل ▶ ← ٣ <b>أخيرًا: 📤 تصدير</b> (زرار فوق) — الدمج ومحرر المسارات إضافي اختياري. '+
+   '🔒 <b>القفل</b> معناه العنصر/المشهد ثابت ومش هيتغير بالغلط ولا بالعمليات الجماعية؛ <b>شرط فتحه:</b> دوس نفس زر 🔓/القفل تاني.';
+  top.parentNode.insertBefore(bar,top.nextSibling);
+ }
+ // 3) زر التصدير يعلن إنه الخطوة الأخيرة
+ var ex=document.getElementById('exportBtn');
+ if(ex){ex.title='الخطوة الأخيرة: تصدير الفيديو MP4 — دي نهاية المسار';
+  ex.setAttribute('aria-label','الخطوة الأخيرة: تصدير الفيديو');}
+ window.__path37=true;
 }catch(e){}})();
 </script>
 </body>
