@@ -2,8 +2,8 @@
    app/merge scripts, font and art library. Scripts carry ?v= so a new
    index.html (network-first) always points at fresh code, while repeat
    visits and offline use the cached copy instantly. */
-const CACHE = "animstudio-unified-v5";
-const SHELL = ["./", "./index.html", "./app.js?v=r4", "./merge.js?v=r4",
+const CACHE = "animstudio-unified-v6";
+const SHELL = ["./", "./index.html", "./app.js?v=r5", "./merge.js?v=r5",
   "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
   "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
