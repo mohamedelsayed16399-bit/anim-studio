@@ -570,6 +570,41 @@ function voiceLevelAt(t){
   return Math.max(0,Math.min(1,(a+b*2+d)/4));}
  if(ttsTalking)return Math.max(0,Math.min(1,.38+.34*Math.sin(t*12.7)*Math.sin(t*5.3+1.2)));
  return -1;}
+/* جولة 18: شكل الفم من تحليل طيفي لصوت التعليق نفسه لا من توقيت
+   الكابشن: طاقة نطاقات (300/700/1500/3500/6500 هرتز بغورتزل) ومعدل
+   عبور الصفر لكل إطار 50ms — عالٍ+عبور كثير = أسنان (س/ش/ف)،
+   منخفض مهيمن = تدوير (و/م)، متوسط قوي = فتح واسع (ا)، غيره فتح.
+   بلا تعليق مسجل يرجع لشكل حرف الكابشن كما كان. */
+var voiceSpec=null;
+function voiceShapeAt(t,text,frac){
+ if(voiceSpec&&voiceSpec.length&&t>=0&&t<voiceDur)
+  return voiceSpec[Math.min(voiceSpec.length-1,Math.floor(t/.05))];
+ return mouthShapeAt(text,frac);}
+function computeVoiceSpec(buf,env){try{
+ var sr=buf.sampleRate,win=Math.max(1,Math.floor(sr*.05)),n=Math.ceil(buf.length/win),chs=[];
+ for(var k=0;k<buf.numberOfChannels;k++)chs.push(buf.getChannelData(k));
+ var freqs=[300,700,1500,3500,6500],shapes=[];
+ for(var i=0;i<n;i++){
+  if(env&&env[i]<.08){shapes.push('closed');continue}
+  var start=i*win,len=Math.min(1024,buf.length-start);
+  if(len<64){shapes.push('closed');continue}
+  var bands=[0,0,0,0,0],zcr=0,prev=0;
+  for(var f=0;f<freqs.length;f++){
+   var w=2*Math.PI*freqs[f]/sr,coef=2*Math.cos(w),s1=0,s2=0;
+   for(var j=0;j<len;j++){var v=0;for(var k2=0;k2<chs.length;k2++)v+=chs[k2][start+j];v/=chs.length;
+    v*=.5-.5*Math.cos(2*Math.PI*j/(len-1)); /* نافذة هان */
+    var s0=v+coef*s1-s2;s2=s1;s1=s0}
+   bands[f]=s1*s1+s2*s2-coef*s1*s2;}
+  for(var j2=0;j2<len;j2++){var v2=0;for(var k3=0;k3<chs.length;k3++)v2+=chs[k3][start+j2];
+   if(j2&&((v2>=0)!==(prev>=0)))zcr++;prev=v2}
+  zcr/=len;
+  var tot=bands[0]+bands[1]+bands[2]+bands[3]+bands[4]+1e-12;
+  var hi=(bands[3]+bands[4])/tot,low=bands[0]/tot,mid=(bands[1]+bands[2])/tot;
+  shapes.push(hi>.42&&zcr>.06?'teeth':low>.52?'round':mid>.48?'wide':'open');}
+ /* تنعيم وسيطي: إطار شاذ وحده بين جارين متفقين يُصحَّح فلا يرفّ الفم */
+ for(var m=1;m<shapes.length-1;m++)
+  if(shapes[m-1]===shapes[m+1]&&shapes[m]!==shapes[m-1])shapes[m]=shapes[m-1];
+ return shapes}catch(e){return null}}
 function drawTalkMouth(c,cx,top,cw,ch,pose,level,u,shape){
  if(level<0)return;
  var hero=HEROES[vertHero]||HEROES.kid;
@@ -623,7 +658,7 @@ function drawVert(c,W,H,scenes,t){
  if(cimg&&cimg.complete&&cimg.naturalWidth){
   var ch2=H*.34*squash,cw2=(H*.34)*cimg.naturalWidth/cimg.naturalHeight/Math.sqrt(squash);
   c.drawImage(cimg,W*.42+drift-cw2/2,H*.735-ch2-bob,cw2,ch2);
-  drawTalkMouth(c,W*.42+drift,H*.735-ch2-bob,cw2,ch2,poseName,voiceLevelAt(t),u,mouthShapeAt(sc.text,p));
+  drawTalkMouth(c,W*.42+drift,H*.735-ch2-bob,cw2,ch2,poseName,voiceLevelAt(t),u,voiceShapeAt(t,sc.text,p));
  }else{drawChar(c,W*.42+drift,H*.72-bob,2.5*u,CHARS[0],0,poseName==='walk'?t*9:0,
   poseName==='wave'?POSES['تلويح']:poseName==='jump'?POSES['تشجيع']:null,'happy',5)}
  /* كابشن مخرج جولة 12: نمط وحجم ومكان وتتبع كلمة، داخل مناطق الأمان
@@ -792,20 +827,20 @@ function voiceIdb(mode,val){return new Promise(function(res){try{
  }catch(e){res(null)}};
 }catch(e){res(null)}})}
 function setVoice(blob,name,save){
- voiceBlob=blob;voiceName=name||'تعليق صوتي';voiceDur=0;voiceEnv=null;
+ voiceBlob=blob;voiceName=name||'تعليق صوتي';voiceDur=0;voiceEnv=null;voiceSpec=null;
  if(!blob){voiceOut('اتمسح التعليق الصوتي. سجّل أو ارفع تعليقًا جديدًا أو صدّر بالموسيقى والكابشن فقط.');return Promise.resolve(null)}
  return blob.arrayBuffer().then(function(ab){
   var AC=window.AudioContext||window.webkitAudioContext;var ctx=new AC();
-  return ctx.decodeAudioData(ab.slice(0)).then(function(buf){voiceDur=buf.duration;voiceEnv=computeVoiceEnv(buf);ctx.close().catch(function(){});
+  return ctx.decodeAudioData(ab.slice(0)).then(function(buf){voiceDur=buf.duration;voiceEnv=computeVoiceEnv(buf);voiceSpec=computeVoiceSpec(buf,voiceEnv);ctx.close().catch(function(){});
    voiceOut('التعليق الصوتي جاهز: '+voiceName+' ('+voiceDur.toFixed(1)+' ثانية) ✅ هيتمزج داخل الفيديو المصدَّر، وفم البطل هيتحرك مع صوتك، والموسيقى هتوطى تحته، واتحفظ على جهازك.');
    if(save!==false)voiceIdb('put',{blob:blob,name:voiceName});
    return voiceDur});
- }).catch(function(){voiceBlob=null;voiceEnv=null;voiceOut('تعذر قراءة ملف الصوت ده — جرّب MP3 أو WAV أو M4A.');return null});
+ }).catch(function(){voiceBlob=null;voiceEnv=null;voiceSpec=null;voiceOut('تعذر قراءة ملف الصوت ده — جرّب MP3 أو WAV أو M4A.');return null});
 }
 voiceIdb('get').then(function(v){if(v&&v.blob)setVoice(v.blob,v.name,false)});
 $('mgVoiceUp').onclick=function(){$('mgVoiceFile').click()};
 $('mgVoiceFile').onchange=function(e){var f=e.target.files&&e.target.files[0];if(f)setVoice(f,f.name);e.target.value=''};
-$('mgVoiceClear').onclick=function(){voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceIdb('del');voiceOut('اتمسح التعليق الصوتي من الجهاز.')};
+$('mgVoiceClear').onclick=function(){voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;voiceIdb('del');voiceOut('اتمسح التعليق الصوتي من الجهاز.')};
 $('mgVoiceRec').onclick=function(){
  var btn=$('mgVoiceRec');
  if(voiceRec&&voiceRec.state!=='inactive'){voiceRec.stop();return}
@@ -867,7 +902,7 @@ function runVert(exporting,narrate){
   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   rec.onstop=function(){var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:true,music:{style:vertMusic.style,vol:vertMusic.vol},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,dur:x.dur}})};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:VERT_EXPORT_W,height:VERT_EXPORT_H,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',music:{style:vertMusic.style,vol:vertMusic.vol},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,dur:x.dur}})};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+VERT_EXPORT_W+'×'+VERT_EXPORT_H+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
@@ -903,7 +938,7 @@ var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 است�
 window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
- getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0}},voiceLevelAt:voiceLevelAt,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
+ getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
  drawVert:drawVert,runVert:runVert,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
