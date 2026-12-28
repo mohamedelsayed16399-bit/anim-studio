@@ -242,7 +242,7 @@
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  var edLoaded=false,edLoading=false;
  function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
-  var s=document.createElement('script');s.src='editor.js?v=r14';
+  var s=document.createElement('script');s.src='editor.js?v=r15';
   s.onload=function(){edLoaded=true;edLoading=false;window.__proEditor.open()};
   s.onerror=function(){edLoading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل محرر المسارات — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
