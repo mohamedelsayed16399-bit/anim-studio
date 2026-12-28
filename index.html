@@ -240,6 +240,17 @@
   document.body.appendChild(s)}
  function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج';b.onclick=loadMerge;host.appendChild(b)}
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
+ var edLoaded=false,edLoading=false;
+ function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
+  var s=document.createElement('script');s.src='editor.js?v=r13';
+  s.onload=function(){edLoaded=true;edLoading=false;window.__proEditor.open()};
+  s.onerror=function(){edLoading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل محرر المسارات — حدّث الصفحة';t.style.opacity='1'}};
+  document.body.appendChild(s)}
+ function addEdBtn(host){if(!host||host.querySelector('#proBtn'))return;var b=document.createElement('button');
+  b.id='proBtn';b.type='button';b.textContent='🎬 محرر المسارات';
+  b.style.cssText='background:linear-gradient(90deg,#0d9488,#14b8a6);color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;min-height:44px';
+  b.onclick=loadEditor;host.appendChild(b)}
+ addEdBtn(document.getElementById('topbar'));addEdBtn(document.getElementById('projects'));
  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('mergeRoot').classList.remove('open')});
 }catch(e){}})();
 </script>
@@ -254,7 +265,7 @@
  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
-   if(!list.length)return;var cache=await caches.open("animstudio-unified-v13");
+   if(!list.length)return;var cache=await caches.open("animstudio-unified-v14");
    for(var i=0;i<list.length;i++){var f=list[i].file;
      while(document.hidden)await new Promise(r=>setTimeout(r,3000));
      if(await cache.match(f))continue;
