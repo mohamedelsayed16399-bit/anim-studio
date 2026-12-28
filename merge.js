@@ -599,27 +599,57 @@ function fftBands1024(re,im){
     re[b]=re[a]-vr;im[b]=im[a]-vi;re[a]+=vr;im[a]+=vi;
     var nwr=cwr*wr-cwi*wi;cwi=cwr*wi+cwi*wr;cwr=nwr}}}
  return [re,im]}
+/* جولة 21: تقدير f0 بارتباط ذاتي على عيّنة مخفّضة ×4 (~30 ألف عملية
+   للإطار) لتطبيع النطاقات لصوت طفل عالٍ: عند f0=400 كانت توافقيات
+   الأساسي تملأ النطاق المنخفض فيُصنَّف «و/إي» إغلاقًا. الحل: إزاحة
+   حدود النطاقات بمعامل (f0/120)^0.35 (إزاحة الفورمانت الفعلية) +
+   تعويض ميل طيفي (f/500)^t يتدرج من صفر عند f0≤290 إلى 1 عند
+   f0≥420 فيرفع الفورمانت العليا فوق هيمنة الأساسي. بلا ثقة ارتباط
+   (صفير/ضوضاء) يبقى السلوك كما جولة 20. قياس اصطناعي: 15/20 ← 19/20
+   عبر رجل/نسائية/طفل 330/400/450؛ «م» طفل 450 تظل تدويرًا (طيفها
+   شبه مطابق لـ«و» في الاصطناعي — حد موثق). */
+function estimateF0(mono,sr){
+ var dsr=sr/4,dn=Math.min(512,Math.floor(mono.length/4));
+ if(dn<64)return{f0:0,conf:0};
+ var d=new Float64Array(dn),e0=0,j,lag;
+ for(j=0;j<dn;j++){var o=j*4;d[j]=(mono[o]+mono[o+1]+mono[o+2]+mono[o+3])*.25;e0+=d[j]*d[j]}
+ if(e0<=0)return{f0:0,conf:0};
+ var minLag=Math.max(2,Math.floor(dsr/520)),maxLag=Math.min(Math.floor(dsr/65),dn-1);
+ var best=-1,bestLag=0,ac=new Float64Array(maxLag+1);
+ for(lag=minLag;lag<=maxLag;lag++){var s=0,m=dn-lag;
+  for(j=0;j<m;j++)s+=d[j]*d[j+lag];
+  ac[lag]=s/e0;if(ac[lag]>best){best=ac[lag];bestLag=lag}}
+ /* أقصر تأخر ضمن 90% من الأفضل حتى لا نهبط أوكتافًا كاملًا */
+ for(lag=minLag;lag<=maxLag;lag++)if(ac[lag]>=best*.9){bestLag=lag;best=ac[lag];break}
+ return{f0:bestLag?dsr/bestLag:0,conf:best}}
 function computeVoiceSpec(buf,env){try{
  var sr=buf.sampleRate,win=Math.max(1,Math.floor(sr*.05)),n=Math.ceil(buf.length/win),chs=[];
  for(var k=0;k<buf.numberOfChannels;k++)chs.push(buf.getChannelData(k));
- var ranges=[[90,260],[120,450],[450,1200],[1200,1900],[1900,3800],[4000,9500]],shapes=[];
- var re=new Float64Array(1024),im=new Float64Array(1024);
+ var baseRanges=[[90,260],[120,450],[450,1200],[1200,1900],[1900,3800],[4000,9500]],shapes=[];
+ var re=new Float64Array(1024),im=new Float64Array(1024),mono=new Float64Array(win);
  for(var i=0;i<n;i++){
   if(env&&env[i]<.08){shapes.push('closed');continue}
   var start=i*win,len=Math.min(1024,buf.length-start);
   if(len<64){shapes.push('closed');continue}
-  var zcr=0,prev=0;
+  var zcr=0,prev=0,mlen=Math.min(win,buf.length-start);
+  for(var j0=0;j0<mlen;j0++){var mv=0;
+   for(var k0=0;k0<chs.length;k0++)mv+=chs[k0][start+j0];mono[j0]=mv/chs.length}
   for(var j=0;j<1024;j++){
-   var v=0;
-   if(j<len){for(var k2=0;k2<chs.length;k2++)v+=chs[k2][start+j];v/=chs.length;
-    if(j&&((v>=0)!==(prev>=0)))zcr++;prev=v}
+   var v=j<len?mono[j]:0;
+   if(j<len){if(j&&((v>=0)!==(prev>=0)))zcr++;prev=v}
    re[j]=v*(.5-.5*Math.cos(2*Math.PI*j/1023));im[j]=0}
   zcr/=len;
+  var est=estimateF0(mono.subarray(0,mlen),sr),scale=1,tilt=0;
+  if(est.conf>.45&&est.f0>140){
+   scale=Math.min(1.75,Math.pow(est.f0/120,.35));
+   tilt=Math.max(0,Math.min(1,(est.f0-290)/130));}
+  var ranges=baseRanges.map(function(rg){return[rg[0]*scale,rg[1]*scale]});
   fftBands1024(re,im);
   var bands=[0,0,0,0,0,0],binHz=sr/1024,cenN=0,cenD=0;
-  for(var b=1;b<512;b++){var f=b*binHz,e=re[b]*re[b]+im[b]*im[b];
+  for(var b=1;b<512;b++){var f=b*binHz,
+    e=(re[b]*re[b]+im[b]*im[b])*(tilt?Math.pow(f/500,tilt):1);
    for(var r=0;r<6;r++)if(f>=ranges[r][0]&&f<ranges[r][1])bands[r]+=e;
-   if(f>=90&&f<9500){cenN+=f*e;cenD+=e}}
+   if(f>=90*scale&&f<9500*scale){cenN+=f*e;cenD+=e}}
   var tot=bands[1]+bands[2]+bands[3]+bands[4]+bands[5]+1e-12;
   var low=bands[1]/tot,mid=bands[2]/tot,up=bands[3]/tot,
       spread=bands[4]/tot,hi=bands[5]/tot,cen=cenD?cenN/cenD:0,
@@ -632,7 +662,7 @@ function computeVoiceSpec(buf,env){try{
   shapes.push(
    hi>.32&&zcr>.12?'teeth':
    spread>.13&&spread>mid*1.4?'teeth':
-   low>.72&&rest>.015&&rest<.28&&cen<620?'closed':
+   low>.72&&rest>.015&&rest<.28&&cen<620*scale?'closed':
    low>.50?'round':
    mid+up>.48?'wide':'open');}
  /* تنعيم وسيطي: إطار شاذ وحده بين جارين متفقين يُصحَّح فلا يرفّ الفم */
