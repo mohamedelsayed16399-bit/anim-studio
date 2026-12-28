@@ -1,0 +1,1424 @@
+[
+ {
+  "file": "assets/art/bg-city-day.webp",
+  "kind": "bg",
+  "key": "city-day",
+  "bytes": 122806
+ },
+ {
+  "file": "assets/art/bg-city-night.webp",
+  "kind": "bg",
+  "key": "city-night",
+  "bytes": 99884
+ },
+ {
+  "file": "assets/art/bg-street-eg.webp",
+  "kind": "bg",
+  "key": "street-eg",
+  "bytes": 135156
+ },
+ {
+  "file": "assets/art/bg-desert.webp",
+  "kind": "bg",
+  "key": "desert",
+  "bytes": 100466
+ },
+ {
+  "file": "assets/art/bg-beach.webp",
+  "kind": "bg",
+  "key": "beach",
+  "bytes": 93474
+ },
+ {
+  "file": "assets/art/bg-garden.webp",
+  "kind": "bg",
+  "key": "garden",
+  "bytes": 154734
+ },
+ {
+  "file": "assets/art/bg-cafe.webp",
+  "kind": "bg",
+  "key": "cafe",
+  "bytes": 151938
+ },
+ {
+  "file": "assets/art/bg-temple.webp",
+  "kind": "bg",
+  "key": "temple",
+  "bytes": 112446
+ },
+ {
+  "file": "assets/art/bg-school.webp",
+  "kind": "bg",
+  "key": "school",
+  "bytes": 103746
+ },
+ {
+  "file": "assets/art/bg-market.webp",
+  "kind": "bg",
+  "key": "market",
+  "bytes": 147466
+ },
+ {
+  "file": "assets/art/bg-forest.webp",
+  "kind": "bg",
+  "key": "forest",
+  "bytes": 170562
+ },
+ {
+  "file": "assets/art/bg-space.webp",
+  "kind": "bg",
+  "key": "space",
+  "bytes": 90628
+ },
+ {
+  "file": "assets/art/bg-ramadan.webp",
+  "kind": "bg",
+  "key": "ramadan",
+  "bytes": 140688
+ },
+ {
+  "file": "assets/art/bg-eid.webp",
+  "kind": "bg",
+  "key": "eid",
+  "bytes": 128064
+ },
+ {
+  "file": "assets/art/bg-tomb.webp",
+  "kind": "bg",
+  "key": "tomb",
+  "bytes": 117050
+ },
+ {
+  "file": "assets/art/bg-pyramid-in.webp",
+  "kind": "bg",
+  "key": "pyramid-in",
+  "bytes": 76336
+ },
+ {
+  "file": "assets/art/bg-nile-boat.webp",
+  "kind": "bg",
+  "key": "nile-boat",
+  "bytes": 98744
+ },
+ {
+  "file": "assets/art/bg-rain.webp",
+  "kind": "bg",
+  "key": "rain",
+  "bytes": 145370
+ },
+ {
+  "file": "assets/art/bg-birthday-party.webp",
+  "kind": "bg",
+  "key": "birthday-party",
+  "bytes": 124626
+ },
+ {
+  "file": "assets/art/bg-ancient-market.webp",
+  "kind": "bg",
+  "key": "ancient-market",
+  "bytes": 122626
+ },
+ {
+  "file": "assets/art/bg-seabed.webp",
+  "kind": "bg",
+  "key": "seabed",
+  "bytes": 139574
+ },
+ {
+  "file": "assets/art/bg-moon-surface.webp",
+  "kind": "bg",
+  "key": "moon-surface",
+  "bytes": 81538
+ },
+ {
+  "file": "assets/art/bg-space-station.webp",
+  "kind": "bg",
+  "key": "space-station",
+  "bytes": 125904
+ },
+ {
+  "file": "assets/art/bg-planet-bg.webp",
+  "kind": "bg",
+  "key": "planet-bg",
+  "bytes": 75640
+ },
+ {
+  "file": "assets/art/bg-classroom.webp",
+  "kind": "bg",
+  "key": "classroom",
+  "bytes": 102540
+ },
+ {
+  "file": "assets/art/bg-office.webp",
+  "kind": "bg",
+  "key": "office",
+  "bytes": 111870
+ },
+ {
+  "file": "assets/art/bg-gym.webp",
+  "kind": "bg",
+  "key": "gym",
+  "bytes": 101604
+ },
+ {
+  "file": "assets/art/bg-hospital.webp",
+  "kind": "bg",
+  "key": "hospital",
+  "bytes": 72858
+ },
+ {
+  "file": "assets/art/bg-station.webp",
+  "kind": "bg",
+  "key": "station",
+  "bytes": 137884
+ },
+ {
+  "file": "assets/art/bg-stadium.webp",
+  "kind": "bg",
+  "key": "stadium",
+  "bytes": 111484
+ },
+ {
+  "file": "assets/art/bg-sunset.webp",
+  "kind": "bg",
+  "key": "sunset",
+  "bytes": 82806
+ },
+ {
+  "file": "assets/art/bg-old-cairo.webp",
+  "kind": "bg",
+  "key": "old-cairo",
+  "bytes": 151518
+ },
+ {
+  "file": "assets/art/bg-library.webp",
+  "kind": "bg",
+  "key": "library",
+  "bytes": 68884
+ },
+ {
+  "file": "assets/art/bg-farm.webp",
+  "kind": "bg",
+  "key": "farm",
+  "bytes": 110224
+ },
+ {
+  "file": "assets/art/bg-schoolyard.webp",
+  "kind": "bg",
+  "key": "schoolyard",
+  "bytes": 84368
+ },
+ {
+  "file": "assets/art/bg-nile.webp",
+  "kind": "bg",
+  "key": "nile",
+  "bytes": 104592
+ },
+ {
+  "file": "assets/art/bg-underwater.webp",
+  "kind": "bg",
+  "key": "underwater",
+  "bytes": 98930
+ },
+ {
+  "file": "assets/art/bg-reef.webp",
+  "kind": "bg",
+  "key": "reef",
+  "bytes": 100888
+ },
+ {
+  "file": "assets/art/bg-shipwreck.webp",
+  "kind": "bg",
+  "key": "shipwreck",
+  "bytes": 107488
+ },
+ {
+  "file": "assets/art/bg-living-room.webp",
+  "kind": "bg",
+  "key": "living-room",
+  "bytes": 124656
+ },
+ {
+  "file": "assets/art/bg-kids-bedroom.webp",
+  "kind": "bg",
+  "key": "kids-bedroom",
+  "bytes": 105080
+ },
+ {
+  "file": "assets/art/char-man-stand.webp",
+  "kind": "char",
+  "key": "man-stand",
+  "bytes": 26282
+ },
+ {
+  "file": "assets/art/char-man-walk.webp",
+  "kind": "char",
+  "key": "man-walk",
+  "bytes": 27258
+ },
+ {
+  "file": "assets/art/char-man-wave.webp",
+  "kind": "char",
+  "key": "man-wave",
+  "bytes": 26990
+ },
+ {
+  "file": "assets/art/char-man-jump.webp",
+  "kind": "char",
+  "key": "man-jump",
+  "bytes": 31308
+ },
+ {
+  "file": "assets/art/char-woman-stand.webp",
+  "kind": "char",
+  "key": "woman-stand",
+  "bytes": 24674
+ },
+ {
+  "file": "assets/art/char-kid-stand.webp",
+  "kind": "char",
+  "key": "kid-stand",
+  "bytes": 28812
+ },
+ {
+  "file": "assets/art/char-kid-walk.webp",
+  "kind": "char",
+  "key": "kid-walk",
+  "bytes": 29448
+ },
+ {
+  "file": "assets/art/char-kid-wave.webp",
+  "kind": "char",
+  "key": "kid-wave",
+  "bytes": 29256
+ },
+ {
+  "file": "assets/art/char-kid-jump.webp",
+  "kind": "char",
+  "key": "kid-jump",
+  "bytes": 31430
+ },
+ {
+  "file": "assets/art/char-old-stand.webp",
+  "kind": "char",
+  "key": "old-stand",
+  "bytes": 31634
+ },
+ {
+  "file": "assets/art/char-hero-stand.webp",
+  "kind": "char",
+  "key": "hero-stand",
+  "bytes": 29720
+ },
+ {
+  "file": "assets/art/char-cat-stand.webp",
+  "kind": "char",
+  "key": "cat-stand",
+  "bytes": 42214
+ },
+ {
+  "file": "assets/art/char-dog-stand.webp",
+  "kind": "char",
+  "key": "dog-stand",
+  "bytes": 34674
+ },
+ {
+  "file": "assets/art/char-robot-stand.webp",
+  "kind": "char",
+  "key": "robot-stand",
+  "bytes": 34190
+ },
+ {
+  "file": "assets/art/char-woman-walk.webp",
+  "kind": "char",
+  "key": "woman-walk",
+  "bytes": 31198
+ },
+ {
+  "file": "assets/art/char-woman-wave.webp",
+  "kind": "char",
+  "key": "woman-wave",
+  "bytes": 28246
+ },
+ {
+  "file": "assets/art/char-woman-jump.webp",
+  "kind": "char",
+  "key": "woman-jump",
+  "bytes": 40048
+ },
+ {
+  "file": "assets/art/char-old-walk.webp",
+  "kind": "char",
+  "key": "old-walk",
+  "bytes": 32064
+ },
+ {
+  "file": "assets/art/char-old-wave.webp",
+  "kind": "char",
+  "key": "old-wave",
+  "bytes": 34026
+ },
+ {
+  "file": "assets/art/char-old-jump.webp",
+  "kind": "char",
+  "key": "old-jump",
+  "bytes": 41352
+ },
+ {
+  "file": "assets/art/char-hero-walk.webp",
+  "kind": "char",
+  "key": "hero-walk",
+  "bytes": 27878
+ },
+ {
+  "file": "assets/art/char-hero-wave.webp",
+  "kind": "char",
+  "key": "hero-wave",
+  "bytes": 32982
+ },
+ {
+  "file": "assets/art/char-cat-walk.webp",
+  "kind": "char",
+  "key": "cat-walk",
+  "bytes": 49168
+ },
+ {
+  "file": "assets/art/char-cat-wave.webp",
+  "kind": "char",
+  "key": "cat-wave",
+  "bytes": 45180
+ },
+ {
+  "file": "assets/art/char-cat-jump.webp",
+  "kind": "char",
+  "key": "cat-jump",
+  "bytes": 52396
+ },
+ {
+  "file": "assets/art/char-dog-walk.webp",
+  "kind": "char",
+  "key": "dog-walk",
+  "bytes": 38790
+ },
+ {
+  "file": "assets/art/char-dog-wave.webp",
+  "kind": "char",
+  "key": "dog-wave",
+  "bytes": 34580
+ },
+ {
+  "file": "assets/art/char-dog-jump.webp",
+  "kind": "char",
+  "key": "dog-jump",
+  "bytes": 35472
+ },
+ {
+  "file": "assets/art/char-robot-walk.webp",
+  "kind": "char",
+  "key": "robot-walk",
+  "bytes": 34900
+ },
+ {
+  "file": "assets/art/char-robot-wave.webp",
+  "kind": "char",
+  "key": "robot-wave",
+  "bytes": 37252
+ },
+ {
+  "file": "assets/art/char-robot-jump.webp",
+  "kind": "char",
+  "key": "robot-jump",
+  "bytes": 36656
+ },
+ {
+  "file": "assets/art/char-hero-jump.webp",
+  "kind": "char",
+  "key": "hero-jump",
+  "bytes": 31570
+ },
+ {
+  "file": "assets/art/char-doctor-stand.webp",
+  "kind": "char",
+  "key": "doctor-stand",
+  "bytes": 24298
+ },
+ {
+  "file": "assets/art/char-engineer-stand.webp",
+  "kind": "char",
+  "key": "engineer-stand",
+  "bytes": 25560
+ },
+ {
+  "file": "assets/art/char-farmer-stand.webp",
+  "kind": "char",
+  "key": "farmer-stand",
+  "bytes": 24944
+ },
+ {
+  "file": "assets/art/char-police-stand.webp",
+  "kind": "char",
+  "key": "police-stand",
+  "bytes": 23576
+ },
+ {
+  "file": "assets/art/char-pharaoh-stand.webp",
+  "kind": "char",
+  "key": "pharaoh-stand",
+  "bytes": 42502
+ },
+ {
+  "file": "assets/art/char-queen-stand.webp",
+  "kind": "char",
+  "key": "queen-stand",
+  "bytes": 33970
+ },
+ {
+  "file": "assets/art/char-mummy-stand.webp",
+  "kind": "char",
+  "key": "mummy-stand",
+  "bytes": 53642
+ },
+ {
+  "file": "assets/art/char-chef-stand.webp",
+  "kind": "char",
+  "key": "chef-stand",
+  "bytes": 27196
+ },
+ {
+  "file": "assets/art/char-scribe-stand.webp",
+  "kind": "char",
+  "key": "scribe-stand",
+  "bytes": 28898
+ },
+ {
+  "file": "assets/art/char-builder-stand.webp",
+  "kind": "char",
+  "key": "builder-stand",
+  "bytes": 37608
+ },
+ {
+  "file": "assets/art/char-priest-stand.webp",
+  "kind": "char",
+  "key": "priest-stand",
+  "bytes": 30592
+ },
+ {
+  "file": "assets/art/char-grandma-stand.webp",
+  "kind": "char",
+  "key": "grandma-stand",
+  "bytes": 27778
+ },
+ {
+  "file": "assets/art/char-seller-stand.webp",
+  "kind": "char",
+  "key": "seller-stand",
+  "bytes": 35504
+ },
+ {
+  "file": "assets/art/char-athlete-stand.webp",
+  "kind": "char",
+  "key": "athlete-stand",
+  "bytes": 28870
+ },
+ {
+  "file": "assets/art/char-librarian-stand.webp",
+  "kind": "char",
+  "key": "librarian-stand",
+  "bytes": 23378
+ },
+ {
+  "file": "assets/art/char-astronaut-stand.webp",
+  "kind": "char",
+  "key": "astronaut-stand",
+  "bytes": 39754
+ },
+ {
+  "file": "assets/art/char-alien-stand.webp",
+  "kind": "char",
+  "key": "alien-stand",
+  "bytes": 29684
+ },
+ {
+  "file": "assets/art/char-penguin-stand.webp",
+  "kind": "char",
+  "key": "penguin-stand",
+  "bytes": 33870
+ },
+ {
+  "file": "assets/art/char-lion-stand.webp",
+  "kind": "char",
+  "key": "lion-stand",
+  "bytes": 34634
+ },
+ {
+  "file": "assets/art/char-horse-stand.webp",
+  "kind": "char",
+  "key": "horse-stand",
+  "bytes": 33440
+ },
+ {
+  "file": "assets/art/char-camel-stand.webp",
+  "kind": "char",
+  "key": "camel-stand",
+  "bytes": 23524
+ },
+ {
+  "file": "assets/art/char-duck-stand.webp",
+  "kind": "char",
+  "key": "duck-stand",
+  "bytes": 25226
+ },
+ {
+  "file": "assets/art/char-fish-stand.webp",
+  "kind": "char",
+  "key": "fish-stand",
+  "bytes": 22604
+ },
+ {
+  "file": "assets/art/char-butterfly-stand.webp",
+  "kind": "char",
+  "key": "butterfly-stand",
+  "bytes": 51692
+ },
+ {
+  "file": "assets/art/char-diver-stand.webp",
+  "kind": "char",
+  "key": "diver-stand",
+  "bytes": 37436
+ },
+ {
+  "file": "assets/art/char-shark-stand.webp",
+  "kind": "char",
+  "key": "shark-stand",
+  "bytes": 33468
+ },
+ {
+  "file": "assets/art/char-turtle-stand.webp",
+  "kind": "char",
+  "key": "turtle-stand",
+  "bytes": 41292
+ },
+ {
+  "file": "assets/art/char-octopus-stand.webp",
+  "kind": "char",
+  "key": "octopus-stand",
+  "bytes": 56128
+ },
+ {
+  "file": "assets/art/char-pharaoh-walk.webp",
+  "kind": "char",
+  "key": "pharaoh-walk",
+  "bytes": 38972
+ },
+ {
+  "file": "assets/art/char-pharaoh-wave.webp",
+  "kind": "char",
+  "key": "pharaoh-wave",
+  "bytes": 43188
+ },
+ {
+  "file": "assets/art/char-pharaoh-jump.webp",
+  "kind": "char",
+  "key": "pharaoh-jump",
+  "bytes": 43104
+ },
+ {
+  "file": "assets/art/char-queen-walk.webp",
+  "kind": "char",
+  "key": "queen-walk",
+  "bytes": 36270
+ },
+ {
+  "file": "assets/art/char-queen-wave.webp",
+  "kind": "char",
+  "key": "queen-wave",
+  "bytes": 34656
+ },
+ {
+  "file": "assets/art/char-queen-jump.webp",
+  "kind": "char",
+  "key": "queen-jump",
+  "bytes": 43364
+ },
+ {
+  "file": "assets/art/char-doctor-walk.webp",
+  "kind": "char",
+  "key": "doctor-walk",
+  "bytes": 22274
+ },
+ {
+  "file": "assets/art/char-doctor-wave.webp",
+  "kind": "char",
+  "key": "doctor-wave",
+  "bytes": 22188
+ },
+ {
+  "file": "assets/art/char-doctor-jump.webp",
+  "kind": "char",
+  "key": "doctor-jump",
+  "bytes": 29876
+ },
+ {
+  "file": "assets/art/char-farmer-walk.webp",
+  "kind": "char",
+  "key": "farmer-walk",
+  "bytes": 24640
+ },
+ {
+  "file": "assets/art/char-farmer-wave.webp",
+  "kind": "char",
+  "key": "farmer-wave",
+  "bytes": 24386
+ },
+ {
+  "file": "assets/art/char-farmer-jump.webp",
+  "kind": "char",
+  "key": "farmer-jump",
+  "bytes": 29634
+ },
+ {
+  "file": "assets/art/char-lion-walk.webp",
+  "kind": "char",
+  "key": "lion-walk",
+  "bytes": 41746
+ },
+ {
+  "file": "assets/art/char-lion-wave.webp",
+  "kind": "char",
+  "key": "lion-wave",
+  "bytes": 36224
+ },
+ {
+  "file": "assets/art/char-lion-jump.webp",
+  "kind": "char",
+  "key": "lion-jump",
+  "bytes": 39310
+ },
+ {
+  "file": "assets/art/char-camel-walk.webp",
+  "kind": "char",
+  "key": "camel-walk",
+  "bytes": 25202
+ },
+ {
+  "file": "assets/art/char-camel-wave.webp",
+  "kind": "char",
+  "key": "camel-wave",
+  "bytes": 24564
+ },
+ {
+  "file": "assets/art/char-camel-jump.webp",
+  "kind": "char",
+  "key": "camel-jump",
+  "bytes": 24996
+ },
+ {
+  "file": "assets/art/char-scribe-walk.webp",
+  "kind": "char",
+  "key": "scribe-walk",
+  "bytes": 30396
+ },
+ {
+  "file": "assets/art/char-scribe-wave.webp",
+  "kind": "char",
+  "key": "scribe-wave",
+  "bytes": 28008
+ },
+ {
+  "file": "assets/art/char-scribe-jump.webp",
+  "kind": "char",
+  "key": "scribe-jump",
+  "bytes": 34796
+ },
+ {
+  "file": "assets/art/char-priest-walk.webp",
+  "kind": "char",
+  "key": "priest-walk",
+  "bytes": 31214
+ },
+ {
+  "file": "assets/art/char-priest-wave.webp",
+  "kind": "char",
+  "key": "priest-wave",
+  "bytes": 32132
+ },
+ {
+  "file": "assets/art/char-priest-jump.webp",
+  "kind": "char",
+  "key": "priest-jump",
+  "bytes": 38972
+ },
+ {
+  "file": "assets/art/char-mummy-walk.webp",
+  "kind": "char",
+  "key": "mummy-walk",
+  "bytes": 36880
+ },
+ {
+  "file": "assets/art/char-mummy-wave.webp",
+  "kind": "char",
+  "key": "mummy-wave",
+  "bytes": 37574
+ },
+ {
+  "file": "assets/art/char-mummy-jump.webp",
+  "kind": "char",
+  "key": "mummy-jump",
+  "bytes": 39934
+ },
+ {
+  "file": "assets/art/char-engineer-walk.webp",
+  "kind": "char",
+  "key": "engineer-walk",
+  "bytes": 24044
+ },
+ {
+  "file": "assets/art/char-engineer-wave.webp",
+  "kind": "char",
+  "key": "engineer-wave",
+  "bytes": 23860
+ },
+ {
+  "file": "assets/art/char-engineer-jump.webp",
+  "kind": "char",
+  "key": "engineer-jump",
+  "bytes": 28304
+ },
+ {
+  "file": "assets/art/char-police-walk.webp",
+  "kind": "char",
+  "key": "police-walk",
+  "bytes": 21260
+ },
+ {
+  "file": "assets/art/char-police-wave.webp",
+  "kind": "char",
+  "key": "police-wave",
+  "bytes": 22774
+ },
+ {
+  "file": "assets/art/char-police-jump.webp",
+  "kind": "char",
+  "key": "police-jump",
+  "bytes": 26502
+ },
+ {
+  "file": "assets/art/char-chef-walk.webp",
+  "kind": "char",
+  "key": "chef-walk",
+  "bytes": 24562
+ },
+ {
+  "file": "assets/art/char-chef-wave.webp",
+  "kind": "char",
+  "key": "chef-wave",
+  "bytes": 21068
+ },
+ {
+  "file": "assets/art/char-chef-jump.webp",
+  "kind": "char",
+  "key": "chef-jump",
+  "bytes": 25482
+ },
+ {
+  "file": "assets/art/char-builder-walk.webp",
+  "kind": "char",
+  "key": "builder-walk",
+  "bytes": 35474
+ },
+ {
+  "file": "assets/art/char-builder-wave.webp",
+  "kind": "char",
+  "key": "builder-wave",
+  "bytes": 35026
+ },
+ {
+  "file": "assets/art/char-builder-jump.webp",
+  "kind": "char",
+  "key": "builder-jump",
+  "bytes": 37136
+ },
+ {
+  "file": "assets/art/char-grandma-walk.webp",
+  "kind": "char",
+  "key": "grandma-walk",
+  "bytes": 28056
+ },
+ {
+  "file": "assets/art/char-grandma-wave.webp",
+  "kind": "char",
+  "key": "grandma-wave",
+  "bytes": 27882
+ },
+ {
+  "file": "assets/art/char-grandma-jump.webp",
+  "kind": "char",
+  "key": "grandma-jump",
+  "bytes": 32670
+ },
+ {
+  "file": "assets/art/char-seller-walk.webp",
+  "kind": "char",
+  "key": "seller-walk",
+  "bytes": 37768
+ },
+ {
+  "file": "assets/art/char-seller-wave.webp",
+  "kind": "char",
+  "key": "seller-wave",
+  "bytes": 31170
+ },
+ {
+  "file": "assets/art/char-seller-jump.webp",
+  "kind": "char",
+  "key": "seller-jump",
+  "bytes": 47760
+ },
+ {
+  "file": "assets/art/char-athlete-walk.webp",
+  "kind": "char",
+  "key": "athlete-walk",
+  "bytes": 31228
+ },
+ {
+  "file": "assets/art/char-athlete-wave.webp",
+  "kind": "char",
+  "key": "athlete-wave",
+  "bytes": 30576
+ },
+ {
+  "file": "assets/art/char-athlete-jump.webp",
+  "kind": "char",
+  "key": "athlete-jump",
+  "bytes": 33130
+ },
+ {
+  "file": "assets/art/char-librarian-walk.webp",
+  "kind": "char",
+  "key": "librarian-walk",
+  "bytes": 27328
+ },
+ {
+  "file": "assets/art/char-librarian-wave.webp",
+  "kind": "char",
+  "key": "librarian-wave",
+  "bytes": 27498
+ },
+ {
+  "file": "assets/art/char-librarian-jump.webp",
+  "kind": "char",
+  "key": "librarian-jump",
+  "bytes": 28912
+ },
+ {
+  "file": "assets/art/char-astronaut-walk.webp",
+  "kind": "char",
+  "key": "astronaut-walk",
+  "bytes": 39908
+ },
+ {
+  "file": "assets/art/char-astronaut-wave.webp",
+  "kind": "char",
+  "key": "astronaut-wave",
+  "bytes": 39392
+ },
+ {
+  "file": "assets/art/char-astronaut-jump.webp",
+  "kind": "char",
+  "key": "astronaut-jump",
+  "bytes": 42494
+ },
+ {
+  "file": "assets/art/char-alien-walk.webp",
+  "kind": "char",
+  "key": "alien-walk",
+  "bytes": 28556
+ },
+ {
+  "file": "assets/art/char-alien-wave.webp",
+  "kind": "char",
+  "key": "alien-wave",
+  "bytes": 27808
+ },
+ {
+  "file": "assets/art/char-alien-jump.webp",
+  "kind": "char",
+  "key": "alien-jump",
+  "bytes": 33472
+ },
+ {
+  "file": "assets/art/char-penguin-walk.webp",
+  "kind": "char",
+  "key": "penguin-walk",
+  "bytes": 30290
+ },
+ {
+  "file": "assets/art/char-penguin-wave.webp",
+  "kind": "char",
+  "key": "penguin-wave",
+  "bytes": 29318
+ },
+ {
+  "file": "assets/art/char-penguin-jump.webp",
+  "kind": "char",
+  "key": "penguin-jump",
+  "bytes": 32698
+ },
+ {
+  "file": "assets/art/char-horse-walk.webp",
+  "kind": "char",
+  "key": "horse-walk",
+  "bytes": 52602
+ },
+ {
+  "file": "assets/art/char-horse-wave.webp",
+  "kind": "char",
+  "key": "horse-wave",
+  "bytes": 33738
+ },
+ {
+  "file": "assets/art/char-horse-jump.webp",
+  "kind": "char",
+  "key": "horse-jump",
+  "bytes": 56624
+ },
+ {
+  "file": "assets/art/char-duck-walk.webp",
+  "kind": "char",
+  "key": "duck-walk",
+  "bytes": 26682
+ },
+ {
+  "file": "assets/art/char-duck-wave.webp",
+  "kind": "char",
+  "key": "duck-wave",
+  "bytes": 26576
+ },
+ {
+  "file": "assets/art/char-duck-jump.webp",
+  "kind": "char",
+  "key": "duck-jump",
+  "bytes": 30866
+ },
+ {
+  "file": "assets/art/prop-car.webp",
+  "kind": "prop",
+  "key": "car",
+  "bytes": 20194
+ },
+ {
+  "file": "assets/art/prop-tree.webp",
+  "kind": "prop",
+  "key": "tree",
+  "bytes": 26412
+ },
+ {
+  "file": "assets/art/prop-house.webp",
+  "kind": "prop",
+  "key": "house",
+  "bytes": 26556
+ },
+ {
+  "file": "assets/art/prop-rocket.webp",
+  "kind": "prop",
+  "key": "rocket",
+  "bytes": 16404
+ },
+ {
+  "file": "assets/art/prop-boat.webp",
+  "kind": "prop",
+  "key": "boat",
+  "bytes": 30478
+ },
+ {
+  "file": "assets/art/prop-plane.webp",
+  "kind": "prop",
+  "key": "plane",
+  "bytes": 16102
+ },
+ {
+  "file": "assets/art/prop-hotballoon.webp",
+  "kind": "prop",
+  "key": "hotballoon",
+  "bytes": 21896
+ },
+ {
+  "file": "assets/art/prop-streetlamp.webp",
+  "kind": "prop",
+  "key": "streetlamp",
+  "bytes": 19788
+ },
+ {
+  "file": "assets/art/prop-sofa.webp",
+  "kind": "prop",
+  "key": "sofa",
+  "bytes": 23198
+ },
+ {
+  "file": "assets/art/prop-tv.webp",
+  "kind": "prop",
+  "key": "tv",
+  "bytes": 18948
+ },
+ {
+  "file": "assets/art/prop-gift.webp",
+  "kind": "prop",
+  "key": "gift",
+  "bytes": 26670
+ },
+ {
+  "file": "assets/art/prop-ball.webp",
+  "kind": "prop",
+  "key": "ball",
+  "bytes": 20744
+ },
+ {
+  "file": "assets/art/prop-bus.webp",
+  "kind": "prop",
+  "key": "bus",
+  "bytes": 17036
+ },
+ {
+  "file": "assets/art/prop-desk.webp",
+  "kind": "prop",
+  "key": "desk",
+  "bytes": 28050
+ },
+ {
+  "file": "assets/art/prop-bicycle.webp",
+  "kind": "prop",
+  "key": "bicycle",
+  "bytes": 46656
+ },
+ {
+  "file": "assets/art/prop-pyramid.webp",
+  "kind": "prop",
+  "key": "pyramid",
+  "bytes": 24260
+ },
+ {
+  "file": "assets/art/prop-sarcophagus.webp",
+  "kind": "prop",
+  "key": "sarcophagus",
+  "bytes": 40962
+ },
+ {
+  "file": "assets/art/prop-scarab.webp",
+  "kind": "prop",
+  "key": "scarab",
+  "bytes": 42800
+ },
+ {
+  "file": "assets/art/prop-horus.webp",
+  "kind": "prop",
+  "key": "horus",
+  "bytes": 33214
+ },
+ {
+  "file": "assets/art/prop-obelisk.webp",
+  "kind": "prop",
+  "key": "obelisk",
+  "bytes": 11490
+ },
+ {
+  "file": "assets/art/prop-pizza.webp",
+  "kind": "prop",
+  "key": "pizza",
+  "bytes": 37880
+ },
+ {
+  "file": "assets/art/prop-cake.webp",
+  "kind": "prop",
+  "key": "cake",
+  "bytes": 36124
+ },
+ {
+  "file": "assets/art/prop-icecream.webp",
+  "kind": "prop",
+  "key": "icecream",
+  "bytes": 15806
+ },
+ {
+  "file": "assets/art/prop-watermelon.webp",
+  "kind": "prop",
+  "key": "watermelon",
+  "bytes": 33878
+ },
+ {
+  "file": "assets/art/prop-lantern.webp",
+  "kind": "prop",
+  "key": "lantern",
+  "bytes": 20142
+ },
+ {
+  "file": "assets/art/prop-crescent.webp",
+  "kind": "prop",
+  "key": "crescent",
+  "bytes": 20066
+ },
+ {
+  "file": "assets/art/prop-drum.webp",
+  "kind": "prop",
+  "key": "drum",
+  "bytes": 33136
+ },
+ {
+  "file": "assets/art/prop-kahk.webp",
+  "kind": "prop",
+  "key": "kahk",
+  "bytes": 47500
+ },
+ {
+  "file": "assets/art/prop-dates.webp",
+  "kind": "prop",
+  "key": "dates",
+  "bytes": 33554
+ },
+ {
+  "file": "assets/art/prop-balloon.webp",
+  "kind": "prop",
+  "key": "balloon",
+  "bytes": 10992
+ },
+ {
+  "file": "assets/art/prop-papyrus.webp",
+  "kind": "prop",
+  "key": "papyrus",
+  "bytes": 24434
+ },
+ {
+  "file": "assets/art/prop-goldneck.webp",
+  "kind": "prop",
+  "key": "goldneck",
+  "bytes": 29550
+ },
+ {
+  "file": "assets/art/prop-chair.webp",
+  "kind": "prop",
+  "key": "chair",
+  "bytes": 27946
+ },
+ {
+  "file": "assets/art/prop-table.webp",
+  "kind": "prop",
+  "key": "table",
+  "bytes": 21936
+ },
+ {
+  "file": "assets/art/prop-bed.webp",
+  "kind": "prop",
+  "key": "bed",
+  "bytes": 19098
+ },
+ {
+  "file": "assets/art/prop-wardrobe.webp",
+  "kind": "prop",
+  "key": "wardrobe",
+  "bytes": 18050
+ },
+ {
+  "file": "assets/art/prop-book.webp",
+  "kind": "prop",
+  "key": "book",
+  "bytes": 16936
+ },
+ {
+  "file": "assets/art/prop-backpack.webp",
+  "kind": "prop",
+  "key": "backpack",
+  "bytes": 26574
+ },
+ {
+  "file": "assets/art/prop-pencil.webp",
+  "kind": "prop",
+  "key": "pencil",
+  "bytes": 11628
+ },
+ {
+  "file": "assets/art/prop-coffee.webp",
+  "kind": "prop",
+  "key": "coffee",
+  "bytes": 24812
+ },
+ {
+  "file": "assets/art/prop-telescope.webp",
+  "kind": "prop",
+  "key": "telescope",
+  "bytes": 22566
+ },
+ {
+  "file": "assets/art/prop-camera.webp",
+  "kind": "prop",
+  "key": "camera",
+  "bytes": 20394
+ },
+ {
+  "file": "assets/art/prop-teapot.webp",
+  "kind": "prop",
+  "key": "teapot",
+  "bytes": 28354
+ },
+ {
+  "file": "assets/art/prop-beads.webp",
+  "kind": "prop",
+  "key": "beads",
+  "bytes": 18610
+ },
+ {
+  "file": "assets/art/prop-ufo.webp",
+  "kind": "prop",
+  "key": "ufo",
+  "bytes": 21530
+ },
+ {
+  "file": "assets/art/prop-satellite.webp",
+  "kind": "prop",
+  "key": "satellite",
+  "bytes": 26462
+ },
+ {
+  "file": "assets/art/prop-phone.webp",
+  "kind": "prop",
+  "key": "phone",
+  "bytes": 12902
+ },
+ {
+  "file": "assets/art/prop-guitar.webp",
+  "kind": "prop",
+  "key": "guitar",
+  "bytes": 17946
+ },
+ {
+  "file": "assets/art/prop-key.webp",
+  "kind": "prop",
+  "key": "key",
+  "bytes": 23512
+ },
+ {
+  "file": "assets/art/prop-crown.webp",
+  "kind": "prop",
+  "key": "crown",
+  "bytes": 31536
+ },
+ {
+  "file": "assets/art/prop-umbrella.webp",
+  "kind": "prop",
+  "key": "umbrella",
+  "bytes": 20134
+ },
+ {
+  "file": "assets/art/prop-flower.webp",
+  "kind": "prop",
+  "key": "flower",
+  "bytes": 20602
+ },
+ {
+  "file": "assets/art/prop-lamp.webp",
+  "kind": "prop",
+  "key": "lamp",
+  "bytes": 20038
+ },
+ {
+  "file": "assets/art/prop-snowman.webp",
+  "kind": "prop",
+  "key": "snowman",
+  "bytes": 24024
+ },
+ {
+  "file": "assets/art/prop-shell.webp",
+  "kind": "prop",
+  "key": "shell",
+  "bytes": 19002
+ },
+ {
+  "file": "assets/art/prop-coral.webp",
+  "kind": "prop",
+  "key": "coral",
+  "bytes": 43322
+ },
+ {
+  "file": "assets/art/prop-sun.webp",
+  "kind": "prop",
+  "key": "sun",
+  "bytes": 16360
+ },
+ {
+  "file": "assets/art/prop-moon.webp",
+  "kind": "prop",
+  "key": "moon",
+  "bytes": 11902
+ },
+ {
+  "file": "assets/art/prop-cloud.webp",
+  "kind": "prop",
+  "key": "cloud",
+  "bytes": 11106
+ },
+ {
+  "file": "assets/art/prop-heart.webp",
+  "kind": "prop",
+  "key": "heart",
+  "bytes": 13406
+ },
+ {
+  "file": "assets/art/prop-star.webp",
+  "kind": "prop",
+  "key": "star",
+  "bytes": 10606
+ },
+ {
+  "file": "assets/art/prop-rainbow.webp",
+  "kind": "prop",
+  "key": "rainbow",
+  "bytes": 13530
+ },
+ {
+  "file": "assets/art/prop-planet.webp",
+  "kind": "prop",
+  "key": "planet",
+  "bytes": 10942
+ },
+ {
+  "file": "assets/art/prop-meteor.webp",
+  "kind": "prop",
+  "key": "meteor",
+  "bytes": 15044
+ },
+ {
+  "file": "assets/art/prop-camel.webp",
+  "kind": "prop",
+  "key": "camel",
+  "bytes": 20392
+ },
+ {
+  "file": "assets/art/prop-fish.webp",
+  "kind": "prop",
+  "key": "fish",
+  "bytes": 13328
+ },
+ {
+  "file": "assets/art/prop-butterfly.webp",
+  "kind": "prop",
+  "key": "butterfly",
+  "bytes": 20296
+ },
+ {
+  "file": "assets/art/prop-bubbles.webp",
+  "kind": "prop",
+  "key": "bubbles",
+  "bytes": 12402
+ },
+ {
+  "file": "assets/art/prop-flag.webp",
+  "kind": "prop",
+  "key": "flag",
+  "bytes": 11382
+ },
+ {
+  "file": "assets/art/prop-ripple.webp",
+  "kind": "prop",
+  "key": "ripple",
+  "bytes": 11478
+ }
+]
