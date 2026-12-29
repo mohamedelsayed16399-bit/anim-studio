@@ -507,6 +507,38 @@ function branchPath(scenes){return (scenes||[]).map(function(sc){return{
  branchAlt:!!sc.branchAlt,depth:sc.branchDepth||0,textEff:sc.textEff||sc.text,
  bgEff:sc.bg||'',heroEff:sc.hero||'auto',camEff:sc.cam||'auto',transEff:sc.trans||'fade',poseEff:sc.pose||'auto',gestureEff:sc.gesture||'auto',durEff:sc.dur,musicEff:sc.musicEff||'',capEff:sc.capEff||sc.textEff||sc.text,cap:sc.cap||'',
  choiceOn:!!sc.choiceOn,pick:sc.choice?sc.choice.pick:null}})}
+/* جولة 52: خريطة شجرة الفروع — كل فرع في القصة في مكان واحد:
+   مكانه، سؤاله، الاختيار المحفوظ، المشاهد البديلة التي ستصل فعلًا،
+   والمقطوع منها بنهاية القصة (alt2/alt3 بلا مشهد يستبدلانه كانا
+   يضيعان صامتًا)، والمسودة الناقصة. لا حفظ جديد ولا مساس بحرّك. */
+function branchTree52(scenes){
+ var list=scenes||lastScenes||[],nodes=[];
+ list.forEach(function(sc,idx){
+  var ch=sc&&sc.choice?sanitizeChoice(sc.choice):null;
+  if(!ch)return;
+  var defined=[],available=[],truncated=[];
+  [['alt',1],['alt2',2],['alt3',3]].forEach(function(pair){
+   if(!ch[pair[0]])return;defined.push(pair[1]);
+   if(idx+pair[1]<list.length)available.push(pair[1]);else truncated.push(pair[1])});
+  nodes.push({idx:idx,scene:idx+1,q:ch.q,a:ch.a,b:ch.b,pick:ch.pick,
+   complete:choiceComplete(ch),on:!!sc.choiceOn,defined:defined,
+   available:available,truncated:truncated,
+   altScenes:available.map(function(d){return idx+d+1})})});
+ return {nodes:nodes,total:list.length,
+  warnings:nodes.filter(function(n){return n.truncated.length||!n.complete}).length}}
+function branchTreeText52(tree){
+ if(!tree.nodes.length)return 'لا فروع بعد — ضيف فرعًا من محرر الفرع فوق أي مشهد له مشهد تالٍ، وهتظهر شجرته هنا.';
+ return tree.nodes.map(function(n){
+  var head=(n.on?'✅':'⚠️')+' بعد مشهد '+n.scene+': '+(n.q||'فرع بلا سؤال');
+  var a='  أ) '+(n.a||'—')+' ← يكمل النص كما هو'+(n.pick==='a'?' (المحفوظ للتصدير)':'');
+  var b='  ب) '+(n.b||'—')+' ← '+(n.altScenes.length
+    ?'مشاهد بديلة: '+n.altScenes.join('، ')+' ثم تلتقي القصة':'لا مشهد بديل يصل')
+    +(n.pick==='b'?' (المحفوظ للتصدير)':'');
+  var warn=n.truncated.length
+    ?'\n  ⚠️ مقطوع بنهاية القصة: المشهد البديل '+n.truncated.join(' و')
+      +' مكتوب لكن لا مشهد يستبدله فلن يظهر — زوّد مشاهد في السكربت أو قدّم الفرع بدري.'
+    :(!n.complete?'\n  ⚠️ مسودة ناقصة — أكمل السؤال والخيارين ونص البديل الأول عشان يشتغل.':'');
+  return head+'\n'+a+'\n'+b+warn}).join('\n')}
 function applyDirector(scenes){var t=0;scenes.forEach(function(sc,idx){
  var d=sanitizeDir(dirStore[dirKey(sc)]);
  sc.bg=d&&d.bg?'assets/art/'+d.bg+'.webp':VBG[(sc.i-1)%VBG.length];
@@ -815,6 +847,7 @@ packBtn.onclick=function(){
  var p=vertPackText41(),a=p.audit;
  var out=['درجة الاحتفاظ: '+a.score+'/100 — '+a.checks.filter(function(c){return c.ok}).length+' من '+a.checks.length+' فحوص ناجحة، المدة '+a.total.toFixed(1)+' ثانية.'];
  a.checks.forEach(function(c){out.push((c.ok?'✅ ':'⚠️ ')+c.label+(c.ok?'':' — الإصلاح: '+c.fix))});
+ var _bt=branchTree52(lastScenes);if(_bt.nodes.length)out.push('','🌳 شجرة الفروع:',branchTreeText52(_bt));
  out.push('','العنوان المقترح: '+p.title,'الوصف: '+p.desc,'الهاشتاغات: '+p.tags);
  packOut.textContent=out.join('\n');
 };
@@ -982,7 +1015,34 @@ safeBtn.onclick=function(){
  packOut.textContent='📱 الإطار الأصفر هو المنطقة الآمنة: فوقه عنوان المنصة، وتحته الكابشن والأزرار، ويمينه شريط التفاعل — خلي الهوك ووش البطل جواه.';
 };
 
+/* جولة 52: لوحة شجرة الفروع تحت محرر الفرع */
+var treeBox52=el('div');treeBox52.id='mgBranchTree52';
+treeBox52.setAttribute('aria-label','خريطة شجرة الفروع التفاعلية');
+treeBox52.appendChild(el('h4',null,'🌳 شجرة الفروع — كل اختيارات القصة في مكان واحد'));
+var treeOut52=el('div','mergeOut','');treeOut52.id='mgBranchTreeOut52';
+treeOut52.setAttribute('role','status');
+var treeBtns52=el('div','mergeRow');treeBtns52.id='mgBranchTreeBtns52';
+treeBox52.appendChild(treeOut52);treeBox52.appendChild(treeBtns52);
+function renderBranchTree52(){
+ var tree=branchTree52(lastScenes);
+ treeOut52.textContent=branchTreeText52(tree);
+ treeBtns52.innerHTML='';
+ tree.nodes.forEach(function(n){
+  var jump=el('button','mergeBtn2','✏️ عدّل فرع مشهد '+n.scene);
+  jump.setAttribute('aria-label','تعديل فرع ما بعد المشهد '+n.scene);
+  jump.onclick=function(){dirScene=n.idx;renderDirector();
+   drawVert($('mgVert').getContext('2d'),540,960,lastScenes,vertPreviewT())};
+  treeBtns52.appendChild(jump);
+  if(n.complete&&n.on){
+   var tog=el('button','mergeBtn2','🔀 بدّل اختيار مشهد '+n.scene+' لـ'+(n.pick==='b'?'أ':'ب'));
+   tog.setAttribute('aria-label','تبديل الاختيار المحفوظ لفرع ما بعد المشهد '+n.scene);
+   tog.onclick=function(){var sc=lastScenes[n.idx];if(!sc||!sc.choice)return;
+    var ch=JSON.parse(JSON.stringify(sc.choice));
+    ch.pick=ch.pick==='b'?'a':'b';dirScene=n.idx;setSceneDir({choice:ch})};
+   treeBtns52.appendChild(tog)}});
+ return tree}
 dirBox.appendChild(choiceBox);
+dirBox.appendChild(treeBox52);
 var heroesRow=$('mgHeroes');
 if(heroesRow&&heroesRow.parentNode)heroesRow.parentNode.insertBefore(dirBox,heroesRow.nextSibling);
 function renderDirector(){
@@ -1012,7 +1072,7 @@ function renderDirector(){
     +(ch.pick==='b'?ch.b:ch.a)+(ch.alt3?' — فرع من ثلاثة مشاهد ثم التقاء':ch.alt2?' — فرع من مشهدين ثم التقاء':'')+((ch.altBg||ch.altHero||ch.alt2Bg||ch.alt2Hero||ch.alt3Bg||ch.alt3Hero)?' — بخلفية/بطل بديلة':'')+((ch.altCam||ch.altTrans||ch.altPose||ch.alt2Cam||ch.alt2Trans||ch.alt2Pose||ch.alt3Cam||ch.alt3Trans||ch.alt3Pose)?' — بكاميرا/انتقال/وضع بديلة':'')+((ch.altGesture||ch.alt2Gesture||ch.alt3Gesture)?' — بإيماءة بديلة':'')+((ch.altDur||ch.altMusic||ch.alt2Dur||ch.alt2Music||ch.alt3Dur||ch.alt3Music)?' — بمدة/موسيقى بديلة':'')+((ch.altCap||ch.alt2Cap||ch.alt3Cap)?' — بكابشن بديل':''))
   :ch?'مسودة فرع ناقصة — أكمل الحقول الأساسية واحفظ.'
   :'لا فرع بعد هذا المشهد — اكتبه واحفظه (والمشهد الثاني البديل اختياري)، والمشاهد هيختار أثناء المعاينة.';
- fillBgSel(bgSearch.value.trim())}
+ fillBgSel(bgSearch.value.trim());renderBranchTree52()}
 function wrapText(c,text,maxW){var words=text.split(/\s+/),lines=[],line='';
  words.forEach(function(w){var t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});
  if(line)lines.push(line);return lines.slice(0,4)}
@@ -2212,7 +2272,7 @@ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,autoFixRetention:autoFixRetention43,undoRetentionFix:undoRetentionFix43,shortCaption:shortCaption43,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
+window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,branchTree:branchTree52,branchTreeText:branchTreeText52,renderBranchTree:renderBranchTree52,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,autoFixRetention:autoFixRetention43,undoRetentionFix:undoRetentionFix43,shortCaption:shortCaption43,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
  getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
