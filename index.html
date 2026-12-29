@@ -210,6 +210,17 @@
    <button class="mergeBtn2" id="mgVoiceEchoApply81">🏛️ طبّق الصدى</button>
    <button class="mergeBtn2" id="mgVoiceEchoUndo81" disabled>↩️ رجّع قبل الصدى</button>
    <span style="align-self:center;color:#cbd5f5;font-size:13px">صوتك يفضل واضح والصدى وراه، والمدة ثابتة</span>
+  </div>
+  <div class="mergeRow" role="group" aria-label="تأثير صوت شخصية للتعليق: هاتف أو راديو قديم أو روبوت">
+   <label style="display:flex;align-items:center;gap:6px;min-height:48px">📞 صوت الشخصية
+    <select id="mgVoiceFx82" aria-label="تأثير صوت الشخصية" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
+     <option value="phone" selected>هاتف 📞</option>
+     <option value="radio">راديو قديم 📻</option>
+     <option value="robot">روبوت 🤖</option>
+    </select></label>
+   <button class="mergeBtn2" id="mgVoiceFxApply82">📞 طبّق التأثير</button>
+   <button class="mergeBtn2" id="mgVoiceFxUndo82" disabled>↩️ رجّع قبل التأثير</button>
+   <span style="align-self:center;color:#cbd5f5;font-size:13px">للمكالمة أو الروبوت في المشهد، والمدة ثابتة</span>
    <input type="file" id="mgVoiceFile" accept="audio/*" class="hidden" aria-hidden="true" tabindex="-1">
   </div>
   <div class="mergeOut" id="mgVertOut">جاهز: شغّل المعاينة أو صدّر الفيديو مباشرة بجودة 720×1280 مع كابشن يتتبع الكلمة الحالية. سجّل تعليقك أو ارفعه وهيتمزج داخل الفيديو المصدَّر والموسيقى هتوطى تحته.</div>
@@ -265,7 +276,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r81';
+  var s=document.createElement('script');s.src='merge.js?v=r82';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -812,7 +823,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
    var conn=navigator.connection||{};
    if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r81','editor.js?v=r19'].forEach(function(u){
+    ['merge.js?v=r82','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
