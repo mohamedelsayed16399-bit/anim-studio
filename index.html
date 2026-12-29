@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="استوديو الرسوم">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="script" href="app.js?v=r24">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/kufi.woff2">
+<link rel="preload" as="script" href="app.js?v=r24" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/kufi.woff2" fetchpriority="low">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم</title>
@@ -211,7 +211,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r40';
+  var s=document.createElement('script');s.src='merge.js?v=r41';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -242,7 +242,7 @@
  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){if(!navigator.onLine){setTimeout(run,10000);return}fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
-   if(!list.length)return;var cache=await caches.open("animstudio-unified-v43");
+   if(!list.length)return;var cache=await caches.open("animstudio-unified-v44");
    for(var i=0;i<list.length;i++){var f=list[i].file;
      while(document.hidden||!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
      if(await cache.match(f))continue;
@@ -585,7 +585,7 @@ function panel(html){$('r40card').innerHTML=html+'<div><button id="r40close">إ�
 let prev={playing:true,t:0,theme:'مدينة عربية',emoji:'🏙️',caption:'مشهدك يتحرك هنا قبل ما تفتح المحرر'};
 function drawPrev(){
  const cv=$('r40prev');if(!cv)return;
- const ctx=cv.getContext('2d');const W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientWidth*2*9/16;
+ const ctx=cv.getContext('2d');const cw=cv.clientWidth*2;if(cv.width!==cw){cv.width=cw;cv.height=cw*9/16}const W=cv.width,H=cv.height;
  const t=prev.t;
  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#312e81');sky.addColorStop(.65,'#db2777');sky.addColorStop(1,'#f59e0b');
  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -601,7 +601,8 @@ function drawPrev(){
  ctx.fillStyle='#000000aa';ctx.fillRect(W*.08,H-48,W*.84,38);
  ctx.fillStyle='#fff';ctx.font='bold 25px system-ui';ctx.fillText(prev.caption,W/2,H-21);
 }
-setInterval(()=>{if(prev.playing){prev.t+=0.05;drawPrev();}},50);
+let prevVisible=true;try{new IntersectionObserver(es=>{prevVisible=es[0].isIntersecting}).observe(document.getElementById('r40prev')||document.body)}catch(e){}
+ setInterval(()=>{if(prev.playing&&prevVisible&&!document.hidden){prev.t+=0.05;drawPrev();}},50);
 const EXAMPLES=[
  {n:'📣 إعلان منتج',k:'إعلان',e:'🛍️',c:'منتجك يستاهل يتشاف'},
  {n:'📖 قصة قصيرة',k:'قصة',e:'📚',c:'كان يا ما كان في حارة صغيرة'},
@@ -693,6 +694,27 @@ function homeBtn(){
 }
 inject();homeBtn();setInterval(()=>{inject();homeBtn();},600);
 window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length};
+})();
+</script>
+
+<!-- r41: boot mark + idle warm-cache + apk-safe padding (original) -->
+<style>body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}</style>
+<script>
+(function(){"use strict";
+ window.__bootStart=performance.now();
+ var iv=setInterval(function(){if(window.__bootDone){clearInterval(iv);
+  window.__bootMs=Math.round(performance.now());
+  var warm=function(){try{
+   if(!('caches' in window))return;
+   caches.open('animstudio-unified-v44').then(function(c){
+    ['merge.js?v=r41','editor.js?v=r18'].forEach(function(u){
+     c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
+    });}).catch(function(){});
+  }catch(e){}};
+  if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:8000});
+  else setTimeout(warm,4000);
+ }},120);
+ setTimeout(function(){clearInterval(iv)},60000);
 })();
 </script>
 </body>
