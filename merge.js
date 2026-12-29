@@ -52,7 +52,23 @@ function scriptScenes(text){var parts=text.split(/\n+|(?<=[.!؟?])\s+/).map(func
  var t=0;return parts.map(function(s,i){var words=s.split(/\s+/).length;var dur=Math.max(2,Math.min(8,words/2.4));
   var sc={i:i+1,text:s,start:t,dur:Math.round(dur*10)/10};t+=sc.dur;return sc})}
 function fmtT(s){var m=Math.floor(s/60),x=s-m*60;return String(m).padStart(2,'0')+':'+x.toFixed(1).padStart(4,'0')}
+/* جولة 50: حفظ تلقائي لسكربت القصة العمودية — قبلها كان النص يضيع
+   عند إغلاق/تحديث الصفحة رغم حفظ إعدادات المخرج. يُستعاد عند فتح
+   مركز الدمج، ويُحفظ مع الكتابة (مؤجل 300ms) وعند التحويل لمشاهد
+   وعند إخفاء الصفحة، بسقف 20000 حرف حتى لا يمتلئ التخزين.
+   مفتاح جديد خاص بالموحد؛ حفظ حرّك لا يُمس. */
+var SCRIPT_KEY50='animstudio_vert_script_v1',scriptSaveTimer50=null;
+function sanitizeScript50(v){return typeof v==='string'?v.slice(0,20000):''}
+function saveScript50(){try{localStorage.setItem(SCRIPT_KEY50,sanitizeScript50($('mgScript').value));return true}catch(e){return false}}
+function restoreScript50(){try{var v=localStorage.getItem(SCRIPT_KEY50);
+ if(v===null)return false;$('mgScript').value=sanitizeScript50(v);return true}catch(e){return false}}
+restoreScript50();
+$('mgScript').addEventListener('input',function(){
+ clearTimeout(scriptSaveTimer50);scriptSaveTimer50=setTimeout(saveScript50,300)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveScript50()});
+window.addEventListener('pagehide',saveScript50);
 $('mgScenes').onclick=function(){
+ saveScript50();
  lastScenes=applyDirector(scriptScenes($('mgScript').value));
  if(dirScene>=lastScenes.length)dirScene=0;renderDirector();
  var total=lastScenes.reduce(function(a,s){return a+s.dur},0);
@@ -2155,7 +2171,7 @@ var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 است�
 window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,autoFixRetention:autoFixRetention43,undoRetentionFix:undoRetentionFix43,shortCaption:shortCaption43,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
- getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
+ getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
  drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
