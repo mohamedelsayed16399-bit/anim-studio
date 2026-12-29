@@ -729,7 +729,11 @@ var packCopy=el('button','mergeBtn2','📋 انسخ العنوان والوصف'
 var coverBtn=el('button','mergeBtn2','🖼️ نزّل غلاف 720×1280');coverBtn.id='mgCoverBtn';
 var safeBtn=el('button','mergeBtn2','📱 مناطق الأمان');safeBtn.id='mgSafeBtn';safeBtn.setAttribute('aria-pressed','false');
 var hookBtn=el('button','mergeBtn2','✨ صلّح الهوك تلقائيًا');hookBtn.id='mgHookBtn';
-packRow.appendChild(packBtn);packRow.appendChild(hookBtn);packRow.appendChild(packCopy);packRow.appendChild(coverBtn);packRow.appendChild(safeBtn);
+var fixAllBtn=el('button','mergeBtn2','🛠️ صلّح الاحتفاظ كله');fixAllBtn.id='mgFixAllBtn';
+fixAllBtn.setAttribute('aria-label','إصلاح الاحتفاظ كله تلقائيًا: الهوك والمدة والتغيير البصري والكابشن الطويل والنهاية، دون تغيير السرد');
+var fixUndoBtn=el('button','mergeBtn2','↩️ تراجع عن الإصلاح');fixUndoBtn.id='mgFixUndoBtn';
+fixUndoBtn.disabled=true;fixUndoBtn.style.opacity='.45';
+packRow.appendChild(packBtn);packRow.appendChild(hookBtn);packRow.appendChild(fixAllBtn);packRow.appendChild(fixUndoBtn);packRow.appendChild(packCopy);packRow.appendChild(coverBtn);packRow.appendChild(safeBtn);
 var packOut=el('div','mergeOut','');packOut.id='mgPackOut';packOut.setAttribute('role','status');
 packOut.textContent='حمّل قالبًا عموديًا أو اكتب سكربتًا وحوّله لمشاهد، ثم دوس «افحص الاحتفاظ».';
 packBox.appendChild(packRow);packBox.appendChild(packOut);
@@ -751,6 +755,123 @@ hookBtn.onclick=function(){
  var a=vertAudit41();
  packOut.textContent='✨ الهوك الجديد لأول مشهد: «'+hook+'»\nدرجة الاحتفاظ دلوقتي: '+a.score+'/100 — دوس «افحص الاحتفاظ» للتفاصيل، والسرد الأصلي ما اتغيرش.';
 };
+/* ===== جولة 43: إصلاح الاحتفاظ الكامل بضغطة واحدة =====
+   فحص الجولة 41 كان يشخّص ويصلح الهوك فقط؛ الآن كل فحص قابل للإصلاح
+   الآمن يُصلح دفعة واحدة: هوك قصير فضولي، مدة كلية ٣٥–٥٠ ثانية
+   بتناسب مدد المشاهد (١.٥–١٠ لكل مشهد)، تغيير بصري عند كل انتقال
+   راكد (كاميرا وانتقال فقط — الخلفية ثابتة لاستمرارية القصة)،
+   كابشن قصير للمشاهد الطويلة، ونهاية بسؤال تعليقات. السرد نفسه
+   لا يُمس أبدًا (كابشن ومدد وكاميرا فقط)، وعدد المشاهد لا يُخترع:
+   أقل من ٤ مشاهد يبقى ملاحظة للمستخدم. قبل الإصلاح تُحفظ نسخة من
+   إعدادات مخرج هذه المشاهد فقط لزر التراجع، وحفظ حرّك لا يُمس. */
+function shortCaption43(text){
+ var t=stripTags41(text).replace(/^[^:：]{1,24}[:：]\s*/,'');
+ if(!t)return '';
+ var clause=t.split(/[،,؛;…]/)[0].trim()||t;
+ if(clause.length>60){var cut=clause.slice(0,60);var sp=cut.lastIndexOf(' ');
+  clause=(sp>24?cut.slice(0,sp):cut).trim();}
+ return clause.replace(/[<>&"']/g,'').slice(0,60);
+}
+var fixUndo43=null;
+function autoFixRetention43(){
+ if(!lastScenes.length)return null;
+ var before=vertAudit41(),changes=[],unfixed=[];
+ var snap={};
+ lastScenes.forEach(function(sc){var k=dirKey(sc);
+  /* المدة الفعلية تُحفظ صراحة: applyDirector يعدّل sc.dur ولا يعيد
+     الأساس عند غياب dur من الإعدادات، فالتراجع بدونها لا يرجّع المدد */
+  snap[k]={store:dirStore[k]?JSON.parse(JSON.stringify(dirStore[k])):null,dur:+sc.dur||0}});
+ function patch(i,p){var sc=lastScenes[i];
+  var cur=sanitizeDir(dirStore[dirKey(sc)])||{};
+  Object.keys(p).forEach(function(k){cur[k]=p[k]});
+  dirStore[dirKey(sc)]=sanitizeDir(cur);}
+ var plan=lastScenes.map(function(sc){return{bg:sc.bg,cam:sc.cam,trans:sc.trans,
+  dur:+sc.dur||0,cap:sc.cap||'',capEff:sc.capEff||sc.text}});
+ if(plan.length<4)unfixed.push('عدد المشاهد '+plan.length+' — زوّد مشاهد من السكربت، الإصلاح لا يخترع مشاهد.');
+ /* الهوك */
+ var firstText=stripTags41(plan[0].capEff);
+ var curious=/[؟?!]/.test(firstText)||/تخيل|استنى|سر|محدش|أغرب|ليه|إزاي/.test(firstText);
+ if(!(firstText.length>0&&firstText.length<=60&&curious)){
+  var hook=suggestHook41(lastScenes[0].textEff||lastScenes[0].text);
+  if(hook&&hook!==plan[0].cap){patch(0,{cap:hook});plan[0].cap=hook;plan[0].capEff=hook;
+   changes.push('هوك أول مشهد بقى قصيرًا وفضوليًا: «'+hook+'»');}}
+ /* المدة الكلية نحو ٣٥–٥٠ بتناسب المدد */
+ var total=plan.reduce(function(a,p){return a+p.dur},0);
+ var target=total<35?Math.min(35,plan.length*10):total>50?Math.max(50,plan.length*1.5):total;
+ if(Math.abs(target-total)>=0.15&&total>0){
+  var durs=plan.map(function(p){return Math.max(1.5,Math.min(10,Math.round(p.dur*target/total*10)/10))});
+  var sum=durs.reduce(function(a,d){return a+d},0),guard=0;
+  while(Math.abs(sum-target)>=0.05&&guard++<400){
+   var step=sum<target?0.1:-0.1,best=-1;
+   for(var i=0;i<durs.length;i++){
+    if(step>0&&durs[i]>=10)continue;
+    if(step<0&&durs[i]<=1.5)continue;
+    if(best<0||durs[i]>durs[best])best=i;}
+   if(best<0)break;
+   durs[best]=Math.round((durs[best]+step)*10)/10;sum=Math.round((sum+step)*10)/10;}
+  var durChanged=0;
+  durs.forEach(function(d,i){if(Math.abs(d-plan[i].dur)>=0.05){patch(i,{dur:d});plan[i].dur=d;durChanged++}});
+  if(durChanged)changes.push('المدة الكلية '+total.toFixed(1)+' ← '+sum.toFixed(1)+' ثانية (هدف قصص القناة ٣٥–٥٠، بتناسب مدد المشاهد)');
+  if(sum<35||sum>50)unfixed.push('المدة وصلت '+sum.toFixed(1)+' ثانية فقط — حدّ كل مشهد ١.٥–١٠ ثوانٍ يمنع الوصول للهدف بعدد المشاهد الحالي.');}
+ /* التغيير البصري: كاميرا وانتقال عند كل انتقال راكد */
+ var camCycle=['zoom-in','pan-r','zoom-out','pan-l'],transCycle=['slide','zoom','fade'],vis=0;
+ for(var vi=1;vi<plan.length;vi++){
+  if(plan[vi].bg===plan[vi-1].bg&&plan[vi].cam===plan[vi-1].cam&&plan[vi].trans===plan[vi-1].trans){
+   var cam=camCycle.filter(function(c){return c!==plan[vi-1].cam})[vi%3];
+   var trans=transCycle.filter(function(c){return c!==plan[vi-1].trans})[vi%2];
+   patch(vi,{cam:cam,trans:trans});plan[vi].cam=cam;plan[vi].trans=trans;vis++;}}
+ if(vis)changes.push('تغيير بصري في '+vis+' انتقالات راكدة (كاميرا وانتقال، الخلفية ثابتة لاستمرارية القصة)');
+ /* الكابشن الطويل */
+ var caps=0;
+ plan.forEach(function(p,i){
+  if(i>0&&stripTags41(p.capEff).length>90){
+   if(lastScenes[i].branchAlt){unfixed.push('كابشن المشهد '+(i+1)+' البديل طويل — قصّره من كابشن الفرع في مخرج المشاهد.');return}
+   var c=shortCaption43(lastScenes[i].textEff||lastScenes[i].text);
+   if(c){patch(i,{cap:c});p.cap=c;p.capEff=c;caps++}}});
+ if(caps)changes.push('كابشن قصير مقروء لـ'+caps+' مشاهد طويلة (السرد كامل كما هو)');
+ /* النهاية الجدلية */
+ var li=plan.length-1,lastText=stripTags41(plan[li].capEff);
+ if(!/[؟?]/.test(lastText)&&!lastScenes.some(function(s){return s.choiceOn})){
+  if(lastScenes[li].branchAlt)unfixed.push('النهاية مشهد بديل — ضيف سؤال التعليقات في كابشن الفرع.');
+  else{
+   var q='إيه رأيك؟ اكتب في التعليقات';
+   var base=stripTags41(plan[li].cap||shortCaption43(lastScenes[li].textEff||lastScenes[li].text)).replace(/[.!…]+$/,'');
+   if(base.length>80-q.length-3)base=shortCaption43(base).slice(0,80-q.length-3).trim();
+   var endCap=(base?base+' — ':'')+q;
+   patch(li,{cap:endCap});plan[li].cap=endCap;plan[li].capEff=endCap;
+   changes.push('النهاية بقت سؤالًا للتعليقات (كابشن فقط، السرد ثابت)');}}
+ if(!changes.length)return{before:before,after:before,changes:changes,unfixed:unfixed};
+ fixUndo43=snap;saveDirector();applyDirector(lastScenes);renderDirector();
+ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,vertPreviewT());
+ fixUndoBtn.disabled=false;fixUndoBtn.style.opacity='1';
+ return{before:before,after:vertAudit41(),changes:changes,unfixed:unfixed};
+}
+function undoRetentionFix43(){
+ if(!fixUndo43)return false;
+ Object.keys(fixUndo43).forEach(function(k){
+  var entry=fixUndo43[k].store?JSON.parse(JSON.stringify(fixUndo43[k].store)):{};
+  if(fixUndo43[k].dur)entry.dur=fixUndo43[k].dur;
+  dirStore[k]=sanitizeDir(entry);});
+ fixUndo43=null;saveDirector();applyDirector(lastScenes);renderDirector();
+ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,vertPreviewT());
+ fixUndoBtn.disabled=true;fixUndoBtn.style.opacity='.45';
+ return true;
+}
+fixAllBtn.onclick=function(){
+ if(!lastScenes.length){packOut.textContent='⚠️ لا مشاهد بعد — جهّز القصة الأول.';return}
+ var r=autoFixRetention43();if(!r)return;
+ var out=['🛠️ إصلاح الاحتفاظ: الدرجة '+r.before.score+' ← '+r.after.score+'/100، المدة '+r.after.total.toFixed(1)+' ثانية.'];
+ if(r.changes.length)r.changes.forEach(function(c){out.push('✅ '+c)});
+ else out.push('✅ لا شيء يحتاج إصلاحًا آمنًا — القصة جاهزة كما هي.');
+ r.unfixed.forEach(function(u){out.push('⚠️ يتبقى بيدك: '+u)});
+ out.push('السرد الأصلي ما اتغيرش، و«↩️ تراجع عن الإصلاح» يرجّع إعدادات المشاهد كما كانت.');
+ packOut.textContent=out.join('\n');
+};
+fixUndoBtn.onclick=function(){
+ if(undoRetentionFix43()){
+  var a=vertAudit41();
+  packOut.textContent='↩️ اتراجع عن إصلاح الاحتفاظ — إعدادات المشاهد رجعت كما كانت، والدرجة دلوقتي '+a.score+'/100.';
+ }};
 packCopy.onclick=function(){
  if(!lastScenes.length){packOut.textContent='⚠️ لا مشاهد بعد — جهّز القصة الأول.';return}
  var p=vertPackText41();var txt=p.title+'\n\n'+p.desc+'\n\n'+p.tags;
@@ -1785,7 +1906,7 @@ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
+window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,autoFixRetention:autoFixRetention43,undoRetentionFix:undoRetentionFix43,shortCaption:shortCaption43,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
  getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
