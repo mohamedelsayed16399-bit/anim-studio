@@ -159,6 +159,14 @@
    <button class="mergeBtn2" id="mgVoicePause" disabled aria-label="إيقاف مؤقت أو استئناف تسجيل التعليق">⏸️ إيقاف مؤقت</button>
    <button class="mergeBtn2" id="mgVoiceUp">📁 ارفع ملف تعليق</button>
    <button class="mergeBtn2" id="mgVoiceClear">🗑️ امسح التعليق</button>
+  </div>
+  <div class="mergeRow" role="group" aria-label="قص بداية ونهاية التعليق الصوتي">
+   <label style="display:flex;align-items:center;gap:6px;min-height:48px">✂️ اقص من الأول
+    <input id="mgTrimStart77" type="number" min="0" step="0.1" value="0" inputmode="decimal" aria-label="ثواني القص من بداية التعليق" style="width:72px;min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px"> ث</label>
+   <label style="display:flex;align-items:center;gap:6px;min-height:48px">ومن الآخر
+    <input id="mgTrimEnd77" type="number" min="0" step="0.1" value="0" inputmode="decimal" aria-label="ثواني القص من نهاية التعليق" style="width:72px;min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px"> ث</label>
+   <button class="mergeBtn2" id="mgVoiceTrim77">✂️ قصّ التعليق</button>
+   <button class="mergeBtn2" id="mgVoiceTrimUndo77" disabled>↩️ رجّع قبل القص</button>
    <input type="file" id="mgVoiceFile" accept="audio/*" class="hidden" aria-hidden="true" tabindex="-1">
   </div>
   <div class="mergeOut" id="mgVertOut">جاهز: شغّل المعاينة أو صدّر الفيديو مباشرة بجودة 720×1280 مع كابشن يتتبع الكلمة الحالية. سجّل تعليقك أو ارفعه وهيتمزج داخل الفيديو المصدَّر والموسيقى هتوطى تحته.</div>
@@ -214,7 +222,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r76';
+  var s=document.createElement('script');s.src='merge.js?v=r77';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -761,7 +769,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
    var conn=navigator.connection||{};
    if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r76','editor.js?v=r19'].forEach(function(u){
+    ['merge.js?v=r77','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
