@@ -2266,13 +2266,141 @@ $('mgVertExport').onclick=function(){runVert(true)};
  sel.value=vertExportQ;
  sel.onchange=function(){var q=setExportQ48(sel.value);
   $('mgVertOut').textContent='جودة التصدير: '+q.w+'×'+q.h+' — اتحفظت، وهتُستخدم في التصدير الجاي.'}})();
+/* ===== جولة 53: مكتبة قصص عمودية محفوظة بالاسم =====
+   قبلها كان للاستوديو قصة عمودية واحدة حية: السكربت محفوظ تلقائيًا
+   وإعدادات المخرج مربوطة بنص المشاهد، فبدء قصة ثانية يضيّع الأولى
+   كحزمة كاملة (سكربت + مخرج + بطل + موسيقى + كابشن + جودة تصدير).
+   الآن مكتبة حتى 12 قصة بالاسم: حفظ/تحميل/حذف، نفس الاسم يحدّث
+   قصته بدل تكرارها، والبيانات التالفة تُطهَّر عند القراءة بنفس
+   معقّمات المخرج/الموسيقى/الكابشن، والمكتبة تدخل النسخة الاحتياطية
+   تلقائيًا لأن مفتاحها يبدأ بـ animstudio. حفظ حرّك لا يُمس. */
+var PROJECTS_KEY53='animstudio_vert_projects_v1',PROJECTS_MAX53=12;
+function sanitizeProject53(p){
+ if(!p||typeof p!=='object'||Array.isArray(p))return null;
+ var script=sanitizeScript50(p.script);
+ if(!script.trim())return null;
+ var dir={},src=(p.dir&&typeof p.dir==='object'&&!Array.isArray(p.dir))?p.dir:{};
+ Object.keys(src).slice(0,200).forEach(function(k){
+  if(typeof k!=='string'||k.length>80)return;
+  var d=sanitizeDir(src[k]);if(d)dir[k]=d});
+ var name=cleanChoiceText(typeof p.name==='string'?p.name:'',60)||'قصة بلا اسم';
+ return {id:typeof p.id==='string'&&p.id?p.id.slice(0,40):('p'+Math.random().toString(36).slice(2,10)),
+  name:name,updated:isFinite(+p.updated)?+p.updated:0,script:script,dir:dir,
+  hero:HEROES[p.hero]?p.hero:'kid',music:sanitizeMusic(p.music),
+  caption:sanitizeCaption(p.caption),beatSync:p.beatSync!==false,
+  sfx:p.sfx!==false,exportQ:sanitizeExportQ48(p.exportQ),
+  scenes:Math.max(0,Math.min(500,parseInt(p.scenes,10)||0))}}
+function loadProjects53(){
+ try{var raw=JSON.parse(localStorage.getItem(PROJECTS_KEY53)||'[]');
+  if(!Array.isArray(raw))return [];
+  var seen={},out=[];
+  raw.forEach(function(p){var s=sanitizeProject53(p);if(!s)return;
+   var key=s.name.toLowerCase();if(seen[key])return;seen[key]=1;out.push(s)});
+  return out.slice(0,PROJECTS_MAX53)}catch(e){return []}}
+function storeProjects53(list){
+ try{localStorage.setItem(PROJECTS_KEY53,JSON.stringify(list.slice(0,PROJECTS_MAX53)));return true}
+ catch(e){return false}}
+var projBox53=el('div');projBox53.id='mgVertProjects53';
+projBox53.setAttribute('aria-label','مكتبة القصص العمودية المحفوظة بالاسم');
+projBox53.appendChild(el('h3',null,'🗂️ مكتبة قصصي العمودية — احفظ كل قصة باسمها وارجع لها'));
+var projName53=el('input');projName53.type='text';projName53.id='mgProjectName53';
+projName53.maxLength=60;
+projName53.placeholder='اسم القصة (مثال: باب الحكايات) — فاضي = اسم من أول مشهد';
+projName53.setAttribute('aria-label','اسم القصة العمودية المراد حفظها');
+projName53.style.cssText='width:100%;min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:15px;margin:6px 0';
+var projSave53=el('button','mergeBtn2','💾 احفظ القصة الحالية في المكتبة');
+projSave53.id='mgProjectSave53';
+var projOut53=el('div','mergeOut','');projOut53.id='mgProjectOut53';
+projOut53.setAttribute('role','status');
+var projList53=el('div');projList53.id='mgProjectList53';
+projBox53.appendChild(projName53);projBox53.appendChild(projSave53);
+projBox53.appendChild(projOut53);projBox53.appendChild(projList53);
+function renderProjects53(){
+ var list=loadProjects53();
+ projList53.innerHTML='';
+ if(!list.length){projOut53.textContent='المكتبة فاضية — جهّز قصة عمودية ودوس «احفظ القصة الحالية» وهتفضل محفوظة باسمها حتى لو بدأت قصة تانية.';return list}
+ projOut53.textContent='في المكتبة '+list.length+' من '+PROJECTS_MAX53+' قصة محفوظة على جهازك (سكربت ومخرج وبطل وموسيقى وكابشن).';
+ list.forEach(function(p){
+  var row=el('div','mergeRow');
+  var when=p.updated?new Date(p.updated).toLocaleDateString('ar-EG'):'';
+  var lbl=el('span',null,'🎬 '+p.name+' — '+p.scenes+' مشهد'+(when?' · '+when:''));
+  lbl.style.cssText='align-self:center;font-weight:800;flex:1;min-width:140px';
+  var load=el('button','mergeBtn2','📂 افتح');load.dataset.projLoad53=p.id;
+  load.setAttribute('aria-label','فتح القصة المحفوظة: '+p.name);
+  load.onclick=function(){loadProject53(p.id)};
+  var del=el('button','mergeBtn2','🗑️ احذف');del.dataset.projDel53=p.id;
+  del.setAttribute('aria-label','حذف القصة المحفوظة: '+p.name);
+  del.onclick=function(){deleteProject53(p.id)};
+  row.appendChild(lbl);row.appendChild(load);row.appendChild(del);
+  projList53.appendChild(row)});
+ return list}
+function saveProject53(nameArg){
+ $('mgScenes').click();
+ if(!lastScenes.length){
+  projOut53.textContent='⚠️ لا قصة لحفظها — اكتب سكربتًا الأول أو اختر قالبًا عموديًا.';
+  return null}
+ var name=cleanChoiceText(typeof nameArg==='string'?nameArg:projName53.value,60);
+ if(!name)name=cleanChoiceText(stripTags41(lastScenes[0].capEff||lastScenes[0].text),40)||'قصة بلا اسم';
+ var list=loadProjects53();
+ var idx=-1;
+ list.forEach(function(p,i){if(p.name.toLowerCase()===name.toLowerCase())idx=i});
+ if(idx<0&&list.length>=PROJECTS_MAX53){
+  projOut53.textContent='⚠️ المكتبة مليانة ('+PROJECTS_MAX53+' قصة) — احذف قصة قديمة الأول، أو احفظ بنفس اسم قصة موجودة لتحديثها.';
+  return null}
+ var dir={};
+ lastScenes.forEach(function(sc){var d=sanitizeDir(dirStore[dirKey(sc)]);if(d)dir[dirKey(sc)]=d});
+ var proj=sanitizeProject53({id:idx>=0?list[idx].id:('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+  name:name,updated:Date.now(),script:$('mgScript').value,dir:dir,hero:vertHero,
+  music:{style:vertMusic.style,vol:vertMusic.vol},
+  caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},
+  beatSync:vertBeatSync,sfx:vertSfx,exportQ:vertExportQ,scenes:lastScenes.length});
+ if(idx>=0)list.splice(idx,1);
+ list.unshift(proj);
+ if(!storeProjects53(list)){
+  projOut53.textContent='⚠️ التخزين مليان — احذف قصة قديمة من المكتبة وجرّب تاني.';
+  return null}
+ projName53.value=proj.name;
+ renderProjects53();
+ projOut53.textContent='✅ اتحفظت «'+proj.name+'» في المكتبة ('+proj.scenes+' مشهد، بطل وموسيقى وكابشن وجودة تصدير) — افتحها أي وقت من هنا حتى بعد ما تبدأ قصة تانية.';
+ voiceOut('اتحفظت القصة «'+proj.name+'» في مكتبة قصصك 🗂️');
+ return proj}
+function loadProject53(id){
+ var list=loadProjects53();
+ var p=list.filter(function(x){return x.id===id})[0];
+ if(!p){renderProjects53();projOut53.textContent='⚠️ القصة دي مش موجودة في المكتبة — يمكن اتحذفت.';return null}
+ $('mgScript').value=p.script;saveScript50();
+ Object.keys(p.dir).forEach(function(k){dirStore[k]=p.dir[k]});
+ saveDirector();
+ setVertHero(p.hero);setMusic(p.music);setCaption(p.caption);
+ setBeatSync(p.beatSync);setSfx(p.sfx);setExportQ48(p.exportQ);
+ lastScenes=applyDirector(scriptScenes(p.script));dirScene=0;renderDirector();
+ var total=lastScenes.reduce(function(a,s){return a+s.dur},0);
+ $('mgScenesOut').textContent=lastScenes.map(function(s){return 'مشهد '+s.i+' · '+fmtT(s.start)+' · '+s.dur+'ث — '+s.text}).join('\n')+'\nالإجمالي: '+total.toFixed(1)+' ثانية في '+lastScenes.length+' مشهد.';
+ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
+ projName53.value=p.name;
+ renderProjects53();
+ projOut53.textContent='📂 اتفتحت «'+p.name+'» من المكتبة بسكربتها ومخرجها وبطلها وموسيقاها وكابشنها — عاين وصدّر أو عدّل واحفظ بنفس الاسم للتحديث.';
+ voiceOut('اتفتحت القصة «'+p.name+'» من مكتبتك 🗂️');
+ return p}
+function deleteProject53(id){
+ var list=loadProjects53();
+ var p=list.filter(function(x){return x.id===id})[0];
+ if(!p)return false;
+ storeProjects53(list.filter(function(x){return x.id!==id}));
+ renderProjects53();
+ projOut53.textContent='🗑️ اتحذفت «'+p.name+'» من المكتبة. القصة الحالية على الشاشة ما اتمسحتش.';
+ return true}
+projSave53.onclick=function(){saveProject53()};
+if(capBox.parentNode)capBox.parentNode.insertBefore(projBox53,capBox.nextSibling);
+renderProjects53();
+
 applyDirector(vertScenes());renderDirector();renderMusic();renderCaption();
 drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
 
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,branchTree:branchTree52,branchTreeText:branchTreeText52,renderBranchTree:renderBranchTree52,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,autoFixRetention:autoFixRetention43,undoRetentionFix:undoRetentionFix43,shortCaption:shortCaption43,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
+window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,branchTree:branchTree52,branchTreeText:branchTreeText52,renderBranchTree:renderBranchTree52,vertProjects:loadProjects53,saveVertProject:saveProject53,loadVertProject:loadProject53,deleteVertProject:deleteProject53,sanitizeVertProject:sanitizeProject53,projectsKey53:PROJECTS_KEY53,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,autoFixRetention:autoFixRetention43,undoRetentionFix:undoRetentionFix43,shortCaption:shortCaption43,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
  getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
