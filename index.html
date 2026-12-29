@@ -366,13 +366,17 @@
   ['⬇ تصدير','📤 إنشاء الفيديو']
  ];
  function fixText(t){
-  if(!t||!/undefined|NaN|\[object|�|تصدير/.test(t))return t;
+  if(!t||!/undefined|NaN|\[object|�|تصدير|"\+\w+\+"/.test(t))return t;
   var o=t;
   for(var i=0;i<FIX.length;i++)o=o.split(FIX[i][0]).join(FIX[i][1]);
+  /* شظايا تجميع تسربت حرفيًا مثل "+aM15+" داخل التسمية */
+  o=o.replace(/"\s*\+\s*[A-Za-z_$][\w$]*\s*\+\s*"/g,' ');
+  o=o.replace(/وح�+/g,'وحد');
   o=o.replace(/�+/g,'');
+  o=o.replace(/\s{2,}/g,' ');
   return o;
  }
- var SCOPES='.modal,#panel,#mergeRoot,#proRoot,#toast,#tourOverlay,#startPath37,#pathBar37,#projects .hint,#sceneStrip';
+ var SCOPES='.modal,#panel,#mergeRoot,#proRoot,#toast,#tourOverlay,#startPath37,#pathBar37,#projects,#sceneStrip,#topbar,#tabs';
  function inScope(el){
   return el&&el.closest&&el.closest(SCOPES);
  }
@@ -406,7 +410,15 @@
    var locks=$$('button',panel).filter(function(b){
     if(b.id==='lockFold38')return false;
     var t=b.textContent.trim();
-    return t.length>3&&(t.indexOf('🔒')>=0||t.indexOf('🔓')>=0);
+    return t.length>3&&(t.indexOf('🔒')>=0||t.indexOf('🔓')>=0||
+     t.indexOf('قفل')>=0||t.indexOf('اقفل')>=0);
+   });
+   /* سطور شرح القفل المتكررة («اقفل الأقرب»…) تنطوي مع الأزرار */
+   var lines=$$('p,div,span,li,small',panel).filter(function(e){
+    if(e.children.length||e.id==='lockFold38')return false;
+    var t=e.textContent.trim();
+    return t.length>3&&t.length<400&&
+     (t.indexOf('اقفل')>=0||t.indexOf('بدّل قفل')>=0||t.indexOf('بدل قفل')>=0);
    });
    var fold=$('#lockFold38',panel);
    if(locks.length<=6){if(fold)fold.remove();return;}
@@ -423,6 +435,7 @@
    fold.setAttribute('aria-expanded',lockOpen?'true':'false');
    fold.setAttribute('aria-label','أزرار قفل وفتح المشاهد والعناصر، عددها '+locks.length+(lockOpen?'، ظاهرة الآن':'، مطوية'));
    locks.forEach(function(b){b.style.display=lockOpen?'':'none';});
+   lines.forEach(function(e){e.style.display=lockOpen?'':'none';});
   }finally{folding=false;}
  }
 
@@ -491,6 +504,36 @@
   window.__advProj38={toggle:function(){tog.click();},isOpen:function(){return open;}};
  }
 
+ /* ---- 5) بدائل التصدير داخل الحوارات مطوية، الأساسي وحده البارز ---- */
+ var altOpen={};
+ function foldExportAlts(){
+  $$('.modal,#mergeRoot,#proRoot').forEach(function(box,bi){
+   var alts=$$('button',box).filter(function(b){
+    if(b.id==='exportBtn'||b.classList.contains('altFold39'))return false;
+    var t=b.textContent.trim();
+    if(t.indexOf('إنشاء الفيديو')>=0)return false;
+    return /تصدير|الدمج|محرر المسارات|MP4|GIF|WebM|نزّل الفيديو|تنزيل الفيديو/.test(t);
+   });
+   if(alts.length<2)return;
+   var key=box.id||('modal'+bi);
+   var tog=$('.altFold39',box);
+   if(!tog){
+    tog=document.createElement('button');
+    tog.type='button';tog.className='altFold39 ghostbtn';
+    tog.style.cssText='display:block;width:100%;min-height:44px;margin:8px 0';
+    tog.onclick=function(){altOpen[key]=!altOpen[key];foldExportAlts();};
+    alts[0].parentNode.insertBefore(tog,alts[0]);
+   }
+   var open=!!altOpen[key];
+   tog.textContent=(open?'🧰 بدائل متقدمة ▲':'🧰 بدائل متقدمة (اختياري)')+' ('+alts.length+')';
+   tog.setAttribute('aria-expanded',open?'true':'false');
+   alts.forEach(function(b){b.style.display=open?'':'none';});
+  });
+ }
+ /* رقم الجولة ظاهر في شريط المسار */
+ if(bar&&bar.textContent.indexOf('جولة')<0)
+  bar.innerHTML+=' <span style="opacity:.85">(جولة ٣٨ + إصلاح قبول)</span>';
+
  /* ---- مراقبة: إصلاح نص + طي قفل عند كل إعادة رسم ---- */
  var pending=false;
  function refresh(){
@@ -499,6 +542,7 @@
    pending=false;
    fixNode(document.body);
    foldLocks();
+   foldExportAlts();
   });
  }
  new MutationObserver(refresh).observe(document.body,
