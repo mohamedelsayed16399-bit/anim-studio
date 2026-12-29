@@ -2270,7 +2270,7 @@ function setVoice(blob,name,save){
 voiceIdb('get').then(function(v){if(v&&v.blob){voiceSavedAt59=+v.at||0;setVoice(v.blob,v.name,false)}});
 $('mgVoiceUp').onclick=function(){$('mgVoiceFile').click()};
 $('mgVoiceFile').onchange=function(e){var f=e.target.files&&e.target.files[0];if(f)setVoice(f,f.name);e.target.value=''};
-$('mgVoiceClear').onclick=function(){voiceSeq74++;voicePending74=null;voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;voiceBuf73=null;voiceBufBlob73=null;encodeVoice59(null);voiceSavedAt59=Date.now();voiceIdb('del');try{renderBackup58()}catch(e){}trimUndo77=null;trimPaint77();speedUndo78=null;speedPaint78();pitchUndo79=null;pitchPaint79();cleanUndo80=null;cleanPaint80();echoUndo81=null;echoPaint81();fxUndo82=null;fxPaint82();fadeUndo83=null;fadePaint83();voiceOut('اتمسح التعليق الصوتي من الجهاز.')};
+$('mgVoiceClear').onclick=function(){voiceSeq74++;voicePending74=null;voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;voiceBuf73=null;voiceBufBlob73=null;encodeVoice59(null);voiceSavedAt59=Date.now();voiceIdb('del');try{renderBackup58()}catch(e){}trimUndo77=null;trimPaint77();speedUndo78=null;speedPaint78();pitchUndo79=null;pitchPaint79();cleanUndo80=null;cleanPaint80();echoUndo81=null;echoPaint81();fxUndo82=null;fxPaint82();fadeUndo83=null;fadePaint83();pauseUndo84=null;pausePaint84();voiceOut('اتمسح التعليق الصوتي من الجهاز.')};
 /* جولة 72: تسجيل أنضف من المصدر — إلغاء صدى وكتم ضوضاء وضبط
    كسب تلقائي صراحةً (كان {audio:true} ويعتمد على افتراضي المتصفح
    اللي بيختلف من جهاز لجهاز)، ولو الجهاز رفض القيود نرجع
@@ -3034,6 +3034,98 @@ function fadeUndoDo83(){return (async function(){
  if(u)u.onclick=function(){fadeUndoDo83().then(function(r){voiceOut(r.msg)})
   .catch(function(){voiceOut('تعذر التراجع عن التلاشي.')})};
  fadePaint83()})();
+
+/* ===== جولة 84: تقصير الوقفات الطويلة داخل التعليق =====
+   سكوت ثانيتين بين جملتين بيطوّل الفيديو ويملّ المشاهد،
+   وقصّ البداية/النهاية (77) ما بيوصلهوش. كشف صمت بإطارات
+   10ms وعتبة نسبية لذروة الكلام، والوقفة الداخلية الأطول
+   من الحد تُقصّ من وسطها ويتبقى منها حدّ طبيعي، والكلام
+   نفسه لا يُلمس. تراجع مستوى واحد. */
+var PAUSE84={
+ natural:{label:'طبيعي',maxPause:0.9,keep:0.45},
+ tight:{label:'مشدود',maxPause:0.55,keep:0.3},
+ snappy:{label:'سريع',maxPause:0.35,keep:0.18}};
+var pauseUndo84=null;
+function pausePaint84(){var b=$('mgVoicePauseUndo84');if(b)
+ b.disabled=!(pauseUndo84&&voiceBlob===pauseUndo84.newBlob)}
+function pauseProcess84(mono,sr,preset){
+ var cfg=PAUSE84[preset]||PAUSE84.natural,N=mono.length;
+ var frame=Math.max(1,Math.round(sr*0.01)),nf=Math.ceil(N/frame);
+ var rms=new Float32Array(nf),peak=0;
+ for(var f=0;f<nf;f++){var s=0,c=0;
+  for(var i=f*frame;i<Math.min(N,(f+1)*frame);i++){s+=mono[i]*mono[i];c++}
+  rms[f]=Math.sqrt(s/Math.max(1,c));if(rms[f]>peak)peak=rms[f]}
+ var thr=Math.max(0.006,peak*0.12);
+ var cuts=[],f2=0;
+ while(f2<nf){
+  if(rms[f2]>=thr){f2++;continue}
+  var a=f2;while(f2<nf&&rms[f2]<thr)f2++;
+  var b=f2; /* silent frames [a,b) */
+  var dur=(b-a)*frame/sr;
+  /* internal pauses only: lead/tail silence is trim77's job */
+  if(a>0&&b<nf&&dur>cfg.maxPause){
+   var keepF=Math.round(cfg.keep*sr/frame);
+   var cutF=(b-a)-keepF;
+   var fromF=a+Math.floor(keepF/2);
+   cuts.push({from:fromF*frame,to:(fromF+cutF)*frame})}}
+ if(!cuts.length)return {data:mono,cuts:0,saved:0};
+ var removed=0;cuts.forEach(function(c){removed+=c.to-c.from});
+ var out=new Float32Array(N-removed),pos=0,prev=0;
+ cuts.forEach(function(c){
+  out.set(mono.subarray(prev,c.from),pos);pos+=c.from-prev;prev=c.to});
+ out.set(mono.subarray(prev,N),pos);
+ /* 5ms smoothing at each join so kept silence never clicks */
+ var fade=Math.min(Math.round(sr*0.005),64),acc=0;
+ cuts.forEach(function(c){acc+=c.from-(cuts[cuts.indexOf(c)-1]?cuts[cuts.indexOf(c)-1].to:0);
+  for(var k=0;k<fade;k++){
+   if(acc-fade+k>=0)out[acc-fade+k]*=(fade-k)/fade;
+   if(acc+k<out.length)out[acc+k]*=k/fade}});
+ return {data:out,cuts:cuts.length,saved:removed/sr}}
+function pauseVoice84(preset){return (async function(){
+ if(rec75.phase==='recording'||voicePending74)
+  return {ok:false,msg:'استنى لما التسجيل/التجهيز يخلص الأول، وبعدين قصّر الوقفات.'};
+ if(!voiceBlob)return {ok:false,msg:'مفيش تعليق صوتي لسه — سجّل أو ارفع ملف الأول.'};
+ var key=PAUSE84[preset]?preset:'natural';
+ var srcBlob=voiceBlob,srcName=voiceName;
+ var buf=await decodeVoice73();
+ if(!buf||voiceBlob!==srcBlob)return {ok:false,msg:'تعذر قراءة التعليق — الأصلي زي ما هو.'};
+ if(buf.duration<1)return {ok:false,msg:'التعليق أقصر من ثانية — مفيش وقفات تتقصّر.'};
+ var sr=buf.sampleRate,ch=buf.numberOfChannels;
+ var mono=new Float32Array(buf.length);
+ for(var c=0;c<ch;c++){var d=buf.getChannelData(c);
+  for(var i=0;i<mono.length;i++)mono[i]+=d[i]/ch}
+ var res=pauseProcess84(mono,sr,key);
+ if(!res.cuts)return {ok:false,msg:'مفيش وقفات طويلة في تعليقك أصلًا 👌 إيقاعه مظبوط على وضع «'+PAUSE84[key].label+'».'};
+ if(voiceBlob!==srcBlob)return {ok:false,msg:'التعليق اتغيّر أثناء التقصير — ما لمسناش الجديد.'};
+ var enc=await encodeMono77(res.data,sr);
+ if(voiceBlob!==srcBlob)return {ok:false,msg:'التعليق اتغيّر أثناء التقصير — ما لمسناش الجديد.'};
+ var nm=(srcName||'تعليقي').replace(/\s*\(وقفات أقصر\)$/,'')+' (وقفات أقصر)';
+ var dur=await setVoice(enc.blob,nm);
+ if(dur==null)return {ok:false,msg:'تعذر اعتماد الصوت بعد تقصير الوقفات — تعليقك الأصلي لسه موجود.'};
+ pauseUndo84={blob:srcBlob,name:srcName,newBlob:enc.blob};
+ pausePaint84();
+ var msg='قصّرنا '+res.cuts+' وقفة طويلة ⏩ وفّرنا '+res.saved.toFixed(1)+' ثانية (من '+buf.duration.toFixed(1)+' لـ '+voiceDur.toFixed(1)+') — لو مزامنة المشاهد مربوطة بصوتك راجعها، و«رجّع قبل التقصير» يرجّع الأصلي.';
+ voiceOut(msg);
+ return {ok:true,preset:key,cuts:res.cuts,saved:+res.saved.toFixed(2),
+  before:+buf.duration.toFixed(2),after:+voiceDur.toFixed(2),
+  codec:enc.codec,msg:msg}})()}
+function pauseUndoDo84(){return (async function(){
+ if(!pauseUndo84||voiceBlob!==pauseUndo84.newBlob)
+  return {ok:false,msg:'مفيش تقصير وقفات يتراجع عنه — التراجع شغال بعد التقصير مباشرة بس.'};
+ var u=pauseUndo84;pauseUndo84=null;
+ var dur=await setVoice(u.blob,u.name);
+ pausePaint84();
+ if(dur==null)return {ok:false,msg:'تعذر استرجاع صوتك قبل تقصير الوقفات.'};
+ var msg='رجع صوتك قبل تقصير الوقفات ↩️ ('+voiceDur.toFixed(1)+' ثانية).';
+ voiceOut(msg);return {ok:true,dur:+voiceDur.toFixed(2),msg:msg}})()}
+(function wirePause84(){var b=$('mgVoicePauseApply84'),u=$('mgVoicePauseUndo84');
+ if(b)b.onclick=function(){var s=$('mgVoicePause84');
+  voiceOut('بندوّر على الوقفات الطويلة في صوتك…');
+  pauseVoice84(s?s.value:'natural').then(function(r){voiceOut(r.msg)})
+   .catch(function(){voiceOut('تعذر تقصير الوقفات في المتصفح ده — الأصلي زي ما هو.')})};
+ if(u)u.onclick=function(){pauseUndoDo84().then(function(r){voiceOut(r.msg)})
+  .catch(function(){voiceOut('تعذر التراجع عن تقصير الوقفات.')})};
+ pausePaint84()})();
 
 function speakScenes(scenes){
  try{speechSynthesis.cancel()}catch(e){return}
@@ -4529,7 +4621,7 @@ window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyD
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
  getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx,r61:{artPref:artPref61,setArtPref:setArtPref61,sanitizeArtPref:sanitizeArtPref61,cacheInventory:cacheInventory61,clearArtCache:clearArtCache61,normalizeVoice:normalizeVoice61,fitDurations:fitDurations61,hooks:hooks61,fmtMB:fmtMB61},r62:{compactVoice:compactVoice62,compactBuffer:compactBuffer62,encodeMulaw:encodeMulaw62,storyVoiceMax:STORY_VOICE_MAX60},r63:{syncPauses:syncPauses63,detectPauses:detectPauses63},r64:{preflight:preflight64,fixReadingSpeed:fixReadingSpeed64,firstFrameLuminance:firstFrameLuminance64,readCps:READ_CPS64,lumMin:LUM_MIN64},r65:{analyze:analyzeVoice65,report:voiceSyncReport65,fix:fixVoiceSync65,boundTol:BOUND_TOL65},r66:{vad:vad66,detect:detectPauses63},r67:{mask:speechMask67},r70:{robustSamplePeak:robustSamplePeak70,softLimit:softLimit70},r71:{encodeOpus:encodeOpus71,oggCrc:oggCrc71},r72:{rumbleRatio:rumbleRatio72,micConstraints:function(){return JSON.parse(JSON.stringify(MIC72))},micStream:micStream72,voiceBlob:function(){return voiceBlob}},r73:{decodeVoice:decodeVoice73,voiceCached:function(){return !!(voiceBuf73&&voiceBufBlob73===voiceBlob)},lastVoiceStart:function(){return lastVoiceStart73},playVoiceInto:playVoiceInto,audioBitrate:192000},r74:{voiceMax:VOICE_MAX74,voiceDurMax:VOICE_DUR_MAX74,voicePending:function(){return !!voicePending74},audioState:function(){return vertActx74?vertActx74.state:lastAudioState74},audioCtx:function(){return vertActx74},ensureAudio:vertAudio74},r75:{state:function(){return{phase:rec75.phase,elapsed:+rec75.elapsed.toFixed(2),bytes:rec75.bytes,level:+rec75.level.toFixed(4),peak:+rec75.peak.toFixed(4),heard:rec75.heard,warnedSilent:rec75.warnedSilent,reason:rec75.reason,paused:rec75.paused,pauseCount:rec75.pauseCount,pausedTotal:+(rec75.pausedTotal/1000).toFixed(2)}},limits:function(){return{maxSec:recLim75.maxSec,maxBytes:recLim75.maxBytes,silentWarnSec:recLim75.silentWarnSec}},setLimits:function(o){if(o&&o.maxSec>0)recLim75.maxSec=o.maxSec;if(o&&o.maxBytes>0)recLim75.maxBytes=o.maxBytes;if(o&&o.silentWarnSec>0)recLim75.silentWarnSec=o.silentWarnSec;if(o&&o.maxPauseSec>0)recLim75.maxPauseSec=o.maxPauseSec;return recLim75},fmt:fmtRec75},r76:{toggle:recPause76,paused:function(){return rec75.paused},elapsed:recElapsed76},r77:{trim:trimVoice77,undo:trimUndoDo77,canUndo:function(){return !!(trimUndo77&&voiceBlob===trimUndo77.trimmedBlob)}},r78:{speed:speedVoice78,undo:speedUndoDo78,canUndo:function(){return !!(speedUndo78&&voiceBlob===speedUndo78.newBlob)},wsola:wsola78},r79:{pitch:pitchVoice79,undo:pitchUndoDo79,canUndo:function(){return !!(pitchUndo79&&voiceBlob===pitchUndo79.newBlob)},shift:pitchShift79},r80:{clean:cleanVoice80,undo:cleanUndoDo80,canUndo:function(){return !!(cleanUndo80&&voiceBlob===cleanUndo80.newBlob)},analyze:analyzeClean80},r81:{echo:echoVoice81,undo:echoUndoDo81,canUndo:function(){return !!(echoUndo81&&voiceBlob===echoUndo81.newBlob)},process:echoProcess81,presets:Object.keys(ECHO81)},r82:{fx:fxVoice82,undo:fxUndoDo82,canUndo:function(){return !!(fxUndo82&&voiceBlob===fxUndo82.newBlob)},process:fxProcess82,presets:Object.keys(FX82)},r83:{fade:fadeVoice83,undo:fadeUndoDo83,canUndo:function(){return !!(fadeUndo83&&voiceBlob===fadeUndo83.newBlob)},process:fadeProcess83,presets:Object.keys(FADE83)},r69:{robustPeak:robustPeak69},r68:{readiness:readiness68,navChips:function(){var n=document.getElementById('mgNav68');return n?n.querySelectorAll('button').length:0}}};
+ drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx,r61:{artPref:artPref61,setArtPref:setArtPref61,sanitizeArtPref:sanitizeArtPref61,cacheInventory:cacheInventory61,clearArtCache:clearArtCache61,normalizeVoice:normalizeVoice61,fitDurations:fitDurations61,hooks:hooks61,fmtMB:fmtMB61},r62:{compactVoice:compactVoice62,compactBuffer:compactBuffer62,encodeMulaw:encodeMulaw62,storyVoiceMax:STORY_VOICE_MAX60},r63:{syncPauses:syncPauses63,detectPauses:detectPauses63},r64:{preflight:preflight64,fixReadingSpeed:fixReadingSpeed64,firstFrameLuminance:firstFrameLuminance64,readCps:READ_CPS64,lumMin:LUM_MIN64},r65:{analyze:analyzeVoice65,report:voiceSyncReport65,fix:fixVoiceSync65,boundTol:BOUND_TOL65},r66:{vad:vad66,detect:detectPauses63},r67:{mask:speechMask67},r70:{robustSamplePeak:robustSamplePeak70,softLimit:softLimit70},r71:{encodeOpus:encodeOpus71,oggCrc:oggCrc71},r72:{rumbleRatio:rumbleRatio72,micConstraints:function(){return JSON.parse(JSON.stringify(MIC72))},micStream:micStream72,voiceBlob:function(){return voiceBlob}},r73:{decodeVoice:decodeVoice73,voiceCached:function(){return !!(voiceBuf73&&voiceBufBlob73===voiceBlob)},lastVoiceStart:function(){return lastVoiceStart73},playVoiceInto:playVoiceInto,audioBitrate:192000},r74:{voiceMax:VOICE_MAX74,voiceDurMax:VOICE_DUR_MAX74,voicePending:function(){return !!voicePending74},audioState:function(){return vertActx74?vertActx74.state:lastAudioState74},audioCtx:function(){return vertActx74},ensureAudio:vertAudio74},r75:{state:function(){return{phase:rec75.phase,elapsed:+rec75.elapsed.toFixed(2),bytes:rec75.bytes,level:+rec75.level.toFixed(4),peak:+rec75.peak.toFixed(4),heard:rec75.heard,warnedSilent:rec75.warnedSilent,reason:rec75.reason,paused:rec75.paused,pauseCount:rec75.pauseCount,pausedTotal:+(rec75.pausedTotal/1000).toFixed(2)}},limits:function(){return{maxSec:recLim75.maxSec,maxBytes:recLim75.maxBytes,silentWarnSec:recLim75.silentWarnSec}},setLimits:function(o){if(o&&o.maxSec>0)recLim75.maxSec=o.maxSec;if(o&&o.maxBytes>0)recLim75.maxBytes=o.maxBytes;if(o&&o.silentWarnSec>0)recLim75.silentWarnSec=o.silentWarnSec;if(o&&o.maxPauseSec>0)recLim75.maxPauseSec=o.maxPauseSec;return recLim75},fmt:fmtRec75},r76:{toggle:recPause76,paused:function(){return rec75.paused},elapsed:recElapsed76},r77:{trim:trimVoice77,undo:trimUndoDo77,canUndo:function(){return !!(trimUndo77&&voiceBlob===trimUndo77.trimmedBlob)}},r78:{speed:speedVoice78,undo:speedUndoDo78,canUndo:function(){return !!(speedUndo78&&voiceBlob===speedUndo78.newBlob)},wsola:wsola78},r79:{pitch:pitchVoice79,undo:pitchUndoDo79,canUndo:function(){return !!(pitchUndo79&&voiceBlob===pitchUndo79.newBlob)},shift:pitchShift79},r80:{clean:cleanVoice80,undo:cleanUndoDo80,canUndo:function(){return !!(cleanUndo80&&voiceBlob===cleanUndo80.newBlob)},analyze:analyzeClean80},r81:{echo:echoVoice81,undo:echoUndoDo81,canUndo:function(){return !!(echoUndo81&&voiceBlob===echoUndo81.newBlob)},process:echoProcess81,presets:Object.keys(ECHO81)},r82:{fx:fxVoice82,undo:fxUndoDo82,canUndo:function(){return !!(fxUndo82&&voiceBlob===fxUndo82.newBlob)},process:fxProcess82,presets:Object.keys(FX82)},r83:{fade:fadeVoice83,undo:fadeUndoDo83,canUndo:function(){return !!(fadeUndo83&&voiceBlob===fadeUndo83.newBlob)},process:fadeProcess83,presets:Object.keys(FADE83)},r84:{tighten:pauseVoice84,undo:pauseUndoDo84,canUndo:function(){return !!(pauseUndo84&&voiceBlob===pauseUndo84.newBlob)},process:pauseProcess84,presets:Object.keys(PAUSE84)},r69:{robustPeak:robustPeak69},r68:{readiness:readiness68,navChips:function(){var n=document.getElementById('mgNav68');return n?n.querySelectorAll('button').length:0}}};
 })();
 
 /* boot banner cleanup (round2) */
