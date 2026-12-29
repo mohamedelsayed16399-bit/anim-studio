@@ -2748,11 +2748,183 @@ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
+
+/* ===== جولة 61: مكتبة الصور والتخزين تحت تحكم المستخدم + موازنة صوت
+   التعليق + ضبط مدد المشاهد على صوتك + مولّد هوكات أول ٣ ثوانٍ =====
+   كل المحتوى أصلي مولّد برمجيًا. لا مساس بمشاريع المستخدم أو حفظه:
+   مسح الكاش يمس صور assets/art فقط، والتفضيل مفتاح جديد معقّم. */
+var ART_PREF61='animstudio_art_pref_v1';
+function sanitizeArtPref61(v){return {auto:!(v&&typeof v==='object'&&v.auto===false)}}
+function artPref61(){try{return sanitizeArtPref61(JSON.parse(localStorage.getItem(ART_PREF61)||'null'))}catch(e){return {auto:true}}}
+function setArtPref61(auto){var p=sanitizeArtPref61({auto:!!auto});
+ try{localStorage.setItem(ART_PREF61,JSON.stringify(p))}catch(e){} return p}
+function fmtMB61(b){return b>=1048576?(b/1048576).toFixed(1)+' ميجا':Math.max(0,Math.round(b/1024))+' كيلو'}
+function cacheInventory61(){return (async function(){
+ var out={caches:[],totalBytes:0,artCount:0,artBytes:0,estimate:null};
+ if(!('caches' in window))return out;
+ var names=await caches.keys();
+ for(var n=0;n<names.length;n++){var c=await caches.open(names[n]);var reqs=await c.keys();
+  var ent={name:names[n],count:reqs.length,bytes:0,artCount:0,artBytes:0};
+  for(var i=0;i<reqs.length;i++){var isArt=/\/assets\/art\//.test(new URL(reqs[i].url).pathname);
+   var bytes=0;try{var res=await c.match(reqs[i]);
+    var cl=res&&res.headers.get('content-length');
+    if(cl&&+cl>0)bytes=+cl;else if(res)bytes=(await res.clone().blob()).size;}catch(e){}
+   ent.bytes+=bytes;if(isArt){ent.artCount++;ent.artBytes+=bytes}}
+  out.caches.push(ent);out.totalBytes+=ent.bytes;out.artCount+=ent.artCount;out.artBytes+=ent.artBytes;}
+ try{if(navigator.storage&&navigator.storage.estimate){var es=await navigator.storage.estimate();
+  out.estimate={usage:es.usage||0,quota:es.quota||0}}}catch(e){}
+ return out})()}
+function clearArtCache61(){return (async function(){
+ var removed=0;if(!('caches' in window))return removed;
+ var names=await caches.keys();
+ for(var n=0;n<names.length;n++){var c=await caches.open(names[n]);var reqs=await c.keys();
+  for(var i=0;i<reqs.length;i++){if(/\/assets\/art\//.test(new URL(reqs[i].url).pathname)){
+   if(await c.delete(reqs[i]))removed++}}}
+ return removed})()}
+function encodeWav61(buf){var ch=Math.min(2,buf.numberOfChannels),sr=buf.sampleRate,len=buf.length;
+ var bytes=44+len*ch*2,ab=new ArrayBuffer(bytes),v=new DataView(ab);
+ function wstr(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+ wstr(0,'RIFF');v.setUint32(4,bytes-8,true);wstr(8,'WAVE');wstr(12,'fmt ');
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);
+ wstr(36,'data');v.setUint32(40,len*ch*2,true);
+ var chans=[];for(var c=0;c<ch;c++)chans.push(buf.getChannelData(c));
+ var o=44;for(var i=0;i<len;i++)for(var c2=0;c2<ch;c2++){
+  var x=Math.max(-1,Math.min(1,chans[c2][i]));v.setInt16(o,x<0?x*32768:x*32767,true);o+=2}
+ return new Blob([ab],{type:'audio/wav'})}
+function normalizeVoice61(){return (async function(){
+ if(!voiceBlob)return {ok:false,msg:'مفيش تعليق صوتي لسه — سجّل أو ارفع ملف الأول.'};
+ var AC=window.AudioContext||window.webkitAudioContext;
+ var ctx=new AC();var ab=await voiceBlob.arrayBuffer();
+ var buf=await ctx.decodeAudioData(ab.slice(0));ctx.close().catch(function(){});
+ var peak=0,sum=0,cnt=0;
+ for(var c=0;c<buf.numberOfChannels;c++){var d=buf.getChannelData(c);
+  for(var i=0;i<d.length;i+=4){var a=Math.abs(d[i]);if(a>peak)peak=a;sum+=d[i]*d[i];cnt++}}
+ var rms=cnt?Math.sqrt(sum/cnt):0;
+ if(peak<0.001)return {ok:false,msg:'التعليق ساكت تقريبًا — سجّل من جديد بصوت أوضح.'};
+ /* هدف: قمة -1dB ورفع الهادي حتى ×4 كحد أقصى حتى لا يعلو الضجيج */
+ var gain=Math.min(0.89/peak,4);
+ if(gain>0.95&&gain<1.05)return {ok:true,already:true,peak:peak,rms:rms,gain:1,
+  msg:'صوتك متوازن أصلًا (القمة '+Math.round(peak*100)+'٪) — ما غيّرناش حاجة ✅'};
+ var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+ var off=new OC(Math.min(2,buf.numberOfChannels),buf.length,buf.sampleRate);
+ var src=off.createBufferSource();src.buffer=buf;
+ var g=off.createGain();g.gain.value=gain;
+ var comp=off.createDynamicsCompressor();
+ comp.threshold.value=-12;comp.knee.value=18;comp.ratio.value=4;
+ comp.attack.value=0.004;comp.release.value=0.18;
+ src.connect(g);g.connect(comp);comp.connect(off.destination);src.start();
+ var rendered=await off.startRendering();
+ var peak2=0;for(var c3=0;c3<rendered.numberOfChannels;c3++){var d3=rendered.getChannelData(c3);
+  for(var j=0;j<d3.length;j+=4){var a3=Math.abs(d3[j]);if(a3>peak2)peak2=a3}}
+ /* مرحلة ثانية: لو الضاغط أكل الرفع ولسه الصوت هادي، ارفع الناتج نفسه
+    حتى قمة -1dB بسقف إضافي ×3 حتى لا يعلو ضجيج التسجيلات الضعيفة جدًا */
+ if(peak2>0.01&&peak2<0.85){var scale61=Math.min(0.89/peak2,3);
+  if(scale61>1.05){for(var c4=0;c4<rendered.numberOfChannels;c4++){var d4=rendered.getChannelData(c4);
+   for(var k=0;k<d4.length;k++)d4[k]=Math.max(-0.98,Math.min(0.98,d4[k]*scale61))}
+   gain=gain*scale61;peak2=0;
+   for(var c5=0;c5<rendered.numberOfChannels;c5++){var d5=rendered.getChannelData(c5);
+    for(var m=0;m<d5.length;m+=4){var a5=Math.abs(d5[m]);if(a5>peak2)peak2=a5}}}}
+ var wav=encodeWav61(rendered);
+ var nm=(voiceName||'تعليقي').replace(/\s*\(موازن\)$/,'')+' (موازن)';
+ await setVoice(wav,nm);
+ return {ok:true,peak:peak,after:peak2,rms:rms,gain:gain,
+  msg:'اتوزّن صوتك 🎚️ القمة كانت '+Math.round(peak*100)+'٪ وبقت '+Math.round(peak2*100)+'٪'+
+   (gain>1?' (اترفع ×'+gain.toFixed(1)+')':' (اتوطّى عشان ما يخبطش)')+
+   ' واتحفظ مكان التعليق على جهازك، والموسيقى هتوطى تحته في التصدير.'}})()}
+function fitDurations61(){var scenes=vertScenes();
+ if(!voiceDur||voiceDur<1)return {ok:false,msg:'مفيش تعليق صوتي بمدة معروفة — سجّل أو ارفع تعليقك الأول وبعدين اضبط المدد عليه.'};
+ if(!scenes.length)return {ok:false,msg:'حوّل السكربت لمشاهد الأول.'};
+ var weights=scenes.map(function(s){return Math.max(1,(s.text||'').split(/\s+/).filter(Boolean).length)});
+ var wsum=weights.reduce(function(a,b){return a+b},0);
+ var durs=weights.map(function(w){return voiceDur*w/wsum});
+ for(var pass=0;pass<4;pass++){var tot=0;
+  durs=durs.map(function(d){d=Math.max(1.2,Math.min(15,d));tot+=d;return d});
+  var diff=voiceDur-tot;if(Math.abs(diff)<0.05)break;
+  var room=durs.map(function(d){return diff>0?15-d:d-1.2});
+  var rsum=room.reduce(function(a,b){return a+Math.max(0,b)},0);if(rsum<=0)break;
+  durs=durs.map(function(d,i){return d+diff*Math.max(0,room[i])/rsum});}
+ var t=0;scenes.forEach(function(s,i){s.dur=Math.round(durs[i]*10)/10;s.start=Math.round(t*10)/10;t+=s.dur});
+ var total=Math.round(t*10)/10;
+ try{renderDirector()}catch(e){}
+ $('mgScenesOut').textContent=scenes.map(function(s){return 'مشهد '+s.i+' · '+fmtT(s.start)+' · '+s.dur+'ث — '+s.text}).join('\n')+
+  '\nالإجمالي: '+total.toFixed(1)+' ثانية في '+scenes.length+' مشهد — مضبوط على تعليقك ('+voiceDur.toFixed(1)+'ث) ⏱️';
+ return {ok:true,total:total,voice:voiceDur,scenes:scenes.length,
+  msg:'اتضبطت مدد '+scenes.length+' مشهد على تعليقك: الإجمالي '+total.toFixed(1)+'ث بدل ما يخلص الكابشن قبل صوتك أو بعده ⏱️'}}
+function hooks61(){var scenes=vertScenes();if(!scenes.length)return [];
+ function clean(s){return String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().slice(0,90)}
+ var first=clean(scenes[0].text).replace(/[.!؟?]+$/,'');
+ var last=clean(scenes[scenes.length-1].text).replace(/[.!؟?]+$/,'');
+ var total=scenes.reduce(function(a,s){return a+s.dur},0);
+ var out=[];
+ out.push('❓ '+first+'… بس اللي حصل بعد كده محدش كان متوقعه!');
+ out.push('⏱️ في '+Math.round(total)+' ثانية بس: '+first);
+ if(last&&last!==first)out.push('🔥 النهاية هتقلب كل حاجة: «'+last+'» — شوف بدأت إزاي');
+ out.push('👀 محدش بيحكي الحكاية دي كده: '+first);
+ return out.slice(0,4)}
+(function buildR61(){try{
+ var card=document.querySelector('.mergeCard');if(!card)return;
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(txt!=null)e.textContent=txt;return e}
+ var h=el('h3',null,'٦) مكتبة الصور والتخزين — تحت تحكمك');card.appendChild(h);
+ card.appendChild(el('p',null,'مكتبة الصور والخلفيات بتتخزن على جهازك عشان الأوفلاين. هنا تشوف حجمها بالظبط، وتمسح صورها بس لو عايز تفضي مساحة (مشاريعك وحفظك ما يتمسوش)، وتوقف تنزيلها التلقائي لو باقتك محدودة — الصور هتنزل عند الحاجة بس.'));
+ var row=el('div','mergeRow');
+ var bScan=el('button','mergeBtn2','📦 افحص حجم المكتبة والتخزين');bScan.id='mgStoreScan61';
+ var bClear=el('button','mergeBtn2','🧹 امسح صور المكتبة بس');bClear.id='mgArtClear61';
+ var bAuto=el('button','mergeBtn2');bAuto.id='mgArtAuto61';
+ row.appendChild(bScan);row.appendChild(bClear);row.appendChild(bAuto);card.appendChild(row);
+ var out=el('div','mergeOut','دوس «افحص» وهتعرف المكتبة واخدة قد إيه من جهازك.');out.id='mgStoreOut61';
+ card.appendChild(out);
+ function paintAuto(){var p=artPref61();
+  bAuto.textContent=p.auto?'📥 التنزيل التلقائي للمكتبة: شغال':'🚫 التنزيل التلقائي للمكتبة: واقف';
+  bAuto.setAttribute('aria-pressed',p.auto?'true':'false');
+  bAuto.classList.toggle('on',p.auto)}
+ paintAuto();
+ bAuto.onclick=function(){var p=setArtPref61(!artPref61().auto);paintAuto();
+  out.textContent=p.auto?'التنزيل التلقائي اشتغل: المكتبة هتكمل تنزيلها في الخلفية على الواي فاي بعد الفتح بشوية.':
+   'وقفنا التنزيل التلقائي 🚫 الصور هتنزل بس لما تستخدمها، وباقتك في أمان.'};
+ bScan.onclick=function(){out.textContent='بنفحص…';
+  cacheInventory61().then(function(inv){
+   var lines=inv.caches.map(function(c){return '• '+c.name+': '+c.count+' ملف · '+fmtMB61(c.bytes)+
+    (c.artCount?' (منها '+c.artCount+' صورة مكتبة · '+fmtMB61(c.artBytes)+')':'')});
+   if(inv.estimate&&inv.estimate.quota)lines.push('مساحة المتصفح للتطبيق: مستخدم '+fmtMB61(inv.estimate.usage)+' من '+fmtMB61(inv.estimate.quota)+'.');
+   lines.push('إجمالي الكاش: '+fmtMB61(inv.totalBytes)+' — صور المكتبة '+inv.artCount+' صورة ('+fmtMB61(inv.artBytes)+'). مشاريعك محفوظة لوحدها ومش ضمن المسح.');
+   out.textContent=lines.join('\n')}).catch(function(){out.textContent='تعذر فحص التخزين في المتصفح ده.'})};
+ bClear.onclick=function(){out.textContent='بنمسح صور المكتبة…';
+  clearArtCache61().then(function(n){
+   out.textContent=n?'اتمسحت '+n+' صورة من كاش المكتبة 🧹 مشاريعك وحفظك زي ما هما، والصور هتنزل تاني عند الحاجة'+(artPref61().auto?' أو تلقائيًا على الواي فاي.':'.'):
+    'مفيش صور مكتبة متخزنة أصلًا — مفيش حاجة تتمسح.'}).catch(function(){out.textContent='تعذر المسح — جرّب تاني.'})};
+ var h2=el('h3',null,'٧) صوت القصة العمودية: موازنة ومدد وهوك');card.appendChild(h2);
+ card.appendChild(el('p',null,'بعد ما تسجّل تعليقك: وزّن صوته عشان ما يبقاش واطي ولا يخبط، واضبط مدد المشاهد على مدة صوتك بالظبط فالكابشن يمشي معاك، وخد هوك أول ٣ ثوانٍ جاهز للنسخ.'));
+ var row2=el('div','mergeRow');
+ var bNorm=el('button','mergeBtn2','🎚️ وزّن صوت تعليقي');bNorm.id='mgVoiceNorm61';
+ var bFit=el('button','mergeBtn2','⏱️ اضبط مدد المشاهد على صوتي');bFit.id='mgFitDur61';
+ var bHook=el('button','mergeBtn2','🪝 هوكات أول ٣ ثوانٍ');bHook.id='mgHook61';
+ row2.appendChild(bNorm);row2.appendChild(bFit);row2.appendChild(bHook);card.appendChild(row2);
+ var out2=el('div','mergeOut','سجّل تعليقك فوق الأول، وبعدين وزّنه واضبط المدد عليه.');out2.id='mgVoiceOut61';
+ card.appendChild(out2);
+ bNorm.onclick=function(){out2.textContent='بنوزّن…';
+  normalizeVoice61().then(function(r){out2.textContent=r.msg;voiceOut(r.msg)})
+   .catch(function(){out2.textContent='تعذر موازنة الصوت في المتصفح ده — تعليقك الأصلي زي ما هو.'})};
+ bFit.onclick=function(){var r=fitDurations61();out2.textContent=r.msg;if(r.ok)voiceOut(r.msg)};
+ bHook.onclick=function(){var hs=hooks61();
+  if(!hs.length){out2.textContent='حوّل السكربت لمشاهد الأول وبعدين خد الهوكات.';return}
+  out2.textContent='';
+  hs.forEach(function(t){var d=el('div',null);d.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 0';
+   var sp=el('span',null,t);sp.style.flex='1';d.appendChild(sp);
+   var cp=el('button','mergeBtn2','📋 انسخ');cp.style.minHeight='44px';
+   cp.onclick=function(){var done=function(){cp.textContent='✅ اتنسخ'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(done);
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
+     ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}};
+   d.appendChild(cp);out2.appendChild(d)})};
+}catch(e){}})();
+
 window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,branchTree:branchTree52,branchTreeText:branchTreeText52,renderBranchTree:renderBranchTree52,vertProjects:loadProjects53,saveVertProject:saveProject53,loadVertProject:loadProject53,deleteVertProject:deleteProject53,sanitizeVertProject:sanitizeProject53,duplicateVertProject:duplicateProject54,exportVertProjectText:exportProjectText54,downloadVertProject:downloadProject54,importVertProjectText:importProjectText54,exportVertLibraryText:exportLibraryText55,downloadVertLibrary:downloadLibrary55,toggleVertPin:togglePin56,renameVertProject:renameProject57,backupStatus58:backupStatus58,getBackup58:loadBackup58,getVoiceBackup59:function(){return{has:!!voiceBlob,encoded:!!voiceData59,tooBig:voiceTooBig59,savedAt:voiceSavedAt59,bytes:voiceBlob?voiceBlob.size:0}},restoreVoice59:restoreVoice59,sanitizeVoice60:sanitizeVoice60,storyVoice60:storyVoice60,getStoryVoice60:function(id){var p=loadProjects53().filter(function(x){return x.id===id})[0];return p?{known:!!p.voiceKnown60,has:!!p.voice,name:p.voice?p.voice.name:'',type:p.voice?p.voice.type:'',chars:p.voice?p.voice.data.length:0}:null},sortVertProjects:function(){return sortProjects56(loadProjects53()).map(function(p){return p.name})},getVertSort:function(){return projSort56.value},setVertSort:function(v){projSort56.value=(v==='name'||v==='scenes')?v:'recent';projSort56.onchange();return projSort56.value},searchVertProjects:function(q){var n=normSearch55(q);return loadProjects53().filter(function(p){return !n||normSearch55(p.name).indexOf(n)>=0}).map(function(p){return p.name})},uniqueProjectName:uniqueProjectName54,projectsKey53:PROJECTS_KEY53,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,autoFixRetention:autoFixRetention43,undoRetentionFix:undoRetentionFix43,shortCaption:shortCaption43,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
  getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
+ drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx,r61:{artPref:artPref61,setArtPref:setArtPref61,sanitizeArtPref:sanitizeArtPref61,cacheInventory:cacheInventory61,clearArtCache:clearArtCache61,normalizeVoice:normalizeVoice61,fitDurations:fitDurations61,hooks:hooks61,fmtMB:fmtMB61}};
 })();
 
 /* boot banner cleanup (round2) */
