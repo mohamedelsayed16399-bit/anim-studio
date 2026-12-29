@@ -211,7 +211,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r37';
+  var s=document.createElement('script');s.src='merge.js?v=r38';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -242,7 +242,7 @@
  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
-   if(!list.length)return;var cache=await caches.open("animstudio-unified-v38");
+   if(!list.length)return;var cache=await caches.open("animstudio-unified-v39");
    for(var i=0;i<list.length;i++){var f=list[i].file;
      while(document.hidden||!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
      if(await cache.match(f))continue;
