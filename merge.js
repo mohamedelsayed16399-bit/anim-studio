@@ -202,6 +202,119 @@ if($('mgAss86'))$('mgAss86').onclick=function(){
  dl(new Blob(['﻿'+buildAss86(lastScenes)],{type:'text/plain;charset=utf-8'}),'captions-karaoke.ass');
  toast2('نزل الكابشن ASS 🎤 '+cues.length+' مقطع منسّق بكاريوكي كلمة-كلمة');
 };
+/* ===== جولة 87: استيراد كابشن SRT/VTT/ASS وتطبيقه على المشاهد =====
+   التصدير وحده (85/86) طريق باتجاه واحد: كابشن عدّله المستخدم بره أو
+   نزّله من منصة ما كانش يرجع. دلوقتي: تحليل الصيغ الثلاث (وسوم ASS
+   والكاريوكي وHTML تُجرّد، الكيانات تُفك)، توزيع كل مقطع على المشهد
+   صاحب أكبر تداخل زمني، وحفظه كابشن هوك للمشهد (≤80 حرفًا عند حد
+   كلمة، والاقتطاع يُعلن) دون مساس بنص السرد أو حفظ حرّك، مع تراجع
+   كامل لما قبل الاستيراد. مقاطع خارج زمن القصة تُعدّ وتُعلن لا تضيع
+   صامتًا. */
+var capImportUndo87=null;
+function capTime87(t){
+ var m=String(t||'').trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})$/);
+ if(!m)return -1;
+ var frac=(m[4]+'000').slice(0,3);
+ return (+(m[1]||0))*3600+(+m[2])*60+(+m[3])+(+frac)/1000;}
+function capText87(t){
+ return String(t==null?'':t)
+  .replace(/\{[^}]*\}/g,'')
+  .replace(/\\[Nnh]/g,' ')
+  .replace(/<[^>]*>/g,'')
+  .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+  .replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')
+  .replace(/[｛]/g,'{').replace(/[｝]/g,'}').replace(/＼/g,'\\')
+  .replace(/\s+/g,' ').trim();}
+function parseCaptions87(text){
+ var raw=String(text==null?'':text).replace(/^﻿/,'').replace(/\r\n?/g,'\n');
+ var cues=[],fmt='srt';
+ if(/^\s*WEBVTT/.test(raw))fmt='vtt';
+ else if(/^\s*\[Script Info\]/m.test(raw)||/^Dialogue:/m.test(raw))fmt='ass';
+ if(fmt==='ass'){
+  raw.split('\n').forEach(function(line){
+   if(!/^Dialogue:/.test(line))return;
+   var parts=line.slice(9).split(',');
+   if(parts.length<10)return;
+   var start=capTime87(parts[1]),end=capTime87(parts[2]);
+   var txt=capText87(parts.slice(9).join(','));
+   if(start>=0&&end>start&&txt)cues.push({start:start,end:end,text:txt});});
+ }else{
+  raw.split(/\n\s*\n/).forEach(function(block){
+   var lines=block.split('\n').filter(function(l){return l.trim()});
+   var ti=-1;
+   for(var i=0;i<lines.length;i++){if(lines[i].indexOf('-->')>=0){ti=i;break}}
+   if(ti<0)return;
+   var seg=lines[ti].split('-->');
+   var start=capTime87(seg[0]),end=capTime87(String(seg[1]||'').trim().split(/\s+/)[0]);
+   var txt=capText87(lines.slice(ti+1).join(' '));
+   if(start>=0&&end>start&&txt)cues.push({start:start,end:end,text:txt});});}
+ cues.sort(function(a,b){return a.start-b.start||a.end-b.end});
+ return {format:fmt,cues:cues.slice(0,500),dropped:Math.max(0,cues.length-500)};}
+function applyCaptions87(parsed){
+ var cues=(parsed&&parsed.cues)||[];
+ if(!cues.length)return {ok:false,msg:'مفيش مقاطع كابشن صالحة في الملف — اتأكد إنه SRT أو WebVTT أو ASS فيه توقيتات.'};
+ if(!lastScenes.length)$('mgScenes').click();
+ if(!lastScenes.length)return {ok:false,msg:'اكتب سكربت الأول عشان الكابشن يتوزع على مشاهد.'};
+ var snap={};
+ lastScenes.forEach(function(sc){snap[dirKey(sc)]=dirStore[dirKey(sc)]?JSON.parse(JSON.stringify(dirStore[dirKey(sc)])):null});
+ var perScene=lastScenes.map(function(){return[]}),outside=0;
+ cues.forEach(function(c){
+  var best=-1,bestOv=0;
+  lastScenes.forEach(function(sc,idx){
+   var ov=Math.min(c.end,sc.start+sc.dur)-Math.max(c.start,sc.start);
+   if(ov>bestOv){bestOv=ov;best=idx}});
+  if(best<0)outside++;else perScene[best].push(c.text);});
+ var applied=0,truncated=0;
+ lastScenes.forEach(function(sc,idx){
+  if(!perScene[idx].length)return;
+  var joined=perScene[idx].join(' ');
+  var cap=cleanChoiceText(joined,1000);
+  if(cap.length>80){
+   truncated++;
+   cap=cap.slice(0,80);
+   var sp=cap.lastIndexOf(' ');
+   if(sp>40)cap=cap.slice(0,sp);
+   cap=cap.trim();}
+  var cur=sanitizeDir(dirStore[dirKey(sc)])||{};
+  cur.cap=cap;
+  dirStore[dirKey(sc)]=sanitizeDir(cur);
+  applied++;});
+ if(!applied)return {ok:false,msg:'كل مقاطع الكابشن بره زمن القصة ('+outside+' مقطع) — ما اتطبقش حاجة. راجع توقيتات الملف أو مدد المشاهد.'};
+ capImportUndo87=snap;
+ var saved=saveDirector();
+ applyDirector(lastScenes);renderDirector();
+ var msg='اتستورد كابشن '+(parsed.format||'').toUpperCase()+' 📥 '+cues.length+' مقطع اتوزعوا على '+applied+' مشهد'+
+  (outside?'، و'+outside+' مقطع بره زمن القصة ما اتطبقش':'')+
+  (truncated?'، و'+truncated+' مشهد كابشنه اتقص لحد 80 حرف عند حد كلمة':'')+
+  ' — السرد زي ما هو، و«رجّع قبل الاستيراد» يرجّع الكابشن القديم.'+
+  (saved?'':' ⚠️ الحفظ على الجهاز فشل (التخزين مليان) فالاستيراد للجلسة دي بس.');
+ toast2(msg);
+ var out=$('mgScenesOut');if(out)out.textContent=msg;
+ var ub=$('mgCapUndo87');if(ub)ub.disabled=false;
+ return {ok:true,format:parsed.format,cues:cues.length,applied:applied,outside:outside,truncated:truncated,saved:saved,msg:msg};}
+function capImportUndoDo87(){
+ if(!capImportUndo87)return {ok:false,msg:'مفيش استيراد كابشن يتراجع عنه — التراجع شغال بعد الاستيراد مباشرة بس.'};
+ Object.keys(capImportUndo87).forEach(function(k){
+  if(capImportUndo87[k])dirStore[k]=capImportUndo87[k];else delete dirStore[k];});
+ capImportUndo87=null;
+ saveDirector();
+ if(lastScenes.length){applyDirector(lastScenes);renderDirector();}
+ var ub=$('mgCapUndo87');if(ub)ub.disabled=true;
+ var msg='رجع الكابشن لما قبل الاستيراد ↩️';
+ toast2(msg);
+ return {ok:true,msg:msg};}
+if($('mgCapImport87')&&$('mgCapFile87')){
+ $('mgCapImport87').onclick=function(){$('mgCapFile87').click()};
+ $('mgCapFile87').onchange=function(){
+  var f=this.files&&this.files[0];this.value='';
+  if(!f)return;
+  if(f.size>2*1024*1024){toast2('ملف الكابشن كبير أوي (أكتر من 2MB) — ملفات الكابشن عادة كيلوبايتات، اتأكد من الملف.');return}
+  f.text().then(function(t){
+   var r=applyCaptions87(parseCaptions87(t));
+   if(!r.ok){toast2(r.msg);var out=$('mgScenesOut');if(out)out.textContent=r.msg;}
+  }).catch(function(){toast2('ما قدرناش نقرأ ملف الكابشن — جرّب ملف SRT/VTT/ASS تاني.');});};}
+if($('mgCapUndo87'))$('mgCapUndo87').onclick=function(){
+ var r=capImportUndoDo87();if(!r.ok)toast2(r.msg);};
 $('mgStoryTpl').onclick=function(){
  if(!lastScenes.length)$('mgScenes').click();
  var tpl={app:'anim-studio-unified',template:'vertical-story-9x16',aspect:'9:16',width:1080,height:1920,
@@ -4743,7 +4856,7 @@ window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyD
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
  getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx,r61:{artPref:artPref61,setArtPref:setArtPref61,sanitizeArtPref:sanitizeArtPref61,cacheInventory:cacheInventory61,clearArtCache:clearArtCache61,normalizeVoice:normalizeVoice61,fitDurations:fitDurations61,hooks:hooks61,fmtMB:fmtMB61},r62:{compactVoice:compactVoice62,compactBuffer:compactBuffer62,encodeMulaw:encodeMulaw62,storyVoiceMax:STORY_VOICE_MAX60},r63:{syncPauses:syncPauses63,detectPauses:detectPauses63},r64:{preflight:preflight64,fixReadingSpeed:fixReadingSpeed64,firstFrameLuminance:firstFrameLuminance64,readCps:READ_CPS64,lumMin:LUM_MIN64},r65:{analyze:analyzeVoice65,report:voiceSyncReport65,fix:fixVoiceSync65,boundTol:BOUND_TOL65},r66:{vad:vad66,detect:detectPauses63},r67:{mask:speechMask67},r70:{robustSamplePeak:robustSamplePeak70,softLimit:softLimit70},r71:{encodeOpus:encodeOpus71,oggCrc:oggCrc71},r72:{rumbleRatio:rumbleRatio72,micConstraints:function(){return JSON.parse(JSON.stringify(MIC72))},micStream:micStream72,voiceBlob:function(){return voiceBlob}},r73:{decodeVoice:decodeVoice73,voiceCached:function(){return !!(voiceBuf73&&voiceBufBlob73===voiceBlob)},lastVoiceStart:function(){return lastVoiceStart73},playVoiceInto:playVoiceInto,audioBitrate:192000},r74:{voiceMax:VOICE_MAX74,voiceDurMax:VOICE_DUR_MAX74,voicePending:function(){return !!voicePending74},audioState:function(){return vertActx74?vertActx74.state:lastAudioState74},audioCtx:function(){return vertActx74},ensureAudio:vertAudio74},r75:{state:function(){return{phase:rec75.phase,elapsed:+rec75.elapsed.toFixed(2),bytes:rec75.bytes,level:+rec75.level.toFixed(4),peak:+rec75.peak.toFixed(4),heard:rec75.heard,warnedSilent:rec75.warnedSilent,reason:rec75.reason,paused:rec75.paused,pauseCount:rec75.pauseCount,pausedTotal:+(rec75.pausedTotal/1000).toFixed(2)}},limits:function(){return{maxSec:recLim75.maxSec,maxBytes:recLim75.maxBytes,silentWarnSec:recLim75.silentWarnSec}},setLimits:function(o){if(o&&o.maxSec>0)recLim75.maxSec=o.maxSec;if(o&&o.maxBytes>0)recLim75.maxBytes=o.maxBytes;if(o&&o.silentWarnSec>0)recLim75.silentWarnSec=o.silentWarnSec;if(o&&o.maxPauseSec>0)recLim75.maxPauseSec=o.maxPauseSec;return recLim75},fmt:fmtRec75},r76:{toggle:recPause76,paused:function(){return rec75.paused},elapsed:recElapsed76},r77:{trim:trimVoice77,undo:trimUndoDo77,canUndo:function(){return !!(trimUndo77&&voiceBlob===trimUndo77.trimmedBlob)}},r78:{speed:speedVoice78,undo:speedUndoDo78,canUndo:function(){return !!(speedUndo78&&voiceBlob===speedUndo78.newBlob)},wsola:wsola78},r79:{pitch:pitchVoice79,undo:pitchUndoDo79,canUndo:function(){return !!(pitchUndo79&&voiceBlob===pitchUndo79.newBlob)},shift:pitchShift79},r80:{clean:cleanVoice80,undo:cleanUndoDo80,canUndo:function(){return !!(cleanUndo80&&voiceBlob===cleanUndo80.newBlob)},analyze:analyzeClean80},r81:{echo:echoVoice81,undo:echoUndoDo81,canUndo:function(){return !!(echoUndo81&&voiceBlob===echoUndo81.newBlob)},process:echoProcess81,presets:Object.keys(ECHO81)},r82:{fx:fxVoice82,undo:fxUndoDo82,canUndo:function(){return !!(fxUndo82&&voiceBlob===fxUndo82.newBlob)},process:fxProcess82,presets:Object.keys(FX82)},r83:{fade:fadeVoice83,undo:fadeUndoDo83,canUndo:function(){return !!(fadeUndo83&&voiceBlob===fadeUndo83.newBlob)},process:fadeProcess83,presets:Object.keys(FADE83)},r85:{cues:captionCues85,srt:buildSrt85,vtt:buildVtt85,chunks:cueChunks85,wrap:cueWrap85,limits:CUE85},r86:{ass:buildAss86,karaoke:assKaraoke86,time:assTime86,esc:assEsc86},r84:{tighten:pauseVoice84,undo:pauseUndoDo84,canUndo:function(){return !!(pauseUndo84&&voiceBlob===pauseUndo84.newBlob)},process:pauseProcess84,presets:Object.keys(PAUSE84)},r69:{robustPeak:robustPeak69},r68:{readiness:readiness68,navChips:function(){var n=document.getElementById('mgNav68');return n?n.querySelectorAll('button').length:0}}};
+ drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx,r61:{artPref:artPref61,setArtPref:setArtPref61,sanitizeArtPref:sanitizeArtPref61,cacheInventory:cacheInventory61,clearArtCache:clearArtCache61,normalizeVoice:normalizeVoice61,fitDurations:fitDurations61,hooks:hooks61,fmtMB:fmtMB61},r62:{compactVoice:compactVoice62,compactBuffer:compactBuffer62,encodeMulaw:encodeMulaw62,storyVoiceMax:STORY_VOICE_MAX60},r63:{syncPauses:syncPauses63,detectPauses:detectPauses63},r64:{preflight:preflight64,fixReadingSpeed:fixReadingSpeed64,firstFrameLuminance:firstFrameLuminance64,readCps:READ_CPS64,lumMin:LUM_MIN64},r65:{analyze:analyzeVoice65,report:voiceSyncReport65,fix:fixVoiceSync65,boundTol:BOUND_TOL65},r66:{vad:vad66,detect:detectPauses63},r67:{mask:speechMask67},r70:{robustSamplePeak:robustSamplePeak70,softLimit:softLimit70},r71:{encodeOpus:encodeOpus71,oggCrc:oggCrc71},r72:{rumbleRatio:rumbleRatio72,micConstraints:function(){return JSON.parse(JSON.stringify(MIC72))},micStream:micStream72,voiceBlob:function(){return voiceBlob}},r73:{decodeVoice:decodeVoice73,voiceCached:function(){return !!(voiceBuf73&&voiceBufBlob73===voiceBlob)},lastVoiceStart:function(){return lastVoiceStart73},playVoiceInto:playVoiceInto,audioBitrate:192000},r74:{voiceMax:VOICE_MAX74,voiceDurMax:VOICE_DUR_MAX74,voicePending:function(){return !!voicePending74},audioState:function(){return vertActx74?vertActx74.state:lastAudioState74},audioCtx:function(){return vertActx74},ensureAudio:vertAudio74},r75:{state:function(){return{phase:rec75.phase,elapsed:+rec75.elapsed.toFixed(2),bytes:rec75.bytes,level:+rec75.level.toFixed(4),peak:+rec75.peak.toFixed(4),heard:rec75.heard,warnedSilent:rec75.warnedSilent,reason:rec75.reason,paused:rec75.paused,pauseCount:rec75.pauseCount,pausedTotal:+(rec75.pausedTotal/1000).toFixed(2)}},limits:function(){return{maxSec:recLim75.maxSec,maxBytes:recLim75.maxBytes,silentWarnSec:recLim75.silentWarnSec}},setLimits:function(o){if(o&&o.maxSec>0)recLim75.maxSec=o.maxSec;if(o&&o.maxBytes>0)recLim75.maxBytes=o.maxBytes;if(o&&o.silentWarnSec>0)recLim75.silentWarnSec=o.silentWarnSec;if(o&&o.maxPauseSec>0)recLim75.maxPauseSec=o.maxPauseSec;return recLim75},fmt:fmtRec75},r76:{toggle:recPause76,paused:function(){return rec75.paused},elapsed:recElapsed76},r77:{trim:trimVoice77,undo:trimUndoDo77,canUndo:function(){return !!(trimUndo77&&voiceBlob===trimUndo77.trimmedBlob)}},r78:{speed:speedVoice78,undo:speedUndoDo78,canUndo:function(){return !!(speedUndo78&&voiceBlob===speedUndo78.newBlob)},wsola:wsola78},r79:{pitch:pitchVoice79,undo:pitchUndoDo79,canUndo:function(){return !!(pitchUndo79&&voiceBlob===pitchUndo79.newBlob)},shift:pitchShift79},r80:{clean:cleanVoice80,undo:cleanUndoDo80,canUndo:function(){return !!(cleanUndo80&&voiceBlob===cleanUndo80.newBlob)},analyze:analyzeClean80},r81:{echo:echoVoice81,undo:echoUndoDo81,canUndo:function(){return !!(echoUndo81&&voiceBlob===echoUndo81.newBlob)},process:echoProcess81,presets:Object.keys(ECHO81)},r82:{fx:fxVoice82,undo:fxUndoDo82,canUndo:function(){return !!(fxUndo82&&voiceBlob===fxUndo82.newBlob)},process:fxProcess82,presets:Object.keys(FX82)},r83:{fade:fadeVoice83,undo:fadeUndoDo83,canUndo:function(){return !!(fadeUndo83&&voiceBlob===fadeUndo83.newBlob)},process:fadeProcess83,presets:Object.keys(FADE83)},r85:{cues:captionCues85,srt:buildSrt85,vtt:buildVtt85,chunks:cueChunks85,wrap:cueWrap85,limits:CUE85},r86:{ass:buildAss86,karaoke:assKaraoke86,time:assTime86,esc:assEsc86},r87:{parse:parseCaptions87,apply:applyCaptions87,undo:capImportUndoDo87,canUndo:function(){return !!capImportUndo87},time:capTime87,text:capText87},r84:{tighten:pauseVoice84,undo:pauseUndoDo84,canUndo:function(){return !!(pauseUndo84&&voiceBlob===pauseUndo84.newBlob)},process:pauseProcess84,presets:Object.keys(PAUSE84)},r69:{robustPeak:robustPeak69},r68:{readiness:readiness68,navChips:function(){var n=document.getElementById('mgNav68');return n?n.querySelectorAll('button').length:0}}};
 })();
 
 /* boot banner cleanup (round2) */
