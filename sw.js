@@ -2,8 +2,11 @@
    app/merge scripts, font and art library. Scripts carry ?v= so a new
    index.html (network-first) always points at fresh code, while repeat
    visits and offline use the cached copy instantly. */
-const CACHE = "animstudio-unified-v70";
-const SHELL = ["./", "./index.html", "./app.js?v=r25", "./merge.js?v=r67", "./editor.js?v=r19",
+const CACHE = "animstudio-unified-v71";
+/* r68: merge/editor خارج قشرة التثبيت (386KB) — كانا ينزلان مع أول
+   زيارة رغم تحميلهما الكسول؛ تدفئة الخمول بعد الإقلاع تجلبهما
+   بأولوية منخفضة (وتحترم توفير البيانات)، وأي فتح لهما يُكاش. */
+const SHELL = ["./", "./index.html", "./app.js?v=r25",
   "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
   "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
@@ -37,9 +40,19 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return;
   const isShell = req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
   if (isShell) {
-    e.respondWith(fetch(req).then((res) => {
+    /* r68: شبكة بطيئة لا تحبس الفتح — بعد 3.5ث نعرض النسخة
+       المخزنة ونحدّثها في الخلفية عند وصول الرد. */
+    const net = fetch(req).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("./index.html", copy)).catch(() => {}); }
       return res;
+    });
+    e.respondWith(Promise.race([
+      net,
+      new Promise((r) => setTimeout(() => r(null), 3500)),
+    ]).then(async (res) => {
+      if (res) return res;
+      const hit = await caches.match("./index.html") || await caches.match("./");
+      return hit || net;
     }).catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./"))));
     return;
   }

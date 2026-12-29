@@ -213,7 +213,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r67';
+  var s=document.createElement('script');s.src='merge.js?v=r68';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -235,6 +235,12 @@
 </script>
 
 <script>setTimeout(function(){var b=document.getElementById("bootR2");if(b&&!window.__bootDone)b.textContent="⚠️ التحميل بطيء — استنى شوية أو حدّث الصفحة";},15000);
+/* r68: اسم الكاش الحالي يُشتق من الكاشات الموجودة فعلًا (أعلى vN)
+   لا يُكتب يدويًا — الاسم المكتوب v64 ظل يبتلع مكتبة الصور بعد ما
+   SW بقى v70، وكل تحديث كان يعيد تنزيل ~11MB. */
+window.__currentCache68=function(){return caches.keys().then(function(ks){
+ var best=null,bv=-1;ks.forEach(function(k){var m=/^animstudio-unified-v(\d+)$/.exec(k);
+  if(m&&+m[1]>bv){bv=+m[1];best=k}});return best}).catch(function(){return null})};
 /* idle art precache (round3): fill offline library ONLY on Wi-Fi/unknown
    desktop links, long after open, gently, pausing while hidden — never
    burn mobile data or compete with editing. Used art caches via SW anyway. */
@@ -244,7 +250,7 @@
  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){try{var _p=JSON.parse(localStorage.getItem('animstudio_art_pref_v1')||'{}');if(_p&&_p.auto===false){window.__artPrecacheSkipped='pref';return}}catch(e){}if(!navigator.onLine){setTimeout(run,10000);return}fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
-   if(!list.length)return;var cache=await caches.open("animstudio-unified-v64");
+   if(!list.length)return;var _cn=await window.__currentCache68();if(!_cn)return;var cache=await caches.open(_cn);
    var failed=[];
    for(var pass=0;pass<2;pass++){
      var todo=pass?failed:list.map(x=>x.file);failed=[];
@@ -751,10 +757,12 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
   window.__bootMs=Math.round(performance.now());
   var warm=function(){try{
    if(!('caches' in window))return;
-   caches.open('animstudio-unified-v70') /* r63: كان اسم كاش قديمًا */.then(function(c){
-    ['merge.js?v=r67','editor.js?v=r19'].forEach(function(u){
+   var conn=navigator.connection||{};
+   if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
+   window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
+    ['merge.js?v=r68','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
-    });}).catch(function(){});
+    });}).catch(function(){});});
   }catch(e){}};
   if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:8000});
   else setTimeout(warm,4000);
