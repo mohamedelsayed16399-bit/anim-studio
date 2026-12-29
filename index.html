@@ -181,6 +181,19 @@
     </select></label>
    <button class="mergeBtn2" id="mgVoiceSpeedApply78">⏩ طبّق السرعة</button>
    <button class="mergeBtn2" id="mgVoiceSpeedUndo78" disabled>↩️ رجّع قبل السرعة</button>
+  </div>
+  <div class="mergeRow" role="group" aria-label="تغيير طبقة صوت التعليق لعمل أصوات شخصيات بدون تغيير المدة">
+   <label style="display:flex;align-items:center;gap:6px;min-height:48px">🎭 طبقة الصوت
+    <select id="mgVoicePitch79" aria-label="طبقة صوت التعليق" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
+     <option value="-6">غليظ جدًا — وحش 🐲</option>
+     <option value="-4">غليظ — راوي عميق</option>
+     <option value="-2">أغلظ شوية</option>
+     <option value="2">أرفع شوية</option>
+     <option value="4" selected>رفيع — طفل 🧒</option>
+     <option value="6">رفيع جدًا — سنجاب 🐿️</option>
+    </select></label>
+   <button class="mergeBtn2" id="mgVoicePitchApply79">🎭 طبّق الطبقة</button>
+   <button class="mergeBtn2" id="mgVoicePitchUndo79" disabled>↩️ رجّع صوتي الأصلي</button>
    <input type="file" id="mgVoiceFile" accept="audio/*" class="hidden" aria-hidden="true" tabindex="-1">
   </div>
   <div class="mergeOut" id="mgVertOut">جاهز: شغّل المعاينة أو صدّر الفيديو مباشرة بجودة 720×1280 مع كابشن يتتبع الكلمة الحالية. سجّل تعليقك أو ارفعه وهيتمزج داخل الفيديو المصدَّر والموسيقى هتوطى تحته.</div>
@@ -236,7 +249,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r78';
+  var s=document.createElement('script');s.src='merge.js?v=r79';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -783,7 +796,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
    var conn=navigator.connection||{};
    if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r78','editor.js?v=r19'].forEach(function(u){
+    ['merge.js?v=r79','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
