@@ -4,7 +4,7 @@
    المشهد (لا عناصر فوق عناصر)؛ كانفس المشهد والتصدير والحفظ كما هي تمامًا. */
 (function(){
 "use strict";
-var api={ready:false,frames:0,error:"",on:false,version:2,characters:0,scene:"village",hero:"hero"};
+var api={ready:false,frames:0,error:"",on:false,version:2,characters:0,scene:"village",hero:"hero",assets:false};
 window.__anim3d=api;
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function labelSprite(text,color){
@@ -44,12 +44,13 @@ function init(){
    '<button type="button" id="anim3dFull" aria-label="ملء الشاشة" style="'+chip+'">⛶</button>'+
    '</span></div>'+
    '<div id="anim3dHost" style="position:relative;height:min(52dvh,480px);min-height:340px;margin-top:8px;border-radius:16px;overflow:hidden;background:#0b0520;touch-action:pan-y"></div>'+
-   '<div style="color:#c4b5e8;font-size:13px;padding-top:7px">معاينة عمق حقيقية بشخصيات مجسّمة متحركة — اختر الشخصية والديكور؛ مشروعك وتصديرك وحفظك لا يتغيرون.</div>';
+   '<div style="color:#c4b5e8;font-size:13px;padding-top:7px">معاينة عمق حقيقية بشخصيات مجسّمة متحركة وديكور بخامات ومجسمات مرخصة CC0 (Poly Haven/Kenney) — مشروعك وتصديرك وحفظك لا يتغيرون.</div>';
   wrap.parentNode.insertBefore(panel,wrap.nextSibling);
   var host=document.getElementById("anim3dHost");
   var renderer=null,scene,camera,world,cast=[],sets={},visible=true,started=false,sun,hemi;
   function mat(color,rough,metal){return new THREE.MeshStandardMaterial(
-    {color:color,roughness:rough==null?.65:rough,metalness:metal||0});}
+    {color:color,roughness:rough==null?.65:rough,metalness:metal||0,envMapIntensity:.55});}
+  function pbr(name,color,rx,ry,opts){return window.Shared3D?Shared3D.mat(name,color,rx||2,ry||2,opts||{env:.55}):mat(color,.9);}
   function buildCharacter(kind){
     var g=new THREE.Group();
     var palette={hero:{suit:0xe0409a,trim:0xf6b73c,skin:0xe8b48c,hair:0x241611},
@@ -156,18 +157,18 @@ function init(){
   function buildSets(){
     /* قرية */
     var v=new THREE.Group();
-    var ground=new THREE.Mesh(new THREE.CircleGeometry(9,40),mat(0x2e7d4f,.95));
+    var ground=new THREE.Mesh(new THREE.CircleGeometry(9,40),pbr('grass',0xb8ecd2,10,10));
     ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;v.add(ground);
-    var path=new THREE.Mesh(new THREE.PlaneGeometry(1.7,9),mat(0xc9a95c,.95));
+    var path=new THREE.Mesh(new THREE.PlaneGeometry(1.7,9),pbr('cobble',0xf2e4c4,2,9));
     path.rotation.x=-Math.PI/2;path.position.set(0,.02,1.5);path.receiveShadow=true;v.add(path);
     [[-3.6,-2.6,0xf2e3bb,0xc94f4c],[3.7,-2.9,0xbfe0ee,0x2f6fb2],[0,-4.6,0xf6d9e8,0x7c3aed]]
     .forEach(function(hs){
       var house=new THREE.Group();house.position.set(hs[0],0,hs[1]);
-      var walls=new THREE.Mesh(new THREE.BoxGeometry(1.9,1.5,1.6),mat(hs[2],.85));
+      var walls=new THREE.Mesh(new THREE.BoxGeometry(1.9,1.5,1.6),pbr('plaster',hs[2],2,2));
       walls.position.y=.75;walls.castShadow=true;walls.receiveShadow=true;house.add(walls);
-      var roof=new THREE.Mesh(new THREE.ConeGeometry(1.55,1.0,4),mat(hs[3],.8));
+      var roof=new THREE.Mesh(new THREE.ConeGeometry(1.55,1.0,4),pbr('roof',0xffffff,3,3));
       roof.position.y=2.0;roof.rotation.y=Math.PI/4;roof.castShadow=true;house.add(roof);
-      var door=new THREE.Mesh(new THREE.BoxGeometry(.45,.85,.06),mat(0x7a4a26,.85));
+      var door=new THREE.Mesh(new THREE.BoxGeometry(.45,.85,.06),pbr('wood',0xb98a5e,1,1));
       door.position.set(0,.43,.83);house.add(door);
       [-.55,.55].forEach(function(wx){
         var win=new THREE.Mesh(new THREE.BoxGeometry(.4,.4,.06),
@@ -180,19 +181,21 @@ function init(){
       .forEach(function(t){v.add(tree(t[0],t[1],t[2]));});
     for(var hi=0;hi<5;hi++){
       var hill=new THREE.Mesh(new THREE.ConeGeometry(2.2,2.6,7),
-        new THREE.MeshStandardMaterial({color:0x256b45,roughness:.95,flatShading:true}));
+        pbr('rock',0x9fd8b8,3,3));
       hill.position.set(-7+hi*3.5,1.1,-7.5-(hi%2));v.add(hill);
     }
     var sunBall=new THREE.Mesh(new THREE.SphereGeometry(.65,20,16),
       new THREE.MeshStandardMaterial({color:0xffd166,emissive:0xcc8a1e,emissiveIntensity:1.4}));
     sunBall.position.set(5.5,5.2,-6);v.add(sunBall);
+    if(window.Shared3D){[['pine',-6.4,-3.4,1.6],['palm',6.4,-3.6,1.5],['house-a',-5.6,-5.2,1.2],['campfire',2.2,2.6,1.3],['flower',-2.4,2.8,1.4]].forEach(function(d,i){
+      Shared3D.model(d[0],function(g){g.position.set(d[1],0,d[2]);g.scale.set(d[3],d[3],d[3]);g.rotation.y=i*1.2;v.add(g);});});}
     sets.village=v;world.add(v);
     /* بحر */
     var sea=new THREE.Group();
     var water=new THREE.Mesh(new THREE.CircleGeometry(9,40),
-      new THREE.MeshStandardMaterial({color:0x14608c,roughness:.3,metalness:.15,transparent:true,opacity:.96}));
+      new THREE.MeshStandardMaterial({color:0x14608c,roughness:.15,metalness:.05,envMapIntensity:1.35,transparent:true,opacity:.96}));
     water.rotation.x=-Math.PI/2;water.position.y=-.12;water.receiveShadow=true;sea.add(water);
-    var sand=new THREE.Mesh(new THREE.CircleGeometry(3.4,36),mat(0xe8cf8f,.95));
+    var sand=new THREE.Mesh(new THREE.CircleGeometry(3.4,36),pbr('sand',0xfff0c8,6,6));
     sand.rotation.x=-Math.PI/2;sand.position.y=.0;sand.receiveShadow=true;sea.add(sand);
     [[-4.6,-2.4],[4.8,-2.8],[-2.6,-4.6]].forEach(function(pp,i){
       var palm=new THREE.Group();palm.position.set(pp[0],0,pp[1]);
@@ -219,7 +222,7 @@ function init(){
     /* فضاء */
     var sp=new THREE.Group();
     var moon=new THREE.Mesh(new THREE.CircleGeometry(9,40),
-      new THREE.MeshStandardMaterial({color:0x8d99a6,roughness:1,flatShading:true}));
+      pbr('rock',0xd8e2ea,10,10));
     moon.rotation.x=-Math.PI/2;moon.receiveShadow=true;sp.add(moon);
     for(var ci2=0;ci2<14;ci2++){
       var crater=new THREE.Mesh(new THREE.TorusGeometry(.3+((ci2*29)%40)/60,.07,8,20),mat(0x6e7a86,1));
@@ -264,7 +267,9 @@ function init(){
     host.appendChild(renderer.domElement);
     scene=new THREE.Scene();scene.fog=new THREE.Fog(0x1a0b38,18,42);
     camera=new THREE.PerspectiveCamera(46,1,.1,90);camera.position.set(0,3.4,11.5);camera.lookAt(0,1.5,0);
-    hemi=new THREE.HemisphereLight(0xe6dcff,0x241047,1.35);scene.add(hemi);
+    hemi=new THREE.HemisphereLight(0xe6dcff,0x241047,1.2);scene.add(hemi);
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+    if(window.Shared3D){api.assets=true;Shared3D.env(scene,renderer,'dusk',.6,false);}
     sun=new THREE.DirectionalLight(0xffffff,2.9);sun.position.set(6,10,6);
     sun.castShadow=true;sun.shadow.mapSize.set(512,512);
     sun.shadow.camera.left=-9;sun.shadow.camera.right=9;sun.shadow.camera.top=9;sun.shadow.camera.bottom=-9;
