@@ -2,9 +2,9 @@
    app/merge scripts, font and art library. Scripts carry ?v= so a new
    index.html (network-first) always points at fresh code, while repeat
    visits and offline use the cached copy instantly. */
-const CACHE = "animstudio-unified-v48-depth3d";
+const CACHE = "animstudio-unified-v48";
 const SHELL = ["./", "./index.html", "./app.js?v=r25",
-  "./three.min.js", "./anim-depth3d.js", "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
+  "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
   "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (e) => {
     }).catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./"))));
     return;
   }
-  if (/\/(assets\/|icon-|manifest|app\.js|merge\.js|editor\.js|three\.min\.js|anim-depth3d\.js)/.test(url.pathname)) {
+  if (/\/(assets\/|icon-|manifest|app\.js|merge\.js|editor\.js)/.test(url.pathname)) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
       return res;
