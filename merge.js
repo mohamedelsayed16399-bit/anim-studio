@@ -700,12 +700,23 @@ function vertAudit41(){
  var score=checks.reduce(function(a,c){return a+(c.ok?c.pts:0)},0);
  return {score:score,total:total,checks:checks,firstText:firstText};
 }
+function suggestHook41(text){
+ var t=stripTags41(text).replace(/^[^:：]{1,24}[:：]\s*/,'');
+ if(!t)return '';
+ var clause=t.split(/[،,؛;.!…]/)[0].trim()||t;
+ if(clause.length>48){var cut=clause.slice(0,48);var sp=cut.lastIndexOf(' ');
+  clause=(sp>20?cut.slice(0,sp):cut).trim();}
+ var curious=/[؟?]/.test(clause)||/تخيل|استنى|سر|محدش|أغرب|ليه|إزاي|عمرك|مستحيل/.test(clause);
+ var hook=curious?clause:('تخيل: '+clause);
+ if(!/[؟?!]$/.test(hook))hook+='!';
+ return hook.slice(0,60);
+}
 function vertPackText41(){
  var a=vertAudit41();var sc=lastScenes||[];
  var hook=a.firstText.replace(/[👀🎬🏛️🌙⭐📦🗝️🚪]/g,'').trim()||'حكاية جديدة في دقيقة';
  var title=hook.length>70?hook.slice(0,67)+'…':hook;
  var lines=sc.map(function(s){return stripTags41(s.textEff||s.text)}).filter(Boolean);
- var desc=lines.slice(0,3).join(' ');
+ var desc=lines.slice(0,3).join(' ');if(desc.length>300)desc=desc.slice(0,297).trim()+'…';
  var tags=['#قصص','#حكايات','#انيميشن','#كرتون','#ريلز','#شورتس'];
  if(sc.some(function(s){return s.choiceOn}))tags.push('#اختر_النهاية');
  return {title:title,desc:desc,tags:tags.join(' '),audit:a};
@@ -717,7 +728,8 @@ var packBtn=el('button','mergeBtn2','🔍 افحص الاحتفاظ وجهّز �
 var packCopy=el('button','mergeBtn2','📋 انسخ العنوان والوصف');packCopy.id='mgPackCopy';
 var coverBtn=el('button','mergeBtn2','🖼️ نزّل غلاف 720×1280');coverBtn.id='mgCoverBtn';
 var safeBtn=el('button','mergeBtn2','📱 مناطق الأمان');safeBtn.id='mgSafeBtn';safeBtn.setAttribute('aria-pressed','false');
-packRow.appendChild(packBtn);packRow.appendChild(packCopy);packRow.appendChild(coverBtn);packRow.appendChild(safeBtn);
+var hookBtn=el('button','mergeBtn2','✨ صلّح الهوك تلقائيًا');hookBtn.id='mgHookBtn';
+packRow.appendChild(packBtn);packRow.appendChild(hookBtn);packRow.appendChild(packCopy);packRow.appendChild(coverBtn);packRow.appendChild(safeBtn);
 var packOut=el('div','mergeOut','');packOut.id='mgPackOut';packOut.setAttribute('role','status');
 packOut.textContent='حمّل قالبًا عموديًا أو اكتب سكربتًا وحوّله لمشاهد، ثم دوس «افحص الاحتفاظ».';
 packBox.appendChild(packRow);packBox.appendChild(packOut);
@@ -729,6 +741,15 @@ packBtn.onclick=function(){
  a.checks.forEach(function(c){out.push((c.ok?'✅ ':'⚠️ ')+c.label+(c.ok?'':' — الإصلاح: '+c.fix))});
  out.push('','العنوان المقترح: '+p.title,'الوصف: '+p.desc,'الهاشتاغات: '+p.tags);
  packOut.textContent=out.join('\n');
+};
+hookBtn.onclick=function(){
+ if(!lastScenes.length){packOut.textContent='⚠️ لا مشاهد بعد — جهّز القصة الأول.';return}
+ var first=lastScenes[0];
+ var hook=suggestHook41(first.textEff||first.text);
+ if(!hook){packOut.textContent='⚠️ أول مشهد بلا نص — اكتب نصه أو هوكه يدويًا.';return}
+ dirScene=0;setSceneDir({cap:hook});
+ var a=vertAudit41();
+ packOut.textContent='✨ الهوك الجديد لأول مشهد: «'+hook+'»\nدرجة الاحتفاظ دلوقتي: '+a.score+'/100 — دوس «افحص الاحتفاظ» للتفاصيل، والسرد الأصلي ما اتغيرش.';
 };
 packCopy.onclick=function(){
  if(!lastScenes.length){packOut.textContent='⚠️ لا مشاهد بعد — جهّز القصة الأول.';return}
@@ -742,25 +763,26 @@ coverBtn.onclick=function(){
  var cv=document.createElement('canvas');cv.width=720;cv.height=1280;
  drawVert(cv.getContext('2d'),720,1280,lastScenes,0.1);
  var p=vertPackText41();var c=cv.getContext('2d');
- c.fillStyle='rgba(5,8,25,0.55)';c.fillRect(0,0,720,190);
+ c.fillStyle='rgba(5,8,25,0.55)';c.fillRect(0,150,720,205);
  c.fillStyle='#fff';c.textAlign='center';c.font='900 52px system-ui,sans-serif';
  var words=p.title.split(/\s+/),lines=[],cur='';
  words.forEach(function(w){if((cur+' '+w).trim().length>22){lines.push(cur.trim());cur=w}else cur+=' '+w});
  if(cur.trim())lines.push(cur.trim());
- lines.slice(0,3).forEach(function(l,i){c.fillText(l,360,78+i*62)});
+ lines.slice(0,3).forEach(function(l,i){c.fillText(l,360,222+i*62)});
  cv.toBlob(function(b){if(b){dl(b,'vertical-cover-720x1280.png');packOut.textContent='نزل الغلاف 720×1280 🖼️ من أول مشهد بهوك العنوان — اختاره غلافًا عند النشر.'}},'image/png');
 };
 /* مناطق أمان 9:16 فوق المعاينة: عنوان فوق، كابشن وأزرار تحت، شريط تفاعل يمين */
-var safeOv=null;
+var safeOv=null,safePlace=null;
 safeBtn.onclick=function(){
  var cv=$('mgVert');if(!cv)return;
- if(safeOv){safeOv.remove();safeOv=null;safeBtn.setAttribute('aria-pressed','false');safeBtn.classList.remove('on');return}
+ if(safeOv){safeOv.remove();safeOv=null;window.removeEventListener('resize',safePlace);safeBtn.setAttribute('aria-pressed','false');safeBtn.classList.remove('on');return}
  var wrap=cv.parentNode;wrap.style.position='relative';
  safeOv=el('div');safeOv.id='mgSafeOverlay';safeOv.setAttribute('aria-hidden','true');
  safeOv.style.cssText='position:absolute;pointer-events:none;border:3px dashed #fbbf24;border-radius:12px;z-index:5';
- function place(){var w=cv.offsetWidth,hh=cv.offsetHeight;
+ function place(){if(!safeOv)return;var w=cv.offsetWidth,hh=cv.offsetHeight;
   safeOv.style.left=(cv.offsetLeft+w*0.04)+'px';safeOv.style.top=(cv.offsetTop+hh*0.10)+'px';
   safeOv.style.width=(w*0.74)+'px';safeOv.style.height=(hh*0.72)+'px';}
+ safePlace=place;window.addEventListener('resize',safePlace);
  safeOv.innerHTML='<span style="position:absolute;top:4px;inset-inline-start:8px;background:#000a;color:#fde68a;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:800">منطقة آمنة: الهوك والوش هنا</span>';
  wrap.appendChild(safeOv);place();requestAnimationFrame(place);
  safeBtn.setAttribute('aria-pressed','true');safeBtn.classList.add('on');
@@ -1763,7 +1785,7 @@ drawVert($('mgVert').getContext('2d'),540,960,lastScenes,0.1);
 /* إعادة تسمية الهوية الموحدة */
 document.title='استوديو الأنيميشن الموحد — حرّك × استوديو الرسوم';
 var h1=document.querySelector('#projects h1');if(h1)h1.textContent='🎬 استوديو الأنيميشن الموحد';
-window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
+window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyDirector:applyDirector,sanitizeDir:sanitizeDir,sanitizeChoice:sanitizeChoice,choiceComplete:choiceComplete,branchPath:branchPath,getChoicePickCount:function(){return choicePickCount},getDirScene:function(){return dirScene},setDirScene:function(i){dirScene=Math.max(0,Math.min(lastScenes.length-1,i|0));renderDirector()},getScenes:function(){return lastScenes},vertTemplates:V_TEMPLATES.map(function(t){return t[0]}),vertAudit:vertAudit41,vertPackText:vertPackText41,suggestHook:suggestHook41,vertPoseFor:vertPoseFor,playPoseAB:playPoseAB,getJoint:function(){return joint},
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:[VERT_EXPORT_W,VERT_EXPORT_H],
  getLastVertExport:function(){return lastVertExport},setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,

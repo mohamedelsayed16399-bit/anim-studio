@@ -243,13 +243,19 @@
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){if(!navigator.onLine){setTimeout(run,10000);return}fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
    if(!list.length)return;var cache=await caches.open("animstudio-unified-v44");
-   for(var i=0;i<list.length;i++){var f=list[i].file;
-     while(document.hidden||!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
-     if(await cache.match(f))continue;
-     while(!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
-     try{await cache.add(f)}catch(e){}
-     if(i%6===5)await new Promise(r=>setTimeout(r,600));}
-   window.__artPrecached=list.length;
+   var failed=[];
+   for(var pass=0;pass<2;pass++){
+     var todo=pass?failed:list.map(x=>x.file);failed=[];
+     for(var i=0;i<todo.length;i++){var f=todo[i];
+       while(document.hidden||!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
+       if(await cache.match(f))continue;
+       while(!navigator.onLine)await new Promise(r=>setTimeout(r,3000));
+       try{await cache.add(f)}catch(e){failed.push(f)}
+       if(i%6===5)await new Promise(r=>setTimeout(r,600));}
+     if(!failed.length)break;
+     await new Promise(r=>setTimeout(r,4000));}
+   window.__artPrecacheFailed=failed.length;
+   window.__artPrecached=list.length-failed.length;
  }).catch(()=>{})};
  if("requestIdleCallback" in window)requestIdleCallback(()=>setTimeout(run,15000),{timeout:60000});
  else setTimeout(run,20000);
