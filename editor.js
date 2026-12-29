@@ -1031,7 +1031,7 @@ function renderPanel(){
     '<button class="proCard" data-act="story-sea">⛵ مغامرة النيل</button>'+
     '<button class="proCard" data-act="story-night">🌙 ليلة النجوم</button></div>'+
     '<div class="proCtl"><label>مدة المشهد</label><input type="range" id="ppDur" min="3" max="15" step="0.5" value="'+sc.dur+'"><b>'+sc.dur+'ث</b></div>'+
-    '<div class="proCtl"><label>اسم المشهد</label><input type="text" id="ppName" value="'+esc(sc.name)+'"></div>';
+    '<div class="proCtl"><label>اسم المشهد</label><input type="text" id="ppName" value="'+esc(sc.name||'مشهد')+'"></div>';
   }else if(tab==='chars'){
     var charsF=libFilter(HUMANS);
     h=libSearchHtml(HUMANS.length,charsF.length)+

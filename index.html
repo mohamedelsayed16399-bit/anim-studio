@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="استوديو الرسوم">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="script" href="app.js?v=r24" fetchpriority="high">
+<link rel="preload" as="script" href="app.js?v=r25" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/kufi.woff2" fetchpriority="low">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -111,7 +111,7 @@
 <input type="file" id="filePick" class="hidden" aria-hidden="true" tabindex="-1">
 <script defer src="app.js?v=r24" onload="window.__appLoaded=true;window.__bootDone=true;var b=document.getElementById('bootR2');if(b)b.remove()" onerror="var b=document.getElementById('bootR2');if(b)b.textContent='⚠️ تعذر تحميل الاستوديو — حدّث الصفحة'"></script>
 <!-- ===== وحدة الدمج: حرّك × استوديو الرسوم — تطبيق واحد بقدرات كاملة ===== -->
-<style>#mergeBtn{background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:44px}#apkBtnMerge{position:fixed;inset-inline-start:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:15px;box-shadow:0 8px 24px #00000059;cursor:pointer;min-height:48px}.mergeBtn2:focus-visible,.mergeClose:focus-visible,#apkBtnMerge:focus-visible,#mergeBtn:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}#mgVert{max-width:300px;aspect-ratio:9/16}#mergeRoot{position:fixed;inset:0;z-index:90;background:#080a18b8;display:none;overflow-y:auto;padding:14px}#mergeRoot.open{display:block}.mergeCard{max-width:880px;margin:0 auto;background:#12162e;color:#eef2ff;border:1px solid #2b3263;border-radius:20px;padding:18px}.mergeCard h2{margin:4px 0 6px;font-size:24px;background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}.mergeCard h3{margin:20px 0 8px;font-size:18px;color:#c4b5fd}.mergeCard p{line-height:1.8;color:#cbd5f5}.mergeRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mergeBtn2{background:#232a52;color:#fff;border:1px solid #3b4480;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer;min-height:44px}.mergeBtn2.on{background:linear-gradient(90deg,#db2777,#7c3aed)}.mergeBtn2:active{transform:scale(.98)}.mergeCard textarea,.mergeCard input[type=text]{width:100%;box-sizing:border-box;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:12px;font-size:15px;line-height:1.8}.mergeCard canvas{width:100%;max-width:420px;display:block;margin:8px auto;background:#0b0f24;border-radius:16px;border:1px solid #2b3263;touch-action:none}.mergeOut{background:#0b0f24;border:1px solid #2b3263;border-radius:12px;padding:12px;white-space:pre-wrap;line-height:1.9;font-size:14px;max-height:260px;overflow:auto}.mergeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mergeSl{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}.mergeSl input{width:100%}.mergeClose{float:inline-end;background:#3b1226;color:#fecdd3;border:1px solid #7f1d3d;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}.mergeBadge{display:inline-block;background:#1e2a4a;border:1px solid #33507e;color:#bae6fd;border-radius:999px;padding:3px 10px;margin:2px;font-size:13px}</style>
+<style>#mergeBtn{background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:44px}#apkBtnMerge{position:fixed;inset-inline-start:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:#1f0d38e6;color:#c4b5e8;border:1px solid #7c3aed;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;box-shadow:0 4px 14px #00000040;cursor:pointer;min-height:44px}.mergeBtn2:focus-visible,.mergeClose:focus-visible,#apkBtnMerge:focus-visible,#mergeBtn:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}#mgVert{max-width:300px;aspect-ratio:9/16}#mergeRoot{position:fixed;inset:0;z-index:90;background:#080a18b8;display:none;overflow-y:auto;padding:14px}#mergeRoot.open{display:block}.mergeCard{max-width:880px;margin:0 auto;background:#12162e;color:#eef2ff;border:1px solid #2b3263;border-radius:20px;padding:18px}.mergeCard h2{margin:4px 0 6px;font-size:24px;background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}.mergeCard h3{margin:20px 0 8px;font-size:18px;color:#c4b5fd}.mergeCard p{line-height:1.8;color:#cbd5f5}.mergeRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mergeBtn2{background:#232a52;color:#fff;border:1px solid #3b4480;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer;min-height:44px}.mergeBtn2.on{background:linear-gradient(90deg,#db2777,#7c3aed)}.mergeBtn2:active{transform:scale(.98)}.mergeCard textarea,.mergeCard input[type=text]{width:100%;box-sizing:border-box;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:12px;font-size:15px;line-height:1.8}.mergeCard canvas{width:100%;max-width:420px;display:block;margin:8px auto;background:#0b0f24;border-radius:16px;border:1px solid #2b3263;touch-action:none}.mergeOut{background:#0b0f24;border:1px solid #2b3263;border-radius:12px;padding:12px;white-space:pre-wrap;line-height:1.9;font-size:14px;max-height:260px;overflow:auto}.mergeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mergeSl{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}.mergeSl input{width:100%}.mergeClose{float:inline-end;background:#3b1226;color:#fecdd3;border:1px solid #7f1d3d;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}.mergeBadge{display:inline-block;background:#1e2a4a;border:1px solid #33507e;color:#bae6fd;border-radius:999px;padding:3px 10px;margin:2px;font-size:13px}</style>
 <div id="mergeRoot" role="dialog" aria-label="مركز الدمج">
  <div class="mergeCard">
   <button class="mergeClose" id="mergeClose">✕ إغلاق</button>
@@ -200,7 +200,7 @@
   <div class="mergeOut" id="mgFxOut">اختار جوًّا: مطر، ثلج، نار، نجوم، فقاعات، غروب، ليل، سينمائي.</div>
  </div>
 </div>
-<button id="apkBtnMerge" type="button" aria-label="ثبّت التطبيق على موبايلك APK">📲 ثبّت APK</button>
+<button id="apkBtnMerge" type="button" aria-label="ثبّت التطبيق على موبايلك APK (اختياري)">📲 ثبّت APK (اختياري)</button>
 <script>
 /* APK button + merge center lazy-load (round3): merge.js (20KB + fx loop)
    loads only on first merge tap, so first paint/interactive stay light. */
@@ -215,17 +215,17 @@
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
- function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج';b.onclick=loadMerge;host.appendChild(b)}
+ function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج (اختياري)';b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';b.onclick=loadMerge;host.appendChild(b)}
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  var edLoaded=false,edLoading=false;
  function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
-  var s=document.createElement('script');s.src='editor.js?v=r18';
+  var s=document.createElement('script');s.src='editor.js?v=r19';
   s.onload=function(){edLoaded=true;edLoading=false;window.__proEditor.open()};
   s.onerror=function(){edLoading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل محرر المسارات — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
  function addEdBtn(host){if(!host||host.querySelector('#proBtn'))return;var b=document.createElement('button');
-  b.id='proBtn';b.type='button';b.textContent='🎬 محرر المسارات';
-  b.style.cssText='background:linear-gradient(90deg,#0d9488,#14b8a6);color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;min-height:44px';
+  b.id='proBtn';b.type='button';b.textContent='🎬 محرر المسارات (اختياري)';
+  b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';
   b.onclick=loadEditor;host.appendChild(b)}
  addEdBtn(document.getElementById('topbar'));addEdBtn(document.getElementById('projects'));
  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('mergeRoot').classList.remove('open')});
@@ -373,17 +373,20 @@
   ['⬇ تصدير','📤 إنشاء الفيديو']
  ];
  function fixText(t){
-  if(!t||!/undefined|NaN|\[object|�|تصدير|"\+\w+\+"/.test(t))return t;
+  if(!t||!/undefined|NaN|\[object|�|تصدير|"\+\w+\+"|\+\.\.\.|اسم القالب\s*\+/.test(t))return t;
   var o=t;
   for(var i=0;i<FIX.length;i++)o=o.split(FIX[i][0]).join(FIX[i][1]);
   /* شظايا تجميع تسربت حرفيًا مثل "+aM15+" داخل التسمية */
   o=o.replace(/"\s*\+\s*[A-Za-z_$][\w$]*\s*\+\s*"/g,' ');
+  /* «اسم القالب +...» وأي شظية تجميع منتهية بنقط: الاسم نفسه سليم والشظية تتشال */
+  o=o.replace(/اسم القالب\s*\+[^\u0600-\u06FF]*/g,'اسم القالب ');
+  o=o.replace(/\s*\+\.\.\./g,'');
   o=o.replace(/وح�+/g,'وحد');
   o=o.replace(/�+/g,'');
   o=o.replace(/\s{2,}/g,' ');
   return o;
  }
- var SCOPES='.modal,#panel,#mergeRoot,#proRoot,#toast,#tourOverlay,#startPath37,#pathBar37,#projects,#sceneStrip,#topbar,#tabs';
+ var SCOPES='body'; /* r42: كل الشاشات والحوارات، لا نطاقات مختارة */
  function inScope(el){
   return el&&el.closest&&el.closest(SCOPES);
  }
@@ -420,15 +423,23 @@
     return t.length>3&&(t.indexOf('🔒')>=0||t.indexOf('🔓')>=0||
      t.indexOf('قفل')>=0||t.indexOf('اقفل')>=0);
    });
-   /* سطور شرح القفل المتكررة («اقفل الأقرب»…) تنطوي مع الأزرار */
+   /* r42: كل شروح وحالة القفل تنطوي مع الأزرار — أي سطر نصي فيه
+      قفل/مقفول/اقفل/🔒/🔓 بلا أزرار أو حقول جواه (العناوين والملخصات
+      اللي فيها حالة قفل داخلة، والصفوف اللي فيها تحكم تاني بره) */
    var lines=$$('p,div,span,li,small',panel).filter(function(e){
-    if(e.children.length||e.id==='lockFold38')return false;
+    if(e.id==='lockFold38'||e.id==='lockCount42')return false;
+    if(e.querySelector('button,input,select,textarea,a'))return false;
     var t=e.textContent.trim();
-    return t.length>3&&t.length<400&&
-     (t.indexOf('اقفل')>=0||t.indexOf('بدّل قفل')>=0||t.indexOf('بدل قفل')>=0);
+    if(t.length<=3||t.length>600)return false;
+    if(!/قفل|مقفول|اقفل|🔒|🔓/.test(t))return false;
+    /* الأب وابنه بنفس النص: ناخد الأصغر بس عشان ما نطويش حاوية كبيرة */
+    var kids=$$('p,div,span,li,small',e);
+    for(var i=0;i<kids.length;i++)
+     if(kids[i].textContent.trim()===t)return false;
+    return true;
    });
    var fold=$('#lockFold38',panel);
-   if(locks.length<=6){if(fold)fold.remove();return;}
+   if(locks.length<=6){if(fold)fold.remove();var bd=$('#lockCount42',panel);if(bd)bd.remove();return;}
    if(!fold){
     fold=document.createElement('button');
     fold.id='lockFold38';fold.type='button';
@@ -438,11 +449,28 @@
     if(tip&&tip.nextSibling)panel.insertBefore(fold,tip.nextSibling);
     else panel.insertBefore(fold,panel.firstChild);
    }
-   fold.textContent=(lockOpen?'🔓 اخفي أزرار القفل':'🔒 أزرار القفل والفتح')+' ('+locks.length+')'+(lockOpen?' ▲':' ▼');
+   var foldTxt=(lockOpen?'🔓 اخفي أزرار القفل وشروحها':'🔒 أزرار القفل والفتح وشروحها')+(lockOpen?' ▲':' ▼');
+   if(fold.textContent!==foldTxt)fold.textContent=foldTxt;
    fold.setAttribute('aria-expanded',lockOpen?'true':'false');
-   fold.setAttribute('aria-label','أزرار قفل وفتح المشاهد والعناصر، عددها '+locks.length+(lockOpen?'، ظاهرة الآن':'، مطوية'));
+   fold.setAttribute('aria-label','أزرار قفل وفتح المشاهد والعناصر وشروحها وحالتها، عدد الأزرار المطوية '+locks.length+(lockOpen?'، ظاهرة الآن':'، مطوية'));
+   /* عدّاد ظاهر بجانب زر الطي: عدد أزرار القفل المطوية + الشروح */
+   var badge=$('#lockCount42',panel);
+   if(!badge){
+    badge=document.createElement('span');badge.id='lockCount42';
+    badge.style.cssText='display:inline-block;margin:0 0 8px;padding:4px 12px;border:1px solid #7c3aed;border-radius:999px;background:#1f0d38;color:#e9d5ff;font-size:13px;font-weight:900';
+    fold.parentNode.insertBefore(badge,fold.nextSibling);
+   }
+   var badgeTxt='🔒 مطوي: '+locks.length+' زر قفل + '+lines.length+' شرح/حالة';
+   if(badge.textContent!==badgeTxt)badge.textContent=badgeTxt;
    locks.forEach(function(b){b.style.display=lockOpen?'':'none';});
-   lines.forEach(function(e){e.style.display=lockOpen?'':'none';});
+   /* عند الفتح: الشروح المكررة حرفيًا تظهر مرة واحدة بس */
+   var seen={};
+   lines.forEach(function(e){
+    if(!lockOpen){e.style.display='none';return;}
+    var t=e.textContent.trim();
+    if(seen[t]){e.style.display='none';e.setAttribute('data-dup42','1');}
+    else{seen[t]=1;e.style.display='';e.removeAttribute('data-dup42');}
+   });
   }finally{folding=false;}
  }
 
@@ -514,12 +542,18 @@
  /* ---- 5) بدائل التصدير داخل الحوارات مطوية، الأساسي وحده البارز ---- */
  var altOpen={};
  function foldExportAlts(){
+  var de=$('#doExport');
+  if(de){
+   if(de.textContent.trim()!=='📤 إنشاء الفيديو')de.textContent='📤 إنشاء الفيديو';
+   de.style.cssText='background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-weight:900;font-size:17px;border-radius:13px;min-height:56px;width:100%;box-shadow:0 4px 16px rgba(34,197,94,.45)';
+   de.setAttribute('aria-label','إنشاء الفيديو — الخطوة الأخيرة');
+  }
   $$('.modal,#mergeRoot,#proRoot').forEach(function(box,bi){
    var alts=$$('button',box).filter(function(b){
     if(b.id==='exportBtn'||b.classList.contains('altFold39'))return false;
     var t=b.textContent.trim();
     if(t.indexOf('إنشاء الفيديو')>=0)return false;
-    return /تصدير|الدمج|محرر المسارات|MP4|GIF|WebM|نزّل الفيديو|تنزيل الفيديو/.test(t);
+    return /تصدير|الدمج|محرر المسارات|MP4|GIF|WebM|نزّل الفيديو|تنزيل الفيديو|يوتيوب|إنستجرام|انستجرام|تيك توك|واتساب|شورتس|ريلز|مربع 1:1/.test(t);
    });
    if(alts.length<2)return;
    var key=box.id||('modal'+bi);
@@ -532,14 +566,17 @@
     alts[0].parentNode.insertBefore(tog,alts[0]);
    }
    var open=!!altOpen[key];
-   tog.textContent=(open?'🧰 بدائل متقدمة ▲':'🧰 بدائل متقدمة (اختياري)')+' ('+alts.length+')';
+   var togTxt=(open?'🧰 بدائل ومنصات متقدمة ▲':'🧰 بدائل ومقاسات منصات (اختياري)')+' ('+alts.length+')';
+   if(tog.textContent!==togTxt)tog.textContent=togTxt;
    tog.setAttribute('aria-expanded',open?'true':'false');
    alts.forEach(function(b){b.style.display=open?'':'none';});
   });
  }
  /* رقم الجولة ظاهر في شريط المسار */
+ if(bar&&bar.textContent.indexOf('جولة ٣٨')>=0)
+  bar.innerHTML=bar.innerHTML.replace('جولة ٣٨ + إصلاح قبول','جولة ٤٢ — إصلاح متبقي #2');
  if(bar&&bar.textContent.indexOf('جولة')<0)
-  bar.innerHTML+=' <span style="opacity:.85">(جولة ٣٨ + إصلاح قبول)</span>';
+  bar.innerHTML+=' <span style="opacity:.85">(جولة ٤٢ — إصلاح متبقي #2)</span>';
 
  /* ---- مراقبة: إصلاح نص + طي قفل عند كل إعادة رسم ---- */
  var pending=false;
@@ -712,8 +749,8 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
   window.__bootMs=Math.round(performance.now());
   var warm=function(){try{
    if(!('caches' in window))return;
-   caches.open('animstudio-unified-v44').then(function(c){
-    ['merge.js?v=r41','editor.js?v=r18'].forEach(function(u){
+   caches.open('animstudio-unified-v45').then(function(c){
+    ['merge.js?v=r41','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});
   }catch(e){}};
@@ -722,6 +759,41 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
  }},120);
  setTimeout(function(){clearInterval(iv)},60000);
 })();
+</script>
+
+<!-- r42: إصلاح متبقي #2 — اسم القالب سليم، شروح القفل مطوية بعدّاد، المنصات/المسارات/APK ثانوية -->
+<script>
+(function(){try{
+ function cleanNames(){
+  var de=document.getElementById('doExport');
+  if(de&&de.textContent.trim()!=='📤 إنشاء الفيديو'){
+   de.textContent='📤 إنشاء الفيديو';
+   de.style.cssText='background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-weight:900;font-size:17px;border-radius:13px;min-height:56px;width:100%;box-shadow:0 4px 16px rgba(34,197,94,.45)';
+  }
+  /* شريحة قالب/تنسيق/شكل محفوظ اسمها مكسور أو فاضي: اسم سليم عند العرض */
+  document.querySelectorAll('[data-elpreset],[data-styleapply]').forEach(function(b){
+   var t=b.textContent.trim();
+   if(/undefined|NaN|\[object|�|\+\.\.\./.test(t)||t.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g,'').length<2)
+    b.textContent=t.indexOf('🎨')>=0?'🎨 تنسيق بدون اسم':'🧩 قالب بدون اسم';
+  });
+  /* تسمية «اسم القالب» ظاهرة وسليمة جنب زر حفظ القالب */
+  var save=document.getElementById('elPresetSave');
+  if(save&&!document.getElementById('tplNameLbl42')){
+   var lbl=document.createElement('div');lbl.id='tplNameLbl42';
+   lbl.className='hint';
+   lbl.textContent='🏷️ اسم القالب: هيتطلب منك عند الحفظ، وهيظهر على شريحة القالب عشان تفتحه في أي مشهد.';
+   save.parentNode.insertBefore(lbl,save);
+  }
+ }
+ var pending=false;
+ function refresh42(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;cleanNames();});
+ }
+ new MutationObserver(refresh42).observe(document.body,{childList:true,subtree:true});
+ refresh42();
+ window.__fix42=true;
+}catch(e){}})();
 </script>
 </body>
 </html>
