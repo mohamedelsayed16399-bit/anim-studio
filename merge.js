@@ -2160,13 +2160,19 @@ var voiceBlob=null,voiceName='',voiceDur=0,voiceRec=null,voiceChunks=[];
    صوت تغيّر بعد آخر نسخة = النسخة قديمة. */
 var VOICE_BAK_MAX59=1200000,voiceData59=null,voiceTooBig59=false,voiceSavedAt59=0;
 function encodeVoice59(blob){
- voiceData59=null;voiceTooBig59=false;
- if(!blob)return;
- if(blob.size>VOICE_BAK_MAX59){voiceTooBig59=true;return}
- try{var fr=new FileReader();
-  fr.onload=function(){var d=String(fr.result||'');var i=d.indexOf(',');
-   voiceData59=i>=0?d.slice(i+1):null};
-  fr.readAsDataURL(blob)}catch(e){voiceData59=null}}
+ /* جولة 74: ترجع وعدًا ولا تلمس الحالة العامة إلا عند المسح —
+    التشفير يمشي بالتوازي مع فك الصوت ويُعتمد مع التبديل الذرّي،
+    فحفظ القصة فورًا بعد الضغط/الموازنة لا يضيّع لقطة الصوت،
+    وملف مرفوض لا يخلط بياناته بصوتك القديم في النسخة الاحتياطية. */
+ if(!blob){voiceData59=null;voiceTooBig59=false;
+  return Promise.resolve({data:null,tooBig:false})}
+ if(blob.size>VOICE_BAK_MAX59)return Promise.resolve({data:null,tooBig:true});
+ return new Promise(function(res){
+  try{var fr=new FileReader();
+   fr.onload=function(){var d=String(fr.result||'');var i=d.indexOf(',');
+    res({data:i>=0?d.slice(i+1):null,tooBig:false})};
+   fr.onerror=function(){res({data:null,tooBig:false})};
+   fr.readAsDataURL(blob)}catch(e){res({data:null,tooBig:false})}})}
 function voiceBackup59(){
  if(!voiceBlob||!voiceData59)return null;
  return {name:voiceName||'تعليق صوتي',type:voiceBlob.type||'audio/webm',
@@ -2213,26 +2219,58 @@ function decodeVoice73(){return (async function(){
  try{var buf=await ctx.decodeAudioData(ab.slice(0));
   if(voiceBlob===blob){voiceBuf73=buf;voiceBufBlob73=blob}
   return buf}finally{ctx.close().catch(function(){})}})()}
+/* جولة 74: استبدال التعليق ذرّي — كان voiceBlob يتبدّل قبل فك
+   التشفير، فملف تالف أو ضخم يمسح تعليقك الجيد (وغلاف الشفاه
+   وطيفه وبفره) ويتركك بلا صوت، وفك بطيء ممكن يرجّع صوتًا مسحته
+   أو يدهس اختيارًا أحدث. دلوقتي: نفك ونتحقق الأول (سقف حجم/مدة
+   يحمي ذاكرة الموبايل من ملف يعلّق التبويب)، ولا نبدّل إلا عند
+   النجاح؛ الفشل يبقي القديم كما هو ويعلن ذلك، ورقم تسلسل يلغي
+   أي فك تجاوزه اختيار أحدث أو مسح. */
+var VOICE_MAX74=25*1024*1024,VOICE_DUR_MAX74=1200;
+var voiceSeq74=0,voicePending74=null;
 function setVoice(blob,name,save){
- voiceBlob=blob;voiceName=name||'تعليق صوتي';voiceDur=0;voiceEnv=null;voiceSpec=null;
- voiceBuf73=null;voiceBufBlob73=null;
- encodeVoice59(blob);
- if(!blob){voiceSavedAt59=Date.now();try{renderBackup58()}catch(e){}
+ var seq=++voiceSeq74;
+ if(!blob){voicePending74=null;
+  voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;
+  voiceBuf73=null;voiceBufBlob73=null;encodeVoice59(null);
+  voiceSavedAt59=Date.now();try{renderBackup58()}catch(e){}
   voiceOut('اتمسح التعليق الصوتي. سجّل أو ارفع تعليقًا جديدًا أو صدّر بالموسيقى والكابشن فقط.');return Promise.resolve(null)}
- return blob.arrayBuffer().then(function(ab){
+ var keep74=voiceBlob?(' تعليقك الحالي «'+voiceName+'» لسه موجود وما اتمسش ✅'):'';
+ if(blob.size>VOICE_MAX74){
+  voiceOut('الملف ده كبير أوي ('+Math.round(blob.size/1048576)+' ميجا، والحد ٢٥ ميجا عشان الموبايل ما يعلّقش) — قصّه أو حوّله MP3 وارفعه تاني.'+keep74);
+  return Promise.resolve(null)}
+ voiceOut('بيجهّز التعليق الصوتي الجديد…');
+ var enc74=encodeVoice59(blob);
+ var p=blob.arrayBuffer().then(function(ab){
   var AC=window.AudioContext||window.webkitAudioContext;var ctx=new AC();
-  return ctx.decodeAudioData(ab.slice(0)).then(function(buf){voiceBuf73=buf;voiceBufBlob73=blob;voiceDur=buf.duration;voiceEnv=computeVoiceEnv(buf);voiceSpec=computeVoiceSpec(buf,voiceEnv);ctx.close().catch(function(){});
+  return ctx.decodeAudioData(ab.slice(0)).then(function(buf){
+   ctx.close().catch(function(){});
+   if(seq!==voiceSeq74)return null; /* اختيار أحدث أو مسح تجاوزنا */
+   if(!(buf.duration>0)||buf.duration>VOICE_DUR_MAX74){
+    voiceOut('مدة التعليق ده غير معقولة ('+Math.round(buf.duration/60)+' دقيقة، والحد ٢٠ دقيقة) — قصّه على قد قصتك وارفعه تاني.'+keep74);
+    return null}
+   var env=computeVoiceEnv(buf),spec=computeVoiceSpec(buf,env);
+   return enc74.then(function(enc){
+   if(seq!==voiceSeq74)return null;
+   voiceBlob=blob;voiceName=name||'تعليق صوتي';voiceDur=buf.duration;
+   voiceEnv=env;voiceSpec=spec;voiceBuf73=buf;voiceBufBlob73=blob;
+   voiceData59=enc.data;voiceTooBig59=enc.tooBig;
    voiceOut('التعليق الصوتي جاهز: '+voiceName+' ('+voiceDur.toFixed(1)+' ثانية) ✅ هيتمزج داخل الفيديو المصدَّر، وفم البطل هيتحرك مع صوتك، والموسيقى هتوطى تحته، واتحفظ على جهازك.');
    if(save!==false){voiceSavedAt59=Date.now();
     voiceIdb('put',{blob:blob,name:voiceName,at:voiceSavedAt59});
     try{renderBackup58()}catch(e){}}
-   return voiceDur});
- }).catch(function(){voiceBlob=null;voiceEnv=null;voiceSpec=null;encodeVoice59(null);voiceOut('تعذر قراءة ملف الصوت ده — جرّب MP3 أو WAV أو M4A.');return null});
+   return voiceDur})});
+ }).catch(function(){
+  if(seq!==voiceSeq74)return null;
+  voiceOut('تعذر قراءة ملف الصوت ده — جرّب MP3 أو WAV أو M4A.'+keep74);return null});
+ voicePending74=p;
+ p.then(function(){if(voicePending74===p)voicePending74=null});
+ return p;
 }
 voiceIdb('get').then(function(v){if(v&&v.blob){voiceSavedAt59=+v.at||0;setVoice(v.blob,v.name,false)}});
 $('mgVoiceUp').onclick=function(){$('mgVoiceFile').click()};
 $('mgVoiceFile').onchange=function(e){var f=e.target.files&&e.target.files[0];if(f)setVoice(f,f.name);e.target.value=''};
-$('mgVoiceClear').onclick=function(){voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;voiceBuf73=null;voiceBufBlob73=null;encodeVoice59(null);voiceSavedAt59=Date.now();voiceIdb('del');try{renderBackup58()}catch(e){}voiceOut('اتمسح التعليق الصوتي من الجهاز.')};
+$('mgVoiceClear').onclick=function(){voiceSeq74++;voicePending74=null;voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;voiceBuf73=null;voiceBufBlob73=null;encodeVoice59(null);voiceSavedAt59=Date.now();voiceIdb('del');try{renderBackup58()}catch(e){}voiceOut('اتمسح التعليق الصوتي من الجهاز.')};
 /* جولة 72: تسجيل أنضف من المصدر — إلغاء صدى وكتم ضوضاء وضبط
    كسب تلقائي صراحةً (كان {audio:true} ويعتمد على افتراضي المتصفح
    اللي بيختلف من جهاز لجهاز)، ولو الجهاز رفض القيود نرجع
@@ -2334,13 +2372,41 @@ function vertUi49(running){
  var st=$('mgVertStop');if(st)st.classList.toggle('hidden',!running)}
 function stopVert49(){if(vertRun49.active&&vertRun49.stop)vertRun49.stop();return vertRun49.cancelled}
 var vertPreparing73=false;
-function runVert(exporting,narrate){
+/* جولة 74: سياق صوت واحد دائم يُستأنف قبل بدء الساعة والمسجل —
+   كان سياقًا جديدًا كل تشغيلة بلا resume، فبعد بوابة فك التعليق
+   (غير متزامنة) تنتهي إيماءة المستخدم ويبدأ السياق معلّقًا:
+   الفيديو يمشي والتصدير صامت. دلوقتي ننتظر الاستئناف أولًا،
+   وأي لمسة حقيقية على الشاشة تفتحه/تستأنفه (pointerdown) فلا
+   يبدأ معلّقًا أصلًا، وحالة الصوت تُسجل في بيانات التصدير. لو ما
+   استأنفش (إيماءة منتهية) نوقف برسالة «دوس تاني» بدل تصدير صامت. */
+var vertActx74=null,lastAudioState74='none';
+function vertAudio74(){
+ if(!vertActx74||vertActx74.state==='closed'){
+  var AC=window.AudioContext||window.webkitAudioContext;vertActx74=new AC()}
+ if(vertActx74.state==='suspended')vertActx74.resume().catch(function(){});
+ lastAudioState74=vertActx74.state;return vertActx74}
+try{document.addEventListener('pointerdown',function(){
+ try{vertAudio74()}catch(e){}},{passive:true})}catch(e){}
+function runVert(exporting,narrate,audioWaited74){
  if(vPlaying||vertPreparing73)return;
- if(voiceBlob&&!(voiceBuf73&&voiceBufBlob73===voiceBlob)){
+ if(voicePending74||(voiceBlob&&!(voiceBuf73&&voiceBufBlob73===voiceBlob))){
   vertPreparing73=true;vertUi49(true);
   $('mgVertOut').textContent='🎙️ بيجهّز تعليقك الصوتي عشان يبدأ مع الشفاه بالضبط…';
-  decodeVoice73().catch(function(){return null}).then(function(){
-   vertPreparing73=false;vertUi49(false);runVert(exporting,narrate)});
+  Promise.resolve(voicePending74).catch(function(){return null})
+   .then(function(){return decodeVoice73().catch(function(){return null})})
+   .then(function(){
+    vertPreparing73=false;vertUi49(false);runVert(exporting,narrate)});
+  return}
+ var actxGate74=null;
+ try{actxGate74=vertAudio74()}catch(e){}
+ if(actxGate74&&actxGate74.state!=='running'&&!audioWaited74){
+  vertPreparing73=true;vertUi49(true);
+  $('mgVertOut').textContent='🔊 بيجهّز الصوت عشان يبدأ مع الفيديو بالضبط…';
+  Promise.race([actxGate74.resume().catch(function(){}),
+    new Promise(function(r){setTimeout(r,2000)})]).then(function(){
+   vertPreparing73=false;vertUi49(false);
+   if(actxGate74.state==='running'){runVert(exporting,narrate,true);return}
+   $('mgVertOut').textContent='🔇 الصوت ما بدأش لسه — دوس '+(exporting?'«تصدير»':'«تشغيل»')+' تاني عشان يبدأ مع الفيديو، وما صدّرناش فيديو صامت.'});
   return}
  var scenes=vertScenes(),total=scenes.reduce(function(a,x){return a+x.dur},0);
  var cv=$('mgVert'),c=cv.getContext('2d'),out=$('mgVertOut');
@@ -2355,7 +2421,7 @@ function runVert(exporting,narrate){
   var mime=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})[0];
   drawVert(ec,ecv.width,ecv.height,scenes,0.01);
   var stream=ecv.captureStream(30);
-  try{actx=new (window.AudioContext||window.webkitAudioContext)();
+  try{actx=vertAudio74();
    var dest=actx.createMediaStreamDestination();musicSched=playStoryMusic(actx,dest,scenes,voiceBlob?.32:1,0);playSfx(actx,dest,scenes);
    if(voiceBlob)playVoiceInto(actx,dest);
    dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});}catch(e){}
@@ -2365,13 +2431,13 @@ function runVert(exporting,narrate){
    if(vertRun49.cancelled){chunks=[];out.textContent='⏹️ اتلغى التصدير — ما نزلش أي ملف. عدّل أو صدّر تاني وقت ما تحب.';return}
    var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:expQ.w,height:expQ.h,quality:expQ.id,bitrate:expQ.bps,audioBitrate:192000,voiceStart:lastVoiceStart73,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,heroGaze:!reduceMotion,heroSmile:!reduceMotion,heroSquash:!reduceMotion,heroContactShadow:true,heroDust:!reduceMotion,heroLean:!reduceMotion,heroFollowThrough:!reduceMotion,heroSecondary:!reduceMotion,heroEmotion:!reduceMotion,heroGesture:!reduceMotion,heroArm:!reduceMotion,heroSleeve:!reduceMotion,heroArmHide:!reduceMotion,heroPoseAnchors:true,music:{style:vertMusic.style,vol:vertMusic.vol,beatSync:vertBeatSync,bpm:beatAt(0).bpm},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur,choice:x.choiceOn?{q:x.choice.q,pick:x.choice.pick,alt2:!!x.choice.alt2,alt3:!!x.choice.alt3,altBg:x.choice.altBg||'',altHero:x.choice.altHero||'',alt2Bg:x.choice.alt2Bg||'',alt2Hero:x.choice.alt2Hero||'',alt3Bg:x.choice.alt3Bg||'',alt3Hero:x.choice.alt3Hero||'',altCam:x.choice.altCam||'',altTrans:x.choice.altTrans||'',altPose:x.choice.altPose||'',alt2Cam:x.choice.alt2Cam||'',alt2Trans:x.choice.alt2Trans||'',alt2Pose:x.choice.alt2Pose||'',alt3Cam:x.choice.alt3Cam||'',alt3Trans:x.choice.alt3Trans||'',alt3Pose:x.choice.alt3Pose||'',altDur:x.choice.altDur||0,altMusic:x.choice.altMusic||'',alt2Dur:x.choice.alt2Dur||0,alt2Music:x.choice.alt2Music||'',alt3Dur:x.choice.alt3Dur||0,alt3Music:x.choice.alt3Music||'',altCap:x.choice.altCap||'',alt2Cap:x.choice.alt2Cap||'',alt3Cap:x.choice.alt3Cap||'',altGesture:x.choice.altGesture||'',alt2Gesture:x.choice.alt2Gesture||'',alt3Gesture:x.choice.alt3Gesture||''}:null,branchAlt:!!x.branchAlt,branchDepth:x.branchDepth||0,bgEff:x.bg||'',heroEff:x.hero||'auto',camEff:x.cam||'auto',transEff:x.trans||'fade',poseEff:x.pose||'auto',gesture:x.gesture||'auto',gestureEff:x.gesture||'auto',durEff:x.dur,musicEff:x.musicEff||'',textEff:x.textEff||x.text,capEff:x.capEff||x.textEff||x.text,cap:x.cap||''}})};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:expQ.w,height:expQ.h,quality:expQ.id,bitrate:expQ.bps,audioBitrate:192000,voiceStart:lastVoiceStart73,audioState:lastAudioState74,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,heroGaze:!reduceMotion,heroSmile:!reduceMotion,heroSquash:!reduceMotion,heroContactShadow:true,heroDust:!reduceMotion,heroLean:!reduceMotion,heroFollowThrough:!reduceMotion,heroSecondary:!reduceMotion,heroEmotion:!reduceMotion,heroGesture:!reduceMotion,heroArm:!reduceMotion,heroSleeve:!reduceMotion,heroArmHide:!reduceMotion,heroPoseAnchors:true,music:{style:vertMusic.style,vol:vertMusic.vol,beatSync:vertBeatSync,bpm:beatAt(0).bpm},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur,choice:x.choiceOn?{q:x.choice.q,pick:x.choice.pick,alt2:!!x.choice.alt2,alt3:!!x.choice.alt3,altBg:x.choice.altBg||'',altHero:x.choice.altHero||'',alt2Bg:x.choice.alt2Bg||'',alt2Hero:x.choice.alt2Hero||'',alt3Bg:x.choice.alt3Bg||'',alt3Hero:x.choice.alt3Hero||'',altCam:x.choice.altCam||'',altTrans:x.choice.altTrans||'',altPose:x.choice.altPose||'',alt2Cam:x.choice.alt2Cam||'',alt2Trans:x.choice.alt2Trans||'',alt2Pose:x.choice.alt2Pose||'',alt3Cam:x.choice.alt3Cam||'',alt3Trans:x.choice.alt3Trans||'',alt3Pose:x.choice.alt3Pose||'',altDur:x.choice.altDur||0,altMusic:x.choice.altMusic||'',alt2Dur:x.choice.alt2Dur||0,alt2Music:x.choice.alt2Music||'',alt3Dur:x.choice.alt3Dur||0,alt3Music:x.choice.alt3Music||'',altCap:x.choice.altCap||'',alt2Cap:x.choice.alt2Cap||'',alt3Cap:x.choice.alt3Cap||'',altGesture:x.choice.altGesture||'',alt2Gesture:x.choice.alt2Gesture||'',alt3Gesture:x.choice.alt3Gesture||''}:null,branchAlt:!!x.branchAlt,branchDepth:x.branchDepth||0,bgEff:x.bg||'',heroEff:x.hero||'auto',camEff:x.cam||'auto',transEff:x.trans||'fade',poseEff:x.pose||'auto',gesture:x.gesture||'auto',gestureEff:x.gesture||'auto',durEff:x.dur,musicEff:x.musicEff||'',textEff:x.textEff||x.text,capEff:x.capEff||x.textEff||x.text,cap:x.cap||''}})};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+expQ.w+'×'+expQ.h+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
   rec.start(1000);
  }else{
-  try{actx=new (window.AudioContext||window.webkitAudioContext)();musicSched=playStoryMusic(actx,actx.destination,scenes,voiceBlob?.32:1,0);playSfx(actx,actx.destination,scenes);
+  try{actx=vertAudio74();musicSched=playStoryMusic(actx,actx.destination,scenes,voiceBlob?.32:1,0);playSfx(actx,actx.destination,scenes);
    if(voiceBlob)playVoiceInto(actx,actx.destination)}catch(e){}
   if(narrate&&!voiceBlob){ttsTalking=true;speakScenes(scenes)}
  }
@@ -2384,7 +2450,7 @@ function runVert(exporting,narrate){
   if(musicSched&&musicSched.nodes)musicSched.nodes.forEach(function(nd){try{nd.o.stop()}catch(e){}});
   if(rec&&rec.state!=='inactive'){try{rec.stop()}catch(e){vertUi49(false)}}
   else{vertUi49(false);out.textContent='⏹️ اتوقفت المعاينة العمودية. شغّلها أو صدّرها وقت ما تحب.'}
-  if(actx)setTimeout(function(){try{actx.close()}catch(e){}},200)};
+  /* r74: السياق يفضل مفتوحًا مستأنفًا للتشغيلة الجاية */};
  out.textContent=(exporting?'بيصدّر':'بيشغّل')+' قصة عمودية: '+scenes.length+' مشهد، '+total.toFixed(1)+' ثانية…';
  (function tick(now){if(vertRun49.cancelled)return;var t=(now-start)/1000;
   var pct49=progressPct49(t,total);
@@ -2423,7 +2489,7 @@ function runVert(exporting,narrate){
    if(rec&&rec.state!=='inactive'){setTimeout(function(){rec.stop()},250);
     setTimeout(function(){vertUi49(false)},4000)}
    else{vertUi49(false);out.textContent='خلصت المعاينة العمودية ✅ صدّرها فيديو أو عدّل السكربت.'}
-   if(actx)setTimeout(function(){actx.close().catch(function(){})},400);
+   /* r74: السياق يفضل مفتوحًا مستأنفًا للتشغيلة الجاية */
    return}
   drawVert(ec,ecv.width,ecv.height,scenes,t);
   if(exporting)c.drawImage(ecv,0,0,cv.width,cv.height);
@@ -2744,7 +2810,7 @@ function loadProject53(id){
  var voiceNote60='';
  if(p.voiceKnown60){
   if(p.voice&&restoreVoice59(p.voice))voiceNote60=' وصوتها رجع معها 🎙️';
-  else if(voiceBlob){voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;
+  else if(voiceBlob){voiceSeq74++;voicePending74=null;voiceBlob=null;voiceName='';voiceDur=0;voiceEnv=null;voiceSpec=null;voiceBuf73=null;voiceBufBlob73=null;
    encodeVoice59(null);voiceSavedAt59=Date.now();voiceIdb('del');
    try{renderBackup58()}catch(e){}
    voiceNote60=' — واتشال التعليق الصوتي الحالي لأن القصة دي اتحفظت من غير صوت، سجّل لها صوتها لو حبيت.'}}
@@ -3722,7 +3788,7 @@ window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyD
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
  getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx,r61:{artPref:artPref61,setArtPref:setArtPref61,sanitizeArtPref:sanitizeArtPref61,cacheInventory:cacheInventory61,clearArtCache:clearArtCache61,normalizeVoice:normalizeVoice61,fitDurations:fitDurations61,hooks:hooks61,fmtMB:fmtMB61},r62:{compactVoice:compactVoice62,compactBuffer:compactBuffer62,encodeMulaw:encodeMulaw62,storyVoiceMax:STORY_VOICE_MAX60},r63:{syncPauses:syncPauses63,detectPauses:detectPauses63},r64:{preflight:preflight64,fixReadingSpeed:fixReadingSpeed64,firstFrameLuminance:firstFrameLuminance64,readCps:READ_CPS64,lumMin:LUM_MIN64},r65:{analyze:analyzeVoice65,report:voiceSyncReport65,fix:fixVoiceSync65,boundTol:BOUND_TOL65},r66:{vad:vad66,detect:detectPauses63},r67:{mask:speechMask67},r70:{robustSamplePeak:robustSamplePeak70,softLimit:softLimit70},r71:{encodeOpus:encodeOpus71,oggCrc:oggCrc71},r72:{rumbleRatio:rumbleRatio72,micConstraints:function(){return JSON.parse(JSON.stringify(MIC72))},micStream:micStream72,voiceBlob:function(){return voiceBlob}},r73:{decodeVoice:decodeVoice73,voiceCached:function(){return !!(voiceBuf73&&voiceBufBlob73===voiceBlob)},lastVoiceStart:function(){return lastVoiceStart73},playVoiceInto:playVoiceInto,audioBitrate:192000},r69:{robustPeak:robustPeak69},r68:{readiness:readiness68,navChips:function(){var n=document.getElementById('mgNav68');return n?n.querySelectorAll('button').length:0}}};
+ drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx,r61:{artPref:artPref61,setArtPref:setArtPref61,sanitizeArtPref:sanitizeArtPref61,cacheInventory:cacheInventory61,clearArtCache:clearArtCache61,normalizeVoice:normalizeVoice61,fitDurations:fitDurations61,hooks:hooks61,fmtMB:fmtMB61},r62:{compactVoice:compactVoice62,compactBuffer:compactBuffer62,encodeMulaw:encodeMulaw62,storyVoiceMax:STORY_VOICE_MAX60},r63:{syncPauses:syncPauses63,detectPauses:detectPauses63},r64:{preflight:preflight64,fixReadingSpeed:fixReadingSpeed64,firstFrameLuminance:firstFrameLuminance64,readCps:READ_CPS64,lumMin:LUM_MIN64},r65:{analyze:analyzeVoice65,report:voiceSyncReport65,fix:fixVoiceSync65,boundTol:BOUND_TOL65},r66:{vad:vad66,detect:detectPauses63},r67:{mask:speechMask67},r70:{robustSamplePeak:robustSamplePeak70,softLimit:softLimit70},r71:{encodeOpus:encodeOpus71,oggCrc:oggCrc71},r72:{rumbleRatio:rumbleRatio72,micConstraints:function(){return JSON.parse(JSON.stringify(MIC72))},micStream:micStream72,voiceBlob:function(){return voiceBlob}},r73:{decodeVoice:decodeVoice73,voiceCached:function(){return !!(voiceBuf73&&voiceBufBlob73===voiceBlob)},lastVoiceStart:function(){return lastVoiceStart73},playVoiceInto:playVoiceInto,audioBitrate:192000},r74:{voiceMax:VOICE_MAX74,voiceDurMax:VOICE_DUR_MAX74,voicePending:function(){return !!voicePending74},audioState:function(){return vertActx74?vertActx74.state:lastAudioState74},audioCtx:function(){return vertActx74},ensureAudio:vertAudio74},r69:{robustPeak:robustPeak69},r68:{readiness:readiness68,navChips:function(){var n=document.getElementById('mgNav68');return n?n.querySelectorAll('button').length:0}}};
 })();
 
 /* boot banner cleanup (round2) */
