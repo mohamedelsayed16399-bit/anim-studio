@@ -151,6 +151,7 @@
    <button class="mergeBtn2" id="mgVertPlay">▶️ شغّل المعاينة العمودية</button>
    <button class="mergeBtn2" id="mgVertNarrate">🔊 معاينة بتعليق صوتي</button>
    <button class="mergeBtn2" id="mgVertExport">📤 صدّر فيديو عمودي 9:16</button>
+   <select id="mgExportQ" aria-label="جودة تصدير الفيديو العمودي" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:15px"></select>
   </div>
   <div class="mergeRow">
    <button class="mergeBtn2" id="mgVoiceRec">🎙️ سجّل تعليقك بصوتك</button>
@@ -211,7 +212,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r46';
+  var s=document.createElement('script');s.src='merge.js?v=r48';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -242,7 +243,7 @@
  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
  if(conn.type&&conn.type!=="wifi"&&conn.type!=="ethernet")return;
  var run=function(){if(!navigator.onLine){setTimeout(run,10000);return}fetch("assets/art/manifest.json").then(r=>r.ok?r.json():[]).then(async list=>{
-   if(!list.length)return;var cache=await caches.open("animstudio-unified-v49");
+   if(!list.length)return;var cache=await caches.open("animstudio-unified-v51");
    var failed=[];
    for(var pass=0;pass<2;pass++){
      var todo=pass?failed:list.map(x=>x.file);failed=[];
@@ -749,8 +750,8 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
   window.__bootMs=Math.round(performance.now());
   var warm=function(){try{
    if(!('caches' in window))return;
-   caches.open('animstudio-unified-v49').then(function(c){
-    ['merge.js?v=r46','editor.js?v=r19'].forEach(function(u){
+   caches.open('animstudio-unified-v51').then(function(c){
+    ['merge.js?v=r48','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});
   }catch(e){}};
