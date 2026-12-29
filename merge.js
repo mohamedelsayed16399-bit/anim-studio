@@ -1651,6 +1651,48 @@ function drawArm45(c,arm,ch,skin,sleeve){
  c.beginPath();c.ellipse(sh[0],sh[1],ch*.046,ch*.040,0,0,7);c.fill();c.stroke();
  c.fillStyle=skin;c.beginPath();c.arc(el[0],el[1],ch*.024,0,7);c.fill();c.stroke(); /* كوع */
  c.restore();return arm}
+/* جولة 51: إخفاء ذراع البطل الأصلية في جهة الإيماءة — قبلها كانت
+   ذراع الحركة تُرسم فوق الصورة الثابتة فتظهر ذراع ثالثة بجانبها.
+   التحليل من ألفا الصورة نفسها: في كل صف بين 42% و78% ارتفاعًا،
+   الجزء الجانبي المنفصل عن الجذع بفجوة شفافة والمحصور خارج 79%
+   (يمين) أو داخل 21% (يسار) هو ذراع أصلية فيُمسح من نسخة مخزنة؛
+   ما التصق بالجذع (عباءة/فستان/شعر) لا يُمس أبدًا، وجذع الكتف
+   المتبقي يغطيه كمّ ذراع الحركة. الجهة بلا إيماءة تبقى كما هي. */
+var _armHideCache51={};
+function armSides51(sc,idx,p,total,level){
+ var g=gestureAt44(gestureFor44(sc,idx,p,total,level),0,level,p);
+ var sides=[];g.hands.forEach(function(h){var s=h.dx<0?-1:1;if(sides.indexOf(s)<0)sides.push(s)});
+ return sides}
+function heroNoArm51(img,sides){
+ if(!img||!img.complete||!img.naturalWidth||!sides||!sides.length)return img;
+ var key=(img.currentSrc||img.src||'')+'|'+sides.slice().sort().join(',');
+ if(_armHideCache51[key])return _armHideCache51[key];
+ try{
+  var H=300,W=Math.max(24,Math.round(H*img.naturalWidth/img.naturalHeight));
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var cx2=cv.getContext('2d');cx2.drawImage(img,0,0,W,H);
+  var data=cx2.getImageData(0,0,W,H).data;
+  cx2.globalCompositeOperation='destination-out';cx2.fillStyle='#000';
+  var erased=0;
+  for(var y=Math.floor(H*.42);y<H*.78;y+=2){
+   var runs=[],s=-1;
+   for(var x=0;x<W;x++){
+    var op=data[(y*W+x)*4+3]>128;
+    if(op&&s<0)s=x;
+    if(!op&&s>=0){runs.push([s,x-1]);s=-1}}
+   if(s>=0)runs.push([s,W-1]);
+   if(runs.length<2)continue;
+   sides.forEach(function(side){
+    var r=side>0?runs[runs.length-1]:runs[0];
+    var inner=side>0?r[0]/W:r[1]/W,outer=side>0?r[1]/W:r[0]/W;
+    var gap=side>0?(r[0]-runs[runs.length-2][1])/W:(runs[1][0]-r[1])/W;
+    if(gap<.015||(r[1]-r[0])/W>.25)return;
+    if(side>0&&inner<.79)return;
+    if(side<0&&inner>.21)return;
+    cx2.fillRect(r[0]-1,y-1,(r[1]-r[0])+3,4);erased++})}
+  cv._erased51=erased;
+  _armHideCache51[key]=cv;return cv;
+ }catch(e){return img}}
 function drawGesture44(c,cx,top,cw,ch,sc,idx,p,total,t,level,hero,u,pose,heroId,heroImg){
  var kind=gestureFor44(sc,idx,p,total,level);
  var g=gestureAt44(kind,t,level,p);
@@ -1706,7 +1748,9 @@ function drawSceneFrame(c,W,H,scenes,idx,local,t){
  if(cimg&&cimg.complete&&cimg.naturalWidth){
   var ch2=H*.34*squash,cw2=(H*.34)*cimg.naturalWidth/cimg.naturalHeight/Math.sqrt(squash);
   var lvl24=voiceLevelAt(t);
-  var ang24=drawHeroAlive(c,cimg,W*.42+drift,H*.735-ch2-bob,cw2,ch2,HEROES[heroId],t,poseName,lvl24);
+  /* جولة 51: امسح الذراع الأصلية في جهة الإيماءة قبل رسم البطل */
+  var cimg51=heroNoArm51(cimg,armSides51(sc,idx,p,scenes.length,lvl24));
+  var ang24=drawHeroAlive(c,cimg51,W*.42+drift,H*.735-ch2-bob,cw2,ch2,HEROES[heroId],t,poseName,lvl24);
   /* الفم يتبع دوران الرأس حول الرقبة فلا ينفصل عن الوجه */
   var neck24=Math.min(.42,heroAnchor(HEROES[heroId],poseName).mouth[1]+.095);
   var mdx24=-(heroAnchor(HEROES[heroId],poseName).mouth[1]-neck24)*ch2*Math.sin(ang24.head);
@@ -2089,7 +2133,7 @@ function runVert(exporting,narrate){
    if(vertRun49.cancelled){chunks=[];out.textContent='⏹️ اتلغى التصدير — ما نزلش أي ملف. عدّل أو صدّر تاني وقت ما تحب.';return}
    var ext=(rec.mimeType||'').indexOf('mp4')>=0?'mp4':'webm';
    var blob=new Blob(chunks,{type:rec.mimeType});
-   lastVertExport={size:blob.size,type:rec.mimeType,width:expQ.w,height:expQ.h,quality:expQ.id,bitrate:expQ.bps,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,heroGaze:!reduceMotion,heroSmile:!reduceMotion,heroSquash:!reduceMotion,heroContactShadow:true,heroDust:!reduceMotion,heroLean:!reduceMotion,heroFollowThrough:!reduceMotion,heroSecondary:!reduceMotion,heroEmotion:!reduceMotion,heroGesture:!reduceMotion,heroArm:!reduceMotion,heroSleeve:!reduceMotion,heroPoseAnchors:true,music:{style:vertMusic.style,vol:vertMusic.vol,beatSync:vertBeatSync,bpm:beatAt(0).bpm},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur,choice:x.choiceOn?{q:x.choice.q,pick:x.choice.pick,alt2:!!x.choice.alt2,alt3:!!x.choice.alt3,altBg:x.choice.altBg||'',altHero:x.choice.altHero||'',alt2Bg:x.choice.alt2Bg||'',alt2Hero:x.choice.alt2Hero||'',alt3Bg:x.choice.alt3Bg||'',alt3Hero:x.choice.alt3Hero||'',altCam:x.choice.altCam||'',altTrans:x.choice.altTrans||'',altPose:x.choice.altPose||'',alt2Cam:x.choice.alt2Cam||'',alt2Trans:x.choice.alt2Trans||'',alt2Pose:x.choice.alt2Pose||'',alt3Cam:x.choice.alt3Cam||'',alt3Trans:x.choice.alt3Trans||'',alt3Pose:x.choice.alt3Pose||'',altDur:x.choice.altDur||0,altMusic:x.choice.altMusic||'',alt2Dur:x.choice.alt2Dur||0,alt2Music:x.choice.alt2Music||'',alt3Dur:x.choice.alt3Dur||0,alt3Music:x.choice.alt3Music||'',altCap:x.choice.altCap||'',alt2Cap:x.choice.alt2Cap||'',alt3Cap:x.choice.alt3Cap||'',altGesture:x.choice.altGesture||'',alt2Gesture:x.choice.alt2Gesture||'',alt3Gesture:x.choice.alt3Gesture||''}:null,branchAlt:!!x.branchAlt,branchDepth:x.branchDepth||0,bgEff:x.bg||'',heroEff:x.hero||'auto',camEff:x.cam||'auto',transEff:x.trans||'fade',poseEff:x.pose||'auto',gesture:x.gesture||'auto',gestureEff:x.gesture||'auto',durEff:x.dur,musicEff:x.musicEff||'',textEff:x.textEff||x.text,capEff:x.capEff||x.textEff||x.text,cap:x.cap||''}})};
+   lastVertExport={size:blob.size,type:rec.mimeType,width:expQ.w,height:expQ.h,quality:expQ.id,bitrate:expQ.bps,seconds:total,scenes:scenes.length,voice:!!voiceBlob,voiceSeconds:voiceDur,lipSync:!!(voiceBlob&&voiceEnv),hero:vertHero,viseme:voiceSpec?'audio-spectral':'caption-text',heroAlive:!reduceMotion,heroBlink:!reduceMotion,heroGaze:!reduceMotion,heroSmile:!reduceMotion,heroSquash:!reduceMotion,heroContactShadow:true,heroDust:!reduceMotion,heroLean:!reduceMotion,heroFollowThrough:!reduceMotion,heroSecondary:!reduceMotion,heroEmotion:!reduceMotion,heroGesture:!reduceMotion,heroArm:!reduceMotion,heroSleeve:!reduceMotion,heroArmHide:!reduceMotion,heroPoseAnchors:true,music:{style:vertMusic.style,vol:vertMusic.vol,beatSync:vertBeatSync,bpm:beatAt(0).bpm},caption:{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke},director:scenes.map(function(x){return{bg:x.bg,cam:x.cam,trans:x.trans,pose:x.pose,hero:x.hero||'auto',dur:x.dur,choice:x.choiceOn?{q:x.choice.q,pick:x.choice.pick,alt2:!!x.choice.alt2,alt3:!!x.choice.alt3,altBg:x.choice.altBg||'',altHero:x.choice.altHero||'',alt2Bg:x.choice.alt2Bg||'',alt2Hero:x.choice.alt2Hero||'',alt3Bg:x.choice.alt3Bg||'',alt3Hero:x.choice.alt3Hero||'',altCam:x.choice.altCam||'',altTrans:x.choice.altTrans||'',altPose:x.choice.altPose||'',alt2Cam:x.choice.alt2Cam||'',alt2Trans:x.choice.alt2Trans||'',alt2Pose:x.choice.alt2Pose||'',alt3Cam:x.choice.alt3Cam||'',alt3Trans:x.choice.alt3Trans||'',alt3Pose:x.choice.alt3Pose||'',altDur:x.choice.altDur||0,altMusic:x.choice.altMusic||'',alt2Dur:x.choice.alt2Dur||0,alt2Music:x.choice.alt2Music||'',alt3Dur:x.choice.alt3Dur||0,alt3Music:x.choice.alt3Music||'',altCap:x.choice.altCap||'',alt2Cap:x.choice.alt2Cap||'',alt3Cap:x.choice.alt3Cap||'',altGesture:x.choice.altGesture||'',alt2Gesture:x.choice.alt2Gesture||'',alt3Gesture:x.choice.alt3Gesture||''}:null,branchAlt:!!x.branchAlt,branchDepth:x.branchDepth||0,bgEff:x.bg||'',heroEff:x.hero||'auto',camEff:x.cam||'auto',transEff:x.trans||'fade',poseEff:x.pose||'auto',gesture:x.gesture||'auto',gestureEff:x.gesture||'auto',durEff:x.dur,musicEff:x.musicEff||'',textEff:x.textEff||x.text,capEff:x.capEff||x.textEff||x.text,cap:x.cap||''}})};
    dl(blob,'vertical-story-9x16.'+ext);
    out.textContent='اتصدّر فيديو عمودي 9:16 بجودة '+expQ.w+'×'+expQ.h+' ('+total.toFixed(1)+' ثانية، '+scenes.length+' مشهد'+(voiceBlob?'، بتعليقك الصوتي مدمجًا وفم البطل متزامن معه':'، بموسيقى وكابشن — سجّل تعليقًا لو عايز صوتك فيه')+') بصيغة '+ext.toUpperCase()+' ونزّل جاهزًا للنشر.';
    toast2('اتصدّر الفيديو العمودي 📱')};
@@ -2172,7 +2216,7 @@ window.__mergeUnified={version:'2.0',bgLib:BG_LIB,setSceneDir:setSceneDir,applyD
  getPoseAB:function(){return{poseA:poseA,poseB:poseB,jointChar:jointChar,expr:expr}},
  captionWordAt:captionWordAt,vertExportSize:function(){var q=exportSize48();return[q.w,q.h]},exportQualities:EXPORT_Q48.map(function(q){return q.id}),getExportQ:function(){var q=exportSize48();return{id:q.id,w:q.w,h:q.h,bps:q.bps}},setExportQ:setExportQ48,sanitizeExportQ:sanitizeExportQ48,
  getLastVertExport:function(){return lastVertExport},getVertRun:function(){return{active:vertRun49.active,exporting:vertRun49.exporting,pct:vertRun49.pct,cancelled:vertRun49.cancelled}},stopVert:stopVert49,progressPct:progressPct49,saveScript:saveScript50,restoreScript:restoreScript50,sanitizeScript:sanitizeScript50,scriptKey:SCRIPT_KEY50,setVoice:setVoice,getVoice:function(){return{name:voiceName,dur:voiceDur,has:!!voiceBlob,env:voiceEnv?voiceEnv.length:0,spec:voiceSpec?voiceSpec.length:0}},voiceLevelAt:voiceLevelAt,voiceShapeAt:voiceShapeAt,computeVoiceSpec:computeVoiceSpec,drawTalkMouth:drawTalkMouth,mouthShapeAt:mouthShapeAt,setVertHero:setVertHero,getVertHero:function(){return vertHero},heroIds:Object.keys(HEROES),speakScenes:speakScenes,
- drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
+ drawVert:drawVert,drawSceneFrame:drawSceneFrame,heroAliveAngles:heroAliveAngles,drawHeroAlive:drawHeroAlive,blinkPhase:blinkPhase,drawBlink:drawBlink,gazeAt:gazeAt,drawGaze:drawGaze,smileAt:smileAt,drawSmile:drawSmile,squashAt:squashAt,contactShadowAt:contactShadowAt,drawContactShadow:drawContactShadow,dustAt:dustAt,drawDust:drawDust,leanAt:leanAt,secondaryAt:secondaryAt,emotionAt:emotionAt,drawEmotion:drawEmotion,gestures:GESTURES.map(function(x){return x[0]}),gestureFor:gestureFor44,gestureAt:gestureAt44,drawGesture:drawGesture44,drawHand:drawHand44,armAt:armAt45,drawArm:drawArm45,sleeveColor:sleeveColor46,armSides:armSides51,heroNoArm:heroNoArm51,loadArt:loadArt47,artState:function(f){var im=vImgs[f];return im?{complete:!!im.complete,w:im.naturalWidth||0}:{absent:true,retries:_artRetry47[f]||0}},dominantColor:dominantColor46,shade:shade46,beatAt:beatAt,drawBeatRing:drawBeatRing,getBeatSync:function(){return vertBeatSync},setBeatSync:setBeatSync,heroAnchors:function(){var o={};Object.keys(HEROES).forEach(function(k){o[k]={mouth:HEROES[k].mouth,eyes:HEROES[k].eyes,poses:HEROES[k].poses}});return o},heroAnchor:heroAnchor,heroPoseAnchor:function(id,pose){return heroAnchor(HEROES[id],pose)},runVert:runVert,getSfx:function(){return vertSfx},setSfx:setSfx,playSfx:playSfx,musicStyles:MUSIC_STYLES.map(function(x){return x[0]}),getMusic:function(){return{style:vertMusic.style,vol:vertMusic.vol}},setMusic:setMusic,sanitizeMusic:sanitizeMusic,playMusic:playMusic,playStoryMusic:playStoryMusic,musicOv:MUSIC_OV.map(function(x){return x[0]}),cleanAltDur:cleanAltDur,captionStyles:CAPTION_STYLES.map(function(x){return x[0]}),getCaption:function(){return{style:vertCaption.style,size:vertCaption.size,pos:vertCaption.pos,karaoke:vertCaption.karaoke}},setCaption:setCaption,sanitizeCaption:sanitizeCaption,scriptScenes:scriptScenes,harrekKeys:harrekKeys,drawSprite:drawSprite,drawJoint:drawJoint,drawFx:drawFx};
 })();
 
 /* boot banner cleanup (round2) */
