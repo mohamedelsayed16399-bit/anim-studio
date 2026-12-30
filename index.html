@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="استوديو الرسوم">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="script" href="app.js?v=r25" fetchpriority="high">
+<link rel="preload" as="script" href="app.js?v=r105" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/kufi.woff2" fetchpriority="low">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -109,201 +109,10 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="srAnn118" class="sr94" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" class="hidden" aria-hidden="true" tabindex="-1">
-<script defer src="app.js?v=r25" onload="window.__appLoaded=true;window.__bootDone=true;var b=document.getElementById('bootR2');if(b)b.remove()" onerror="var b=document.getElementById('bootR2');if(b)b.textContent='⚠️ تعذر تحميل الاستوديو — حدّث الصفحة'"></script>
+<script defer src="app.js?v=r105" onload="window.__appLoaded=true;window.__bootDone=true;var b=document.getElementById('bootR2');if(b)b.remove()" onerror="var b=document.getElementById('bootR2');if(b)b.textContent='⚠️ تعذر تحميل الاستوديو — حدّث الصفحة'"></script>
 <!-- ===== وحدة الدمج: حرّك × استوديو الرسوم — تطبيق واحد بقدرات كاملة ===== -->
 <style>#mergeBtn{background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer;min-height:44px}#apkBtnMerge{position:fixed;inset-inline-start:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#db2777,#7c3aed);color:#fff;border:2px solid #f9a8d4;border-radius:999px;padding:12px 20px;font-weight:900;font-size:15.5px;box-shadow:0 6px 22px #db277766;cursor:pointer;min-height:52px}.mergeBtn2:focus-visible,.mergeClose:focus-visible,#apkBtnMerge:focus-visible,#mergeBtn:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}#mgVert{max-width:300px;aspect-ratio:9/16}#mergeRoot{position:fixed;inset:0;z-index:90;background:#080a18b8;display:none;overflow-y:auto;padding:14px}#mergeRoot.open{display:block}.mergeCard{max-width:880px;margin:0 auto;background:#12162e;color:#eef2ff;border:1px solid #2b3263;border-radius:20px;padding:18px}.mergeCard h2{margin:4px 0 6px;font-size:24px;background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}.mergeCard h3{margin:20px 0 8px;font-size:18px;color:#c4b5fd}.mergeCard p{line-height:1.8;color:#cbd5f5}.mergeRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mergeBtn2{background:#232a52;color:#fff;border:1px solid #3b4480;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer;min-height:44px}.mergeBtn2.on{background:linear-gradient(90deg,#db2777,#7c3aed)}.mergeBtn2:active{transform:scale(.98)}.mergeCard textarea,.mergeCard input[type=text]{width:100%;box-sizing:border-box;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:12px;font-size:15px;line-height:1.8}.mergeCard canvas{width:100%;max-width:420px;display:block;margin:8px auto;background:#0b0f24;border-radius:16px;border:1px solid #2b3263;touch-action:none}.mergeOut{background:#0b0f24;border:1px solid #2b3263;border-radius:12px;padding:12px;white-space:pre-wrap;line-height:1.9;font-size:14px;max-height:260px;overflow:auto}.mergeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mergeSl{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}.mergeSl input{width:100%}.mergeClose{float:inline-end;background:#3b1226;color:#fecdd3;border:1px solid #7f1d3d;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}.mergeBadge{display:inline-block;background:#1e2a4a;border:1px solid #33507e;color:#bae6fd;border-radius:999px;padding:3px 10px;margin:2px;font-size:13px}</style>
-<div id="mergeRoot" role="dialog" aria-label="مركز الدمج">
- <div class="mergeCard">
-  <button class="mergeClose" id="mergeClose">✕ إغلاق</button>
-  <h2>🔀 استوديو الأنيميشن الموحد</h2>
-  <p>ده التطبيق الواحد بعد دمج <b>«حرّك»</b> و<b>«استوديو الرسوم»</b>: مكتبة الشخصيات والخلفيات والعناصر والقوالب والمشاهد والقصة والصوت، مع كي-فريم لكل خاصية وتسجيل مفاتيح تلقائي وخط زمني وتصدير MP4 حقيقي، وطبقات وفرش ورسم، وشخصيات مفصلية وتعابير وشفاه، وكاميرا وإضاءة وجسيمات، وكابشن وتعليق صوتي، وحفظ واستيراد وتصدير، وقوالب عمودية 9:16، ومعاينة فورية وأوفلاين.</p>
-  <p id="mgFinalNote" style="background:#0b2e1f;border:1px solid #16a34a;border-radius:12px;padding:10px 12px"><b>🏁 الخطوة الأخيرة هنا واحدة:</b> للقصة العمودية دوس «📤 صدّر فيديو عمودي 9:16» وخلاص. مركز الدمج نفسه أداة إضافية اختيارية — فيديو المشروع العادي خطوته الأخيرة هي «📤 تصدير» في المحرر، ومش لازم تعدي على الدمج ولا محرر المسارات.</p>
-  <div>
-   <span class="mergeBadge">🎭 36 شخصية</span><span class="mergeBadge">🖼️ 41 خلفية</span><span class="mergeBadge">🧸 عناصر</span><span class="mergeBadge">🎞️ 43 قالبًا</span><span class="mergeBadge">◆ كي-فريم تلقائي</span><span class="mergeBadge">📤 MP4 حقيقي</span><span class="mergeBadge">🎵 موسيقى شعبية مولّدة</span><span class="mergeBadge">💬 كابشن VAD</span><span class="mergeBadge">📦 تصدير جماعي</span><span class="mergeBadge">💾 حفظ شكل</span>
-  </div>
-
-  <h3>١) ترحيل مشاريع «حرّك» وحفظه</h3>
-  <p>بيقرأ حفظ «حرّك» من نفس المتصفح (مشاريع ولوكات وصور وأصوات) ويرحّله هنا من غير ما يمسح الأصل.</p>
-  <div class="mergeRow">
-   <button class="mergeBtn2" id="mgScan">🔍 افحص حفظ حرّك</button>
-   <button class="mergeBtn2" id="mgImport">📥 رحّل مشاريع حرّك</button>
-   <button class="mergeBtn2" id="mgBackup">💾 نسخة احتياطية من حفظ التطبيقين</button>
-  </div>
-  <div class="mergeOut" id="mgScanOut">لسه ما فحصناش.</div>
-
-  <h3>٢) سكربت ← مشاهد موقوتة + كابشن</h3>
-  <textarea id="mgScript" rows="5">في حارة مصرية قديمة، كان يا ما كان ولد اسمه سليم بيحب الرسم.
-في يوم لقى صندوق خشب صغير تحت السلم.
-فتح الصندوق ولقى جواه مفتاح دهبي بيلمع.
-جري على جدته وحكى لها، فابتسمت وقالت: ده مفتاح باب الحكايات.
-ومن يومها، كل ليلة سليم يفتح الباب ويسمع حكاية جديدة.</textarea>
-  <div class="mergeRow">
-   <button class="mergeBtn2" id="mgScenes">🎬 حوّل لمشاهد موقوتة</button>
-   <button class="mergeBtn2" id="mgSrt">💬 نزّل كابشن SRT</button>
-   <button class="mergeBtn2" id="mgVtt85">💬 نزّل كابشن WebVTT</button>
-   <button class="mergeBtn2" id="mgAss86">🎤 نزّل كابشن ASS كاريوكي</button>
-   <button class="mergeBtn2" id="mgCapImport87" aria-label="استيراد ملف كابشن SRT أو WebVTT أو ASS وتوزيعه على المشاهد">📥 استورد كابشن SRT/VTT/ASS</button>
-   <button class="mergeBtn2" id="mgCapUndo87" disabled aria-label="التراجع عن استيراد الكابشن وإرجاع كابشن المشاهد القديم">↩️ رجّع قبل الاستيراد</button>
-   <input type="file" id="mgCapFile87" accept=".srt,.vtt,.ass,text/plain" hidden aria-label="اختيار ملف الكابشن">
-   <button class="mergeBtn2" data-capshift88="-0.5" aria-label="تقديم كل الكابشن نصف ثانية لمزامنته مع الصوت">⏪ كابشن −0.5ث</button>
-   <button class="mergeBtn2" data-capshift88="-0.1" aria-label="تقديم كل الكابشن عُشر ثانية">⏪ −0.1ث</button>
-   <button class="mergeBtn2" data-capshift88="0.1" aria-label="تأخير كل الكابشن عُشر ثانية لمزامنته مع الصوت">+0.1ث ⏩</button>
-   <button class="mergeBtn2" data-capshift88="0.5" aria-label="تأخير كل الكابشن نصف ثانية">+0.5ث ⏩</button>
-   <button class="mergeBtn2" id="mgCapShiftUndo88" disabled aria-label="التراجع عن إزاحة توقيت الكابشن">↩️ رجّع توقيت الكابشن</button>
-   <button class="mergeBtn2" data-caprate89="-0.01" aria-label="ضغط توقيت كل الكابشن واحد بالمئة لتصحيح انحراف يتراكم مع الوقت">🎚️ كابشن −1%</button>
-   <button class="mergeBtn2" data-caprate89="0.01" aria-label="تمديد توقيت كل الكابشن واحد بالمئة لتصحيح انحراف يتراكم مع الوقت">🎚️ كابشن +1%</button>
-   <button class="mergeBtn2" id="mgCapFit89" aria-label="مطابقة معدل توقيت الكابشن على مدة التعليق الصوتي">🎯 طابِق الكابشن على مدة الصوت</button>
-   <button class="mergeBtn2" id="mgCapRateUndo89" disabled aria-label="التراجع عن تعديل معدل توقيت الكابشن">↩️ رجّع معدل الكابشن</button>
-   <button class="mergeBtn2" id="mgCapAudit90" aria-label="فحص سرعة قراءة الكابشن حرفا في الثانية وتسمية أسرع مقطع">📖 افحص قراءة الكابشن</button>
-   <button class="mergeBtn2" id="mgCapReadFix90" aria-label="تمديد مدة المشاهد التي كابشنها أسرع من حد القراءة المريحة">📖 أصلح سرعة القراءة</button>
-   <button class="mergeBtn2" id="mgCapReadUndo90" disabled aria-label="التراجع عن تمديد مدد المشاهد لإصلاح قراءة الكابشن">↩️ رجّع مدد القراءة</button>
-   <button class="mergeBtn2" id="mgStoryTpl">📱 قالب قصة عمودية 9:16</button>
-  </div>
-  <div class="mergeOut" id="mgScenesOut">اكتب سكربت واضغط التحويل.</div>
-  <h3>٢ب) خط إنتاج قصة عمودية 9:16 — معاينة وتصدير فيديو</h3>
-  <p>من نفس السكربت: مشاهد موقوتة بخلفيات مرسومة وبطل تختاره من ٨ شخصيات مرسومة يتكلم بفم يتشكل حسب حروف الكلام وكابشن داخل مناطق أمان تيك توك وموسيقى مولّدة، ثم تصدير فيديو عمودي جاهز للنشر.</p>
-  <div class="mergeRow" id="mgHeroes" role="group" aria-label="بطل القصة العمودية"></div>
-  <canvas id="mgVert" width="540" height="960" role="img" aria-label="معاينة قصة عمودية تسعة على ستة عشر"></canvas>
-  <div class="mergeRow">
-   <button class="mergeBtn2" id="mgVertPlay">▶️ شغّل المعاينة العمودية</button>
-   <button class="mergeBtn2" id="mgVertNarrate">🔊 معاينة بتعليق صوتي</button>
-   <button class="mergeBtn2" id="mgVertExport">📤 صدّر فيديو عمودي 9:16</button>
-   <select id="mgExportQ" aria-label="جودة تصدير الفيديو العمودي" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:15px"></select>
-   <button class="mergeBtn2 hidden" id="mgVertStop" type="button" aria-label="إيقاف المعاينة أو التصدير العمودي" style="min-height:48px;background:#3b1226;color:#fecdd3;border-color:#7f1d3d">⏹️ إيقاف</button>
-  </div>
-  <div class="mergeRow">
-   <button class="mergeBtn2" id="mgVoiceRec">🎙️ سجّل تعليقك بصوتك</button>
-   <button class="mergeBtn2" id="mgVoicePause" disabled aria-label="إيقاف مؤقت أو استئناف تسجيل التعليق">⏸️ إيقاف مؤقت</button>
-   <button class="mergeBtn2" id="mgVoiceUp">📁 ارفع ملف تعليق</button>
-   <button class="mergeBtn2" id="mgVoiceClear">🗑️ امسح التعليق</button>
-  </div>
-  <div class="mergeRow" role="group" aria-label="قص بداية ونهاية التعليق الصوتي">
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">✂️ اقص من الأول
-    <input id="mgTrimStart77" type="number" min="0" step="0.1" value="0" inputmode="decimal" aria-label="ثواني القص من بداية التعليق" style="width:72px;min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px"> ث</label>
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">ومن الآخر
-    <input id="mgTrimEnd77" type="number" min="0" step="0.1" value="0" inputmode="decimal" aria-label="ثواني القص من نهاية التعليق" style="width:72px;min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px"> ث</label>
-   <button class="mergeBtn2" id="mgVoiceTrim77">✂️ قصّ التعليق</button>
-   <button class="mergeBtn2" id="mgVoiceTrimUndo77" disabled>↩️ رجّع قبل القص</button>
-  </div>
-  <div class="mergeRow" role="group" aria-label="سرعة التعليق الصوتي بدون تغيير نبرة الصوت">
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">⏩ سرعة التعليق
-    <select id="mgVoiceSpeed78" aria-label="سرعة التعليق الصوتي" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
-     <option value="0.75">أبطأ ×0.75</option>
-     <option value="0.85">أبطأ شوية ×0.85</option>
-     <option value="0.9">×0.9</option>
-     <option value="1.1">×1.1</option>
-     <option value="1.15" selected>أسرع شوية ×1.15</option>
-     <option value="1.25">أسرع ×1.25</option>
-     <option value="1.5">أسرع بكتير ×1.5</option>
-    </select></label>
-   <button class="mergeBtn2" id="mgVoiceSpeedApply78">⏩ طبّق السرعة</button>
-   <button class="mergeBtn2" id="mgVoiceSpeedUndo78" disabled>↩️ رجّع قبل السرعة</button>
-  </div>
-  <div class="mergeRow" role="group" aria-label="تغيير طبقة صوت التعليق لعمل أصوات شخصيات بدون تغيير المدة">
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">🎭 طبقة الصوت
-    <select id="mgVoicePitch79" aria-label="طبقة صوت التعليق" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
-     <option value="-6">غليظ جدًا — وحش 🐲</option>
-     <option value="-4">غليظ — راوي عميق</option>
-     <option value="-2">أغلظ شوية</option>
-     <option value="2">أرفع شوية</option>
-     <option value="4" selected>رفيع — طفل 🧒</option>
-     <option value="6">رفيع جدًا — سنجاب 🐿️</option>
-    </select></label>
-   <button class="mergeBtn2" id="mgVoicePitchApply79">🎭 طبّق الطبقة</button>
-   <button class="mergeBtn2" id="mgVoicePitchUndo79" disabled>↩️ رجّع صوتي الأصلي</button>
-  </div>
-  <div class="mergeRow" role="group" aria-label="تنضيف صوت التعليق من ضوضاء الخلفية وتوحيد مستوى الصوت">
-   <button class="mergeBtn2" id="mgVoiceClean80">✨ نضّف صوتي</button>
-   <button class="mergeBtn2" id="mgVoiceCleanUndo80" disabled>↩️ رجّع قبل التنضيف</button>
-   <span style="align-self:center;color:#cbd5f5;font-size:13px">يشيل وشّ الخلفية والهمهمة ويرفع صوتك لمستوى واضح من غير ما يغيّر المدة</span>
-  </div>
-  <div class="mergeRow" role="group" aria-label="صدى مكان للتعليق الصوتي: غرفة أو قاعة أو كهف">
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">🏛️ صدى المكان
-    <select id="mgVoiceEcho81" aria-label="صدى مكان التعليق" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
-     <option value="room">غرفة صغيرة</option>
-     <option value="hall" selected>قاعة كبيرة</option>
-     <option value="cave">كهف 🦇</option>
-    </select></label>
-   <button class="mergeBtn2" id="mgVoiceEchoApply81">🏛️ طبّق الصدى</button>
-   <button class="mergeBtn2" id="mgVoiceEchoUndo81" disabled>↩️ رجّع قبل الصدى</button>
-   <span style="align-self:center;color:#cbd5f5;font-size:13px">صوتك يفضل واضح والصدى وراه، والمدة ثابتة</span>
-  </div>
-  <div class="mergeRow" role="group" aria-label="تأثير صوت شخصية للتعليق: هاتف أو راديو قديم أو روبوت">
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">📞 صوت الشخصية
-    <select id="mgVoiceFx82" aria-label="تأثير صوت الشخصية" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
-     <option value="phone" selected>هاتف 📞</option>
-     <option value="radio">راديو قديم 📻</option>
-     <option value="robot">روبوت 🤖</option>
-    </select></label>
-   <button class="mergeBtn2" id="mgVoiceFxApply82">📞 طبّق التأثير</button>
-   <button class="mergeBtn2" id="mgVoiceFxUndo82" disabled>↩️ رجّع قبل التأثير</button>
-   <span style="align-self:center;color:#cbd5f5;font-size:13px">للمكالمة أو الروبوت في المشهد، والمدة ثابتة</span>
-  </div>
-  <div class="mergeRow" role="group" aria-label="تلاشي بداية ونهاية التعليق الصوتي لمنع الطقطقة">
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">🌅 تلاشي الصوت
-    <select id="mgVoiceFade83" aria-label="قوة تلاشي التعليق" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
-     <option value="soft" selected>ناعم (دخول ٠٫٣ث وخروج ٠٫٥ث)</option>
-     <option value="long">سينمائي (دخول ٠٫٨ث وخروج ١٫٢ث)</option>
-     <option value="out">خروج بس (نهاية ناعمة)</option>
-    </select></label>
-   <button class="mergeBtn2" id="mgVoiceFadeApply83">🌅 طبّق التلاشي</button>
-   <button class="mergeBtn2" id="mgVoiceFadeUndo83" disabled>↩️ رجّع قبل التلاشي</button>
-   <span style="align-self:center;color:#cbd5f5;font-size:13px">يمنع طقطقة البداية والقطع المفاجئ، والمدة ثابتة</span>
-   <input type="file" id="mgVoiceFile" accept="audio/*" class="hidden" aria-hidden="true" tabindex="-1">
-  </div>
-  <div class="mergeRow" role="group" aria-label="تقصير الوقفات الطويلة داخل التعليق الصوتي">
-   <label style="display:flex;align-items:center;gap:6px;min-height:48px">⏩ وقفات أقصر
-    <select id="mgVoicePause84" aria-label="قوة تقصير الوقفات" style="min-height:48px;background:#0b0f24;color:#fff;border:1px solid #333c73;border-radius:12px;padding:10px;font-size:16px">
-     <option value="natural" selected>طبيعي (وقفة أقصاها ٠٫٤٥ث)</option>
-     <option value="tight">مشدود (وقفة أقصاها ٠٫٣ث)</option>
-     <option value="snappy">سريع (وقفة أقصاها ٠٫١٨ث)</option>
-    </select></label>
-   <button class="mergeBtn2" id="mgVoicePauseApply84">⏩ قصّر الوقفات</button>
-   <button class="mergeBtn2" id="mgVoicePauseUndo84" disabled>↩️ رجّع قبل التقصير</button>
-   <span style="align-self:center;color:#cbd5f5;font-size:13px">يشيل السكوت الطويل بين الجمل من غير ما يلمس كلامك</span>
-  </div>
-  <div class="mergeOut" id="mgVertOut">جاهز: شغّل المعاينة أو صدّر الفيديو مباشرة بجودة 720×1280 مع كابشن يتتبع الكلمة الحالية. سجّل تعليقك أو ارفعه وهيتمزج داخل الفيديو المصدَّر والموسيقى هتوطى تحته.</div>
-
-  <h3>٣) شخصية سبرايت 8 اتجاهات + مشي على مسار</h3>
-  <canvas id="mgSprite" width="420" height="420" role="img" aria-label="لوحة شخصية السبرايت — انقر لرسم نقاط مسار المشي"></canvas>
-  <div class="mergeRow" id="mgDirs"></div>
-  <div class="mergeRow">
-   <button class="mergeBtn2" id="mgWalk">🚶 امشِ على المسار</button>
-   <button class="mergeBtn2" id="mgSheet">🖼️ نزّل ورقة سبرايت PNG</button>
-   <button class="mergeBtn2" id="mgSpriteAdd">➕ أضف الشخصية للمشهد</button>
-   <select id="mgChar" class="mergeBtn2" aria-label="الشخصية">
-    <option value="0">ولد</option><option value="1">بنت</option><option value="2">طفل</option>
-    <option value="3">راجل</option><option value="4">عجوز</option><option value="5">ست</option>
-   </select>
-  </div>
-  <p>انقر على اللوحة لرسم نقاط مسار، والشخصية هتمشي عليها باتجاه تلقائي من الاتجاهات الثمانية.</p>
-
-  <h3>٤) شخصية مفصلية: كوع وركبة وبوزات وحركة بين بوزين</h3>
-  <canvas id="mgJoint" width="420" height="420" role="img" aria-label="لوحة الشخصية المفصلية — عدّل البوز بالمنزلقات"></canvas>
-  <div class="mergeRow" id="mgPoses"></div>
-  <div id="mgSliders"></div>
-  <div class="mergeRow">
-   <button class="mergeBtn2" id="mgTalk">🗣️ جرّب حركة الشفاه</button>
-   <button class="mergeBtn2" id="mgPoseA">◆ احفظ بوز «أ»</button>
-   <button class="mergeBtn2" id="mgPoseB">◆ احفظ بوز «ب»</button>
-   <button class="mergeBtn2" id="mgPosePlay">▶️ حرّك بين البوزين</button>
-   <button class="mergeBtn2" id="mgPoseVid">🎞️ نزّل الحركة فيديو</button>
-   <button class="mergeBtn2" id="mgJointPng">🖼️ نزّل البوز PNG</button>
-   <button class="mergeBtn2" id="mgJointAdd">➕ أضف البوز للمشهد</button>
-  </div>
-  <div class="mergeOut" id="mgPoseOut">المفاصل بقطعتين: كوع وركبة ويد وحذاء. اختار الشخصية، اعمل بوز واحفظه «أ» وبوز تاني «ب» وحرّك بينهم — البوزات بتتحفظ على جهازك وترجع بعد إعادة الفتح.</div>
-
-  <h3>٥) جسيمات وإضاءة وكاميرا</h3>
-  <canvas id="mgFx" width="420" height="560" role="img" aria-label="لوحة المؤثرات والإضاءة والجسيمات"></canvas>
-  <div class="mergeRow" id="mgFxBtns"></div>
-  <div class="mergeRow">
-   <button class="mergeBtn2" id="mgFxPng">🖼️ نزّل لقطة المؤثرات PNG</button>
-   <button class="mergeBtn2" id="mgFxAdd">➕ أضف لقطة المؤثرات للمشهد</button>
-   <button class="mergeBtn2" id="mgFxVid">🎥 سجّل المؤثرات فيديو</button>
-  </div>
-  <div class="mergeOut" id="mgFxOut">اختار جوًّا: مطر، ثلج، نار، نجوم، فقاعات، غروب، ليل، سينمائي.</div>
- </div>
-</div>
+<!-- r105: واجهة مركز الدمج تُحقن من merge.js عند أول فتح فقط، فلا تثقل أول شاشة -->
 <button id="apkBtnMerge" type="button" aria-label="ثبّت التطبيق على موبايلك APK (اختياري)">📲 ثبّت APK (اختياري)</button>
 <script>
 /* APK button + merge center lazy-load (round3): merge.js (20KB + fx loop)
@@ -313,9 +122,9 @@
  var apk=document.getElementById('apkBtnMerge');
  if(inApp){apk.style.display='none'}else{apk.onclick=function(){location.href='apk/anim-studio.apk'}}
  var loaded=false,loading=false;
- function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
+ function openMerge(){var r=document.getElementById('mergeRoot');if(r)r.classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r104';
+  var s=document.createElement('script');s.src='merge.js?v=r105';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -323,7 +132,7 @@
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  var edLoaded=false,edLoading=false;
  function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
-  var s=document.createElement('script');s.src='editor.js?v=r19';
+  var s=document.createElement('script');s.src='editor.js?v=r105';
   s.onload=function(){edLoaded=true;edLoading=false;window.__proEditor.open()};
   s.onerror=function(){edLoading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل محرر المسارات — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -332,7 +141,7 @@
   b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';
   b.onclick=loadEditor;host.appendChild(b)}
  addEdBtn(document.getElementById('topbar'));addEdBtn(document.getElementById('projects'));
- document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('mergeRoot').classList.remove('open')});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var r=document.getElementById('mergeRoot');if(r)r.classList.remove('open')}});
 }catch(e){}})();
 </script>
 
@@ -862,7 +671,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
    var conn=navigator.connection||{};
    if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r104','editor.js?v=r19'].forEach(function(u){
+    ['merge.js?v=r105','editor.js?v=r105'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
@@ -902,7 +711,22 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
   if(pending)return;pending=true;
   requestAnimationFrame(function(){pending=false;cleanNames();});
  }
- new MutationObserver(refresh42).observe(document.body,{childList:true,subtree:true});
+ /* r105: لا مسح كامل عند كل تغيير DOM — فقط عند إضافة عقدة قد تحمل
+    قالبًا/تنسيقًا/زر تصدير، فتخف الحلقة على الموبايلات الضعيفة. */
+ new MutationObserver(function(muts){
+  for(var i=0;i<muts.length;i++){
+   var added=muts[i].addedNodes;
+   for(var j=0;j<added.length;j++){
+    var n=added[j];
+    if(n.nodeType!==1)continue;
+    if(n.id==='doExport'||n.id==='elPresetSave'||
+       (n.hasAttribute&&(n.hasAttribute('data-elpreset')||n.hasAttribute('data-styleapply')))||
+       (n.querySelector&&n.querySelector('[data-elpreset],[data-styleapply],#doExport,#elPresetSave'))){
+     refresh42();return;
+    }
+   }
+  }
+ }).observe(document.body,{childList:true,subtree:true});
  refresh42();
  window.__fix42=true;
 }catch(e){}})();
