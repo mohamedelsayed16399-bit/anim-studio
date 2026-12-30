@@ -145,6 +145,11 @@
    <button class="mergeBtn2" id="mgCapImport87" aria-label="استيراد ملف كابشن SRT أو WebVTT أو ASS وتوزيعه على المشاهد">📥 استورد كابشن SRT/VTT/ASS</button>
    <button class="mergeBtn2" id="mgCapUndo87" disabled aria-label="التراجع عن استيراد الكابشن وإرجاع كابشن المشاهد القديم">↩️ رجّع قبل الاستيراد</button>
    <input type="file" id="mgCapFile87" accept=".srt,.vtt,.ass,text/plain" hidden aria-label="اختيار ملف الكابشن">
+   <button class="mergeBtn2" data-capshift88="-0.5" aria-label="تقديم كل الكابشن نصف ثانية لمزامنته مع الصوت">⏪ كابشن −0.5ث</button>
+   <button class="mergeBtn2" data-capshift88="-0.1" aria-label="تقديم كل الكابشن عُشر ثانية">⏪ −0.1ث</button>
+   <button class="mergeBtn2" data-capshift88="0.1" aria-label="تأخير كل الكابشن عُشر ثانية لمزامنته مع الصوت">+0.1ث ⏩</button>
+   <button class="mergeBtn2" data-capshift88="0.5" aria-label="تأخير كل الكابشن نصف ثانية">+0.5ث ⏩</button>
+   <button class="mergeBtn2" id="mgCapShiftUndo88" disabled aria-label="التراجع عن إزاحة توقيت الكابشن">↩️ رجّع توقيت الكابشن</button>
    <button class="mergeBtn2" id="mgStoryTpl">📱 قالب قصة عمودية 9:16</button>
   </div>
   <div class="mergeOut" id="mgScenesOut">اكتب سكربت واضغط التحويل.</div>
@@ -303,7 +308,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r87';
+  var s=document.createElement('script');s.src='merge.js?v=r88';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -850,7 +855,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
    var conn=navigator.connection||{};
    if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r87','editor.js?v=r19'].forEach(function(u){
+    ['merge.js?v=r88','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
