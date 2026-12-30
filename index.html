@@ -124,11 +124,19 @@
  var loaded=false,loading=false;
  function openMerge(){var r=document.getElementById('mergeRoot');if(r)r.classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r113';
+  var s=document.createElement('script');s.src='merge.js?v=r114';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
- function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج (اختياري)';b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';b.onclick=loadMerge;host.appendChild(b)}
+ /* r114: تنزيل عند نية الاستخدام فقط (مرور/تركيز/لمس أول) — لا
+    تدفئة عمياء تسرق الشبكة البطيئة، وفتح أسرع عند الضغط الفعلي. */
+ var prefetched114={};
+ function prefetch114(u){if(prefetched114[u])return;prefetched114[u]=1;try{
+  var l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=u;
+  document.head.appendChild(l)}catch(e){}}
+ function intent114(b,u){['pointerenter','focus','touchstart'].forEach(function(ev){
+  b.addEventListener(ev,function(){prefetch114(u)},{once:true,passive:true})})}
+ function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج (اختياري)';b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';b.onclick=loadMerge;intent114(b,'merge.js?v=r114');host.appendChild(b)}
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  var edLoaded=false,edLoading=false;
  function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
@@ -139,7 +147,7 @@
  function addEdBtn(host){if(!host||host.querySelector('#proBtn'))return;var b=document.createElement('button');
   b.id='proBtn';b.type='button';b.textContent='🎬 محرر المسارات (اختياري)';
   b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';
-  b.onclick=loadEditor;host.appendChild(b)}
+  b.onclick=loadEditor;intent114(b,'editor.js?v=r105');host.appendChild(b)}
  addEdBtn(document.getElementById('topbar'));addEdBtn(document.getElementById('projects'));
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var r=document.getElementById('mergeRoot');if(r)r.classList.remove('open')}});
 }catch(e){}})();
@@ -669,14 +677,18 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
   var warm=function(){try{
    if(!('caches' in window))return;
    var conn=navigator.connection||{};
-   if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
+   /* r114: التدفئة (merge+editor ~585KB) على الروابط السريعة فقط —
+      على 3G/بطيء كانت تنافس أول استخدام وتأكل الباقة بلا طلب؛
+      الفتح الفعلي يجلب ويُكاش، ونية الاستخدام تُنزّل مسبقًا. */
+   var fast114=!conn.effectiveType||conn.effectiveType==='4g'||conn.type==='wifi'||conn.type==='ethernet';
+   if(conn.saveData||!fast114){window.__warmSkipped114=conn.saveData?'saveData':(conn.effectiveType||conn.type||'slow');return}
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r113','editor.js?v=r105'].forEach(function(u){
+    ['merge.js?v=r114','editor.js?v=r105'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
-  if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:8000});
-  else setTimeout(warm,4000);
+  if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:20000});
+  else setTimeout(warm,12000);
  }},120);
  setTimeout(function(){clearInterval(iv)},60000);
 })();
