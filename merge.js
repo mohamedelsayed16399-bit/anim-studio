@@ -7190,3 +7190,120 @@ function buildPack124(title,sceneIdx){
 
 /* boot banner cleanup (round2) */
 try{var __b=document.getElementById('bootR2');if(__b)__b.remove();window.__bootDone=true;}catch(e){}
+
+/* ===== جولة 134: معاينة المناطق الآمنة للمنصات العمودية =====
+   الفيديو العمودي يُنشر على منصات تضع واجهتها فوقه: شريط علوي
+   وأزرار جانبية ووصف سفلي قد تحجب وجه البطل أو الكابشن أو الهوك.
+   هذا القسم يرسم إطار المشهد بنفس رسم التصدير (drawSceneFrame)
+   ويعلّم مناطق واجهة كل منصة (تقديرات أصلية تقريبية) والمستطيل
+   الآمن المشترك، ويحسب نسبة الحجب فعليًا بشبكة عيّنات، فيراجع
+   المخرج التكوين قبل التصدير لا بعده. النصوص مطهّرة بـclean114
+   والرسم على كانفس لا innerHTML، ولا مفاتيح حفظ جديدة. */
+(function(){try{
+ var U=window.__mergeUnified;if(!U||!U.drawSceneFrame)return;
+ var card=document.querySelector('.mergeCard');if(!card)return;
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(txt!=null)e.textContent=txt;return e}
+ /* مناطق واجهة تقريبية ككسور من الإطار [x,y,w,h] لكل منصة */
+ var ZONES134={
+  tiktok:{name:'تيك توك',zones:[[0,0,1,0.09,'شريط علوي'],[0.84,0.42,0.16,0.40,'أزرار جانبية'],[0,0.80,1,0.20,'وصف وكابشن المنصة']]},
+  reels:{name:'ريلز إنستجرام',zones:[[0,0,1,0.08,'شريط علوي'],[0.85,0.45,0.15,0.40,'أزرار جانبية'],[0,0.78,1,0.22,'وصف وكابشن المنصة']]},
+  shorts:{name:'يوتيوب شورتس',zones:[[0,0,1,0.07,'شريط علوي'],[0.85,0.48,0.15,0.38,'أزرار جانبية'],[0,0.82,1,0.18,'عنوان ووصف']]}
+ };
+ var SAFE134=[0.04,0.10,0.78,0.66]; /* مستطيل آمن مشترك تقريبي */
+ function coverage134(key){
+  var zs=ZONES134[key].zones,hit=0,tot=0;
+  for(var gy=0;gy<96;gy++)for(var gx=0;gx<54;gx++){
+   var x=(gx+0.5)/54,y=(gy+0.5)/96;tot++;
+   for(var i=0;i<zs.length;i++){var z=zs[i];
+    if(x>=z[0]&&x<z[0]+z[2]&&y>=z[1]&&y<z[1]+z[3]){hit++;break}}}
+  return Math.round(hit/tot*1000)/10}
+ function clean134(v,max){
+  return (U.r114&&U.r114.clean)?U.r114.clean(v,max):
+   String(v==null?'':v).replace(/<[^>]*>/g,' ').slice(0,max||90)}
+ var h=el('h3',null,'١٢) المناطق الآمنة — شوف واجهة المنصة هتحجب إيه قبل التصدير');
+ card.appendChild(h);
+ card.appendChild(el('p',null,'كل منصة عمودية بتحط شريطًا علويًا وأزرارًا جانبية ووصفًا سفليًا فوق الفيديو. اختر المنصة والمشهد وشوف المناطق المحجوبة بالأحمر والمستطيل الآمن بالأخضر، عشان وجه البطل والكابشن والهوك يفضلوا باينين بعد النشر. المناطق تقديرية وتختلف قليلًا بين إصدارات التطبيقات.'));
+ var row=el('div','mergeRow');
+ var selP=el('select','mergeBtn2');selP.id='mgSafePlat134';
+ selP.setAttribute('aria-label','المنصة');
+ Object.keys(ZONES134).forEach(function(k){
+  var o=el('option',null,ZONES134[k].name);o.value=k;selP.appendChild(o)});
+ var selS=el('select','mergeBtn2');selS.id='mgSafeScene134';
+ selS.setAttribute('aria-label','المشهد');
+ var bShow=el('button','mergeBtn2','🛡️ اعرض المناطق الآمنة');bShow.id='mgSafe134';
+ var bDl=el('button','mergeBtn2','⬇️ نزّل الدليل PNG');bDl.id='mgSafeDl134';
+ [selP,selS,bShow,bDl].forEach(function(b){
+  b.style.minHeight='48px';row.appendChild(b)});
+ card.appendChild(row);
+ var out=el('div','mergeOut','حوّل سكربتك لمشاهد الأول، وبعدين دوس «اعرض المناطق الآمنة».');
+ out.id='mgSafeOut134';out.setAttribute('role','status');
+ out.setAttribute('aria-live','polite');card.appendChild(out);
+ var holder=el('div',null);holder.id='mgSafeHolder134';card.appendChild(holder);
+ var lastCv=null;
+ function fillScenes(){
+  var scenes=U.getScenes()||[],cur=selS.value;
+  selS.textContent='';
+  scenes.forEach(function(sc,i){
+   var o=el('option',null,'مشهد '+(i+1));o.value=String(i);selS.appendChild(o)});
+  if(cur&&+cur<scenes.length)selS.value=cur;
+  return scenes}
+ function render134(download){
+  var scenes=fillScenes();
+  if(!scenes.length){out.textContent='⚠️ لا مشاهد بعد — حوّل السكربت لمشاهد أو اختر قالبًا عموديًا الأول.';return null}
+  var idx=Math.max(0,Math.min(scenes.length-1,+selS.value||0));
+  var key=ZONES134[selP.value]?selP.value:'tiktok';
+  var W=540,H=960,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var c=cv.getContext('2d');
+  var acc=0;for(var k=0;k<idx;k++)acc+=(+scenes[k].dur||0);
+  var local=Math.max(0.05,Math.min((+scenes[idx].dur||1)-0.05,(+scenes[idx].dur||1)/2));
+  U.drawSceneFrame(c,W,H,scenes,idx,local,acc+local);
+  var lum=(U.r105&&U.r105.sceneLum)?Math.round(U.r105.sceneLum(cv)):-1;
+  /* مناطق الحجب */
+  c.direction='rtl';c.textAlign='center';
+  ZONES134[key].zones.forEach(function(z){
+   c.fillStyle='rgba(220,38,38,0.42)';
+   c.fillRect(z[0]*W,z[1]*H,z[2]*W,z[3]*H);
+   c.strokeStyle='#f87171';c.lineWidth=3;
+   c.strokeRect(z[0]*W+2,z[1]*H+2,z[2]*W-4,z[3]*H-4);
+   c.fillStyle='#fff';var zfs=21;c.font='800 '+zfs+'px Kufi110,sans-serif';
+   while(c.measureText(z[4]).width>z[2]*W-10&&zfs>11){zfs-=2;
+    c.font='800 '+zfs+'px Kufi110,sans-serif'}
+   c.fillText(z[4],(z[0]+z[2]/2)*W,(z[1]+z[3]/2)*H+7)});
+  /* المستطيل الآمن */
+  c.strokeStyle='#22c55e';c.lineWidth=5;c.setLineDash([16,10]);
+  c.strokeRect(SAFE134[0]*W,SAFE134[1]*H,SAFE134[2]*W,SAFE134[3]*H);
+  c.setLineDash([]);
+  c.fillStyle='rgba(34,197,94,0.92)';
+  var lbl='منطقة آمنة — البطل والكابشن هنا';
+  c.font='800 22px Kufi110,sans-serif';
+  var lw=c.measureText(lbl).width+28;
+  c.beginPath();c.roundRect(W/2-lw/2,SAFE134[1]*H+10,lw,40,20);c.fill();
+  c.fillStyle='#052e16';c.fillText(lbl,W/2,SAFE134[1]*H+38);
+  lastCv=cv;
+  holder.textContent='';
+  cv.style.cssText='width:min(100%,360px);height:auto;border-radius:16px;border:1px solid #2b3263;display:block;margin:8px auto';
+  cv.setAttribute('role','img');
+  var tIn=document.getElementById('mgCoverTitle114');
+  var ttl=clean134(tIn?tIn.value:'',60);
+  cv.setAttribute('aria-label','مناطق آمنة '+ZONES134[key].name+' مشهد '+(idx+1)+(ttl?' — '+ttl:''));
+  holder.appendChild(cv);
+  var cov=coverage134(key);
+  var capPos='';try{capPos=clean134((U.getCaption()||{}).pos,30)}catch(e){}
+  out.textContent='🛡️ '+ZONES134[key].name+' · مشهد '+(idx+1)+' من '+scenes.length+
+   ' · واجهة المنصة تحجب نحو '+cov+'٪ من الإطار'+
+   (lum>=0?' · سطوع الإطار '+lum+(lum<55?' ⚠️ غامق — الهوك هيضعف':' ✅'):'')+
+   '\nالمستطيل الأخضر هو مكان البطل والكابشن الآمن؛ الأحمر مناطق واجهة المنصة.'+
+   (capPos?'\nموضع الكابشن الحالي: '+capPos+' — لو الكابشن تحت خالص هيتغطى بوصف المنصة، ارفعه داخل المستطيل الأخضر.':'');
+  if(download&&cv.toBlob)cv.toBlob(function(blob){
+   if(!blob)return;var a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='anim-safe-zones-'+key+'.png';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)},'image/png');
+  return {canvas:cv,coverage:cov,platform:key,scene:idx,lum:lum}}
+ bShow.onclick=function(){render134(false)};
+ bDl.onclick=function(){render134(true)};
+ selP.onchange=function(){if(lastCv)render134(false)};
+ selS.onfocus=fillScenes;
+ U.r134={zones:ZONES134,safe:SAFE134,coverage:coverage134,render:render134};
+}catch(e){}})();
