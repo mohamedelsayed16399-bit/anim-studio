@@ -315,7 +315,7 @@
  var loaded=false,loading=false;
  function openMerge(){document.getElementById('mergeRoot').classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r102';
+  var s=document.createElement('script');s.src='merge.js?v=r103';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -862,7 +862,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
    var conn=navigator.connection||{};
    if(conn.saveData||/2g/.test(conn.effectiveType||''))return; /* r68: لا تدفئة على باقة محدودة */
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r102','editor.js?v=r19'].forEach(function(u){
+    ['merge.js?v=r103','editor.js?v=r19'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
