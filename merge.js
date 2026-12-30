@@ -6598,6 +6598,180 @@ function captionText114(scenes,title){
   cover:cover114,captionText:captionText114,clean:clean114,render:render,caption:caption};
 }catch(e){}})();
 
+
+/* ===== جولة 124: حزمة النشر الكاملة ZIP + تركيز الحوار =====
+   النشر كان خمسة تنزيلات متفرقة (غلاف/نص/كابشن×٣/لوحة) تضيع بين
+   الملفات. الحزمة تجمعها في ZIP واحد بلا مكتبة خارجية (تخزين
+   store + CRC32) مع لوحة مشاهد وREADME بقائمة نشر، بنفس رسم
+   التصدير والغلاف والكابشن القائمة. لا مفاتيح حفظ جديدة، وكل
+   النصوص مطهّرة بـclean114، وأسماء الملفات ASCII آمنة. */
+var CRC124=null;
+function crc32_124(bytes){
+ if(!CRC124){CRC124=[];for(var n=0;n<256;n++){var c=n;
+  for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC124[n]=c>>>0}}
+ var crc=0xFFFFFFFF;
+ for(var i=0;i<bytes.length;i++)crc=CRC124[(crc^bytes[i])&255]^(crc>>>8);
+ return (crc^0xFFFFFFFF)>>>0}
+function zipStore124(files){
+ /* files: [{name, data:Uint8Array}] -> Blob ZIP (store, UTF-8) */
+ var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+ var now=new Date();
+ var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
+ var dosDate=(((now.getFullYear()-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+ files.forEach(function(f){
+  var name=enc.encode(f.name),crc=crc32_124(f.data),size=f.data.length;
+  var lh=new DataView(new ArrayBuffer(30));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);
+  lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+  lh.setUint16(10,dosTime,true);lh.setUint16(12,dosDate,true);
+  lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);
+  lh.setUint16(26,name.length,true);lh.setUint16(28,0,true);
+  chunks.push(new Uint8Array(lh.buffer),name,f.data);
+  var ch=new DataView(new ArrayBuffer(46));
+  ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+  ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);
+  ch.setUint16(12,dosTime,true);ch.setUint16(14,dosDate,true);
+  ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);
+  ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),name);
+  offset+=30+name.length+size});
+ var cdSize=central.reduce(function(a,c){return a+c.length},0);
+ var eo=new DataView(new ArrayBuffer(22));
+ eo.setUint32(0,0x06054b50,true);
+ eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);
+ eo.setUint32(12,cdSize,true);eo.setUint32(16,offset,true);
+ return new Blob(chunks.concat(central,[new Uint8Array(eo.buffer)]),
+  {type:'application/zip'})}
+function sheet124(scenes){
+ /* لوحة مشاهد: شبكة إطارات 9:16 مرسومة بنفس drawSceneFrame */
+ scenes=(scenes&&scenes.length)?scenes:(lastScenes||[]);
+ if(!scenes.length)return null;
+ var shown=scenes.slice(0,24),cols=shown.length<=4?2:3;
+ var tw=360,th=640,gap=16,labelH=64;
+ var rows=Math.ceil(shown.length/cols);
+ var W=cols*tw+(cols+1)*gap,H=rows*(th+labelH)+(rows+1)*gap+92;
+ var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ var c=cv.getContext('2d');
+ c.fillStyle='#150826';c.fillRect(0,0,W,H);
+ c.direction='rtl';c.textAlign='center';
+ c.fillStyle='#fff';c.font='900 44px Kufi110,sans-serif';
+ var total=scenes.reduce(function(a,s){return a+(+s.dur||0)},0);
+ c.fillText('🎞️ لوحة المشاهد — '+scenes.length+' مشهد · '+total.toFixed(1)+' ثانية',W/2,60);
+ var acc=0,starts=scenes.map(function(s){var v=acc;acc+=(+s.dur||0);return v});
+ shown.forEach(function(sc,i){
+  var col=i%cols,row=(i/cols)|0;
+  var x=gap+col*(tw+gap),y=92+gap+row*(th+labelH+gap);
+  var off=document.createElement('canvas');off.width=tw;off.height=th;
+  var local=Math.max(0.05,Math.min((+sc.dur||1)-0.05,(+sc.dur||1)/2));
+  drawSceneFrame(off.getContext('2d'),tw,th,scenes,i,local,starts[i]+local);
+  c.drawImage(off,x,y);
+  c.strokeStyle='rgba(244,114,182,.7)';c.lineWidth=3;c.strokeRect(x,y,tw,th);
+  c.fillStyle='#fff';c.font='800 30px Kufi110,sans-serif';
+  var words=clean114(sc.capEff||sc.textEff||sc.text,42);
+  c.fillText('مشهد '+(i+1)+' · '+(+sc.dur||0).toFixed(1)+'ث',x+tw/2,y+th+34);
+  c.fillStyle='#f9a8d4';c.font='700 24px Kufi110,sans-serif';
+  c.fillText(words.length>34?words.slice(0,34)+'…':words,x+tw/2,y+th+labelH-4)});
+ return {canvas:cv,shown:shown.length,total:total,scenes:scenes.length}}
+function canvasBytes124(cv,type,q){
+ return new Promise(function(res){
+  if(cv.toBlob)cv.toBlob(function(b){
+   if(!b)return res(new Uint8Array(0));
+   b.arrayBuffer().then(function(ab){res(new Uint8Array(ab))},
+    function(){res(new Uint8Array(0))})},type||'image/png',q);
+  else res(new Uint8Array(0))})}
+function buildPack124(title,sceneIdx){
+ var scenes=lastScenes||[];
+ if(!scenes.length)return Promise.resolve(null);
+ var ttl=clean114(title,90)||'حكاية عمودية جديدة';
+ var cover=cover114(scenes,sceneIdx|0,ttl,'');
+ var sheet=sheet124(scenes);
+ var enc=new TextEncoder();
+ var readme='🎬 حزمة نشر «'+ttl+'»\n'+
+  scenes.length+' مشهد · '+sheet.total.toFixed(1)+' ثانية · عمودي 9:16\n\n'+
+  'الملفات:\n'+
+  '• cover-1080x1920.png — غلاف القصة (مشهد '+(cover.idx+1)+')\n'+
+  '• caption.txt — نص النشر الجاهز بالهوك والوسوم\n'+
+  '• captions.srt / captions.vtt / captions-karaoke.ass — كابشن بثلاث صيغ\n'+
+  '• storyboard.jpg — لوحة المشاهد كلها في صورة واحدة\n\n'+
+  'قائمة النشر:\n'+
+  '١) صدّر الفيديو العمودي من الاستوديو وارفعه.\n'+
+  '٢) اختر الغلاف صورةً مصغّرة إن سمحت المنصة.\n'+
+  '٣) الصق نص النشر من caption.txt.\n'+
+  '٤) ارفع ملف الكابشن المناسب لمنصتك إن قبلت كابشن خارجيًا.\n'+
+  '٥) رد على أول تعليقات بسرعة — سؤال النص يفتح النقاش.\n';
+ return Promise.all([canvasBytes124(cover.canvas),canvasBytes124(sheet.canvas,'image/jpeg',0.88)])
+  .then(function(imgs){
+   var files=[
+    {name:'cover-1080x1920.png',data:imgs[0]},
+    {name:'storyboard.jpg',data:imgs[1]},
+    {name:'caption.txt',data:enc.encode(captionText114(scenes,ttl))},
+    {name:'captions.srt',data:enc.encode(buildSrt85(scenes))},
+    {name:'captions.vtt',data:enc.encode(buildVtt85(scenes))},
+    {name:'captions-karaoke.ass',data:enc.encode('﻿'+buildAss86(scenes))},
+    {name:'README.txt',data:enc.encode(readme)}]
+    .filter(function(f){return f.data.length>0});
+   var blob=zipStore124(files);
+   return {blob:blob,files:files.map(function(f){
+     return {name:f.name,size:f.data.length}}),
+    title:ttl,scenes:scenes.length,total:sheet.total,
+    coverIdx:cover.idx,sheet:sheet.canvas}})}
+(function buildR124(){try{
+ var card=document.querySelector('.mergeCard');if(!card)return;
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(txt!=null)e.textContent=txt;return e}
+ card.appendChild(el('h3',null,'١١) حزمة النشر الكاملة — كل ملفات النشر في ZIP واحد'));
+ card.appendChild(el('p',null,'بدل خمسة تنزيلات متفرقة تضيع بين الملفات: غلاف 1080×1920 ولوحة مشاهد ونص نشر وكابشن SRT/VTT/ASS وقائمة نشر — في ملف ZIP واحد جاهز للرفع والمشاركة.'));
+ var row=el('div','mergeRow');
+ var bPack=el('button','mergeBtn2','📦 نزّل حزمة النشر ZIP');bPack.id='mgPack124';
+ bPack.style.minHeight='48px';bPack.setAttribute('aria-label',
+  'تنزيل حزمة النشر الكاملة: غلاف ولوحة مشاهد ونص نشر وكابشن في ملف مضغوط واحد');
+ row.appendChild(bPack);card.appendChild(row);
+ var out=el('div','mergeOut','حوّل سكربتك لمشاهد الأول، وبعدين نزّل الحزمة كلها مرة واحدة.');
+ out.id='mgPackOut124';out.setAttribute('role','status');
+ out.setAttribute('aria-live','polite');card.appendChild(out);
+ var holder=el('div',null);holder.id='mgPackHolder124';card.appendChild(holder);
+ bPack.onclick=function(){
+  var tIn=document.getElementById('mgCoverTitle114');
+  var sel=document.getElementById('mgCoverScene114');
+  out.textContent='📦 بنجهّز الحزمة…';
+  buildPack124(tIn?tIn.value:'',sel?+sel.value||0:0).then(function(p){
+   if(!p){out.textContent='⚠️ لا مشاهد بعد — حوّل السكربت لمشاهد أو اختر قالبًا عموديًا الأول.';return}
+   holder.textContent='';
+   p.sheet.style.cssText='width:min(100%,420px);height:auto;border-radius:16px;border:1px solid #2b3263;display:block;margin:8px auto';
+   p.sheet.setAttribute('role','img');
+   p.sheet.setAttribute('aria-label','لوحة مشاهد قصة '+p.title);
+   holder.appendChild(p.sheet);
+   dl(p.blob,'anim-publish-pack.zip');
+   out.textContent='📦 نزلت حزمة «'+p.title+'»: '+p.files.length+' ملفات ('+
+    p.files.map(function(f){return f.name}).join('، ')+') · '+
+    Math.round(p.blob.size/1024)+'KB · '+p.scenes+' مشهد.'});
+  };
+ /* تركيز الحوار: فتح المركز ينقل التركيز داخله، وTab يدور فيه،
+    والإغلاق يعيد التركيز لزر الفتح — لقارئ الشاشة ولوحة المفاتيح. */
+ var root=document.getElementById('mergeRoot'),lastFocus124=null;
+ if(root){root.setAttribute('aria-modal','true');
+  new MutationObserver(function(){
+   if(root.classList.contains('open')){
+    if(!root.contains(document.activeElement)){
+     lastFocus124=document.activeElement;
+     var c=document.getElementById('mergeClose');if(c)c.focus()}}
+   else if(lastFocus124&&lastFocus124.focus){
+    try{lastFocus124.focus()}catch(e){}lastFocus124=null}
+  }).observe(root,{attributes:true,attributeFilter:['class']});
+  root.addEventListener('keydown',function(e){
+   if(e.key!=='Tab'||!root.classList.contains('open'))return;
+   var f=[].slice.call(root.querySelectorAll(
+    'button:not([disabled]),input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])'))
+    .filter(function(x){return x.offsetParent!==null||x===document.activeElement});
+   if(!f.length)return;
+   var first=f[0],last=f[f.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  })}
+ if(window.__mergeUnified)window.__mergeUnified.r124={
+  crc32:crc32_124,zipStore:zipStore124,buildPack:buildPack124,sheet:sheet124};
+}catch(e){}})();
+
 })();
 
 /* boot banner cleanup (round2) */
