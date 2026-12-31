@@ -8982,3 +8982,230 @@ try{var __b=document.getElementById('bootR2');if(__b)__b.remove();window.__bootD
    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)},'image/png')};
  U.r151={measure:measure151,render:render151,last:function(){return last151}};
 }catch(e){}})();
+
+
+/* ===== جولة 163: مصمم المؤثرات الصوتية الإجرائي =====
+   الصوت كان أضعف جانب (9.2) ومؤثرات المشاهد هفيف ورنين فقط.
+   هذا القسم يولّد 12 مؤثرًا أصليًا برمجيًا بالكامل (WebAudio،
+   بلا أي ملف صوتي خارجي وبلا ترخيص وبلا مفاتيح حفظ جديدة):
+   معاينة فورية، تحكم في الحدة والسرعة ومستوى الصوت، رسم موجة
+   الصوت، قياس الذروة والمدة، وتنزيل WAV جاهز للتركيب في أي
+   محرر أو قصة عمودية. التوليد OfflineAudioContext فيخرج نفس
+   الصوت في المعاينة والملف المنزّل. */
+(function(){try{
+ var U=window.__mergeUnified;if(!U)return;
+ var card=document.querySelector('.mergeCard');if(!card)return;
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(txt!=null)e.textContent=txt;return e}
+ function clamp162(v,a,b){v=+v;if(!(v>=a))return a;return v>b?b:v}
+ /* --- لبنات التوليد --- */
+ function noiseBuf162(ctx,sec){
+  var n=Math.max(1,Math.round(ctx.sampleRate*sec));
+  var b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0),last=0;
+  for(var i=0;i<n;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=w*0.55+last*2.2}
+  return b}
+ function tone162(ctx,dest,type,f0,f1,t0,dur,vol){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.setValueAtTime(Math.max(20,f0),t0);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol),t0+Math.min(0.03,dur*0.25));
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g);g.connect(dest);o.start(t0);o.stop(t0+dur+0.05)}
+ function noise162(ctx,dest,t0,dur,vol,fType,f0,f1,q,hold){
+  var s=ctx.createBufferSource();s.buffer=noiseBuf162(ctx,dur+0.1);
+  var f=ctx.createBiquadFilter();f.type=fType;f.Q.value=q||0.8;
+  f.frequency.setValueAtTime(Math.max(30,f0),t0);
+  f.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+dur);
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol),t0+Math.min(0.05,dur*0.3));
+  if(hold)g.gain.setValueAtTime(Math.max(0.0002,vol),t0+dur*0.72);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  s.connect(f);f.connect(g);g.connect(dest);s.start(t0);s.stop(t0+dur+0.05)}
+ /* كل مؤثر: مدة أساسية ودالة ترسمه على سياق بمعامل حدة p وسرعة r */
+ var FX162=[
+  {id:'steps',name:'👣 خطوات',dur:1.6,fn:function(c,d,p,r){
+    for(var i=0;i<4;i++){var t=i*0.38/r;
+     noise162(c,d,t,0.11/r,0.5,'lowpass',420*p,140*p,0.7);
+     tone162(c,d,'sine',95*p,55*p,t,0.12/r,0.35)}}},
+  {id:'knock',name:'🚪 طرق باب',dur:1.1,fn:function(c,d,p,r){
+    [0,0.32,0.64].forEach(function(t){t=t/r;
+     tone162(c,d,'sine',190*p,120*p,t,0.16/r,0.8);
+     noise162(c,d,t,0.05/r,0.35,'bandpass',900*p,700*p,2)})}},
+  {id:'bell',name:'🔔 جرس مدرسة',dur:1.8,fn:function(c,d,p,r){
+    [1568,2093,2637].forEach(function(f,i){
+     tone162(c,d,'sine',f*p,f*p*0.999,0,1.6/r,0.32/(i+1))});
+    tone162(c,d,'sine',1568*p,1560*p,0.55/r,1.1/r,0.22)}},
+  {id:'rain',name:'🌧️ مطر',dur:2.4,fn:function(c,d,p,r){
+    noise162(c,d,0,2.3/r,0.34,'lowpass',2600*p,1800*p,0.4,true);
+    noise162(c,d,0,2.3/r,0.16,'highpass',3200*p,3200*p,0.4,true)}},
+  {id:'thunder',name:'⛈️ رعد',dur:2.6,fn:function(c,d,p,r){
+    noise162(c,d,0,0.25/r,0.7,'lowpass',900*p,200*p,0.6);
+    noise162(c,d,0.08/r,2.4/r,0.55,'lowpass',240*p,60*p,0.5);
+    tone162(c,d,'sine',62*p,34*p,0.05/r,2.2/r,0.5)}},
+  {id:'wind',name:'🌬️ رياح',dur:2.4,fn:function(c,d,p,r){
+    noise162(c,d,0,2.3/r,0.4,'bandpass',420*p,980*p,1.4,true);
+    noise162(c,d,0.7/r,1.6/r,0.3,'bandpass',900*p,380*p,1.4)}},
+  {id:'jump',name:'🐸 قفزة كرتونية',dur:0.55,fn:function(c,d,p,r){
+    tone162(c,d,'sine',320*p,980*p,0,0.42/r,0.55);
+    tone162(c,d,'triangle',640*p,1500*p,0.03/r,0.36/r,0.2)}},
+  {id:'success',name:'🏆 نجاح',dur:1.2,fn:function(c,d,p,r){
+    [523,659,784,1047].forEach(function(f,i){
+     tone162(c,d,'triangle',f*p,f*p,i*0.14/r,0.55/r,0.4)})}},
+  {id:'error',name:'❌ خطأ',dur:0.7,fn:function(c,d,p,r){
+    tone162(c,d,'square',220*p,196*p,0,0.28/r,0.22);
+    tone162(c,d,'square',185*p,165*p,0.3/r,0.34/r,0.22)}},
+  {id:'whistle',name:'🎵 صفارة',dur:1.0,fn:function(c,d,p,r){
+    var o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+    o.type='sine';o.frequency.value=2100*p;
+    lfo.frequency.value=28*r;lg.gain.value=140*p;
+    lfo.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001,0);
+    g.gain.exponentialRampToValueAtTime(0.32,0.06/r);
+    g.gain.exponentialRampToValueAtTime(0.0001,0.9/r);
+    o.connect(g);g.connect(d);o.start(0);lfo.start(0);
+    o.stop(0.95/r);lfo.stop(0.95/r)}},
+  {id:'page',name:'📄 قلب صفحة',dur:0.6,fn:function(c,d,p,r){
+    noise162(c,d,0,0.5/r,0.42,'bandpass',1400*p,3400*p,1.1);
+    noise162(c,d,0.18/r,0.34/r,0.3,'highpass',2600*p,2600*p,0.5)}},
+  {id:'heart',name:'💓 نبض قلب',dur:1.7,fn:function(c,d,p,r){
+    [0,0.24,0.85,1.09].forEach(function(t,i){t=t/r;
+     tone162(c,d,'sine',68*p,44*p,t,0.2/r,i%2?0.5:0.85)})}}
+ ];
+ var cur162=FX162[0],lastBuf162=null,lastMeta162=null,actx162=null;
+ function params162(){
+  return {pitch:clamp162(pitchIn.value,0.5,2),
+   rate:clamp162(rateIn.value,0.5,2),
+   vol:clamp162(volIn.value,0.1,1)}}
+ function renderFx162(fx,pr){
+  var dur=fx.dur/pr.rate+0.15,sr=44100;
+  var oc=new OfflineAudioContext(1,Math.ceil(sr*dur),sr);
+  var master=oc.createGain();master.gain.value=pr.vol*0.9;
+  var comp=oc.createDynamicsCompressor();
+  master.connect(comp);comp.connect(oc.destination);
+  fx.fn(oc,master,pr.pitch,pr.rate);
+  return oc.startRendering().then(function(buf){
+   var d=buf.getChannelData(0),peak=0,sum=0;
+   for(var i=0;i<d.length;i++){var a=Math.abs(d[i]);
+    if(a>peak)peak=a;sum+=d[i]*d[i]}
+   return {buf:buf,peak:peak,rms:Math.sqrt(sum/Math.max(1,d.length)),
+    dur:buf.duration}})}
+ function wavBlob162(buf){
+  var d=buf.getChannelData(0),sr=buf.sampleRate,n=d.length;
+  var ab=new ArrayBuffer(44+n*2),v=new DataView(ab);
+  function ws(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i))}
+  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVEfmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);
+  v.setUint16(32,2,true);v.setUint16(34,16,true);
+  ws(36,'data');v.setUint32(40,n*2,true);
+  for(var i=0;i<n;i++){var s=Math.max(-1,Math.min(1,d[i]));
+   v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}
+  return new Blob([ab],{type:'audio/wav'})}
+ function drawWave162(res){
+  var W=720,H=300,cv=document.createElement('canvas');
+  cv.width=W;cv.height=H;var c=cv.getContext('2d');
+  c.fillStyle='#fff7e6';c.fillRect(0,0,W,H);
+  c.direction='rtl';c.textAlign='center';
+  c.fillStyle='#3b2a12';c.font='800 30px Kufi110,sans-serif';
+  c.fillText('مؤثر: '+cur162.name.replace(/^\S+\s/,''),W/2,44);
+  c.font='700 20px Kufi110,sans-serif';c.fillStyle='#8a6d3b';
+  c.fillText('المدة '+res.dur.toFixed(2)+' ثانية · الذروة '+
+   Math.round(res.peak*100)+'% · متوسط القوة '+
+   Math.round(res.rms*100)+'%'+(res.peak>0.98?' · ⚠️ قريب من التشويش':''),
+   W/2,78);
+  var d=res.buf.getChannelData(0),mid=190,amp=78,cols=160;
+  c.strokeStyle='#0f766e';c.lineWidth=3;c.beginPath();
+  for(var x=0;x<cols;x++){
+   var s0=Math.floor(x*d.length/cols),s1=Math.floor((x+1)*d.length/cols);
+   var mx=0;for(var i=s0;i<s1;i+=Math.max(1,Math.floor((s1-s0)/24)))
+    mx=Math.max(mx,Math.abs(d[i]));
+   var px=40+x*(W-80)/cols;
+   c.moveTo(px,mid-mx*amp);c.lineTo(px,mid+mx*amp)}
+  c.stroke();
+  c.strokeStyle='#dc2626';c.lineWidth=1.5;
+  c.beginPath();c.moveTo(40,mid-amp);c.lineTo(W-40,mid-amp);
+  c.moveTo(40,mid+amp);c.lineTo(W-40,mid+amp);c.stroke();
+  cv.style.cssText='width:min(100%,560px);height:auto;border-radius:16px;border:1px solid #2b3263;display:block;margin:8px auto;background:#fff7e6';
+  cv.setAttribute('role','img');
+  cv.setAttribute('aria-label','موجة صوت مؤثر '+cur162.name+
+   ' مدته '+res.dur.toFixed(2)+' ثانية وذروته '+Math.round(res.peak*100)+'%');
+  holder162.textContent='';holder162.appendChild(cv);return cv}
+ function preview162(play){
+  var pr=params162();
+  return renderFx162(cur162,pr).then(function(res){
+   lastBuf162=res.buf;lastMeta162={id:cur162.id,peak:res.peak,
+    rms:res.rms,dur:res.dur,pitch:pr.pitch,rate:pr.rate,vol:pr.vol};
+   drawWave162(res);
+   out162.textContent='🎧 '+cur162.name+' — مدة '+res.dur.toFixed(2)+
+    ' ثانية، ذروة '+Math.round(res.peak*100)+'%، حدة ×'+pr.pitch.toFixed(2)+
+    '، سرعة ×'+pr.rate.toFixed(2)+'، مستوى '+Math.round(pr.vol*100)+
+    '%. '+(res.peak>0.98?'⚠️ الذروة قريبة من التشويش — قلّل المستوى.':
+    'جاهز للتنزيل WAV أو التركيب في قصتك.');
+   if(play){
+    if(!actx162)actx162=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx162.state==='suspended')actx162.resume();
+    var src=actx162.createBufferSource();src.buffer=res.buf;
+    src.connect(actx162.destination);src.start()}
+   return res}).catch(function(e){
+    out162.textContent='⚠️ تعذر توليد المؤثر على هذا الجهاز: '+
+     String(e&&e.message||e).slice(0,80);return null})}
+ /* --- الواجهة --- */
+ card.appendChild(el('h3',null,'١٥) مصمم المؤثرات الصوتية — ١٢ مؤثرًا مولّدًا على جهازك'));
+ card.appendChild(el('p',null,'مؤثرات أصلية تُولّد برمجيًا لحظيًا (خطوات، مطر، رعد، جرس، نبض…) بلا ملفات خارجية وبلا حقوق. اختر مؤثرًا، عدّل الحدة والسرعة والمستوى، اسمعه، ونزّله WAV تركّبه في قصتك العمودية أو أي محرر.'));
+ var grid162=el('div','mergeRow');grid162.id='mgSfxGrid162';
+ FX162.forEach(function(fx){
+  var b=el('button','mergeBtn2',fx.name);b.type='button';
+  b.id='mgSfx162-'+fx.id;b.style.minHeight='48px';
+  b.setAttribute('aria-label','اختيار ومعاينة مؤثر '+fx.name);
+  b.onclick=function(){cur162=fx;preview162(true)};
+  grid162.appendChild(b)});
+ card.appendChild(grid162);
+ function slider162(id,label,min,max,step,val){
+  var row=el('div','mergeRow');
+  var lab=el('label',null,label);lab.setAttribute('for',id);
+  lab.style.cssText='font-weight:700;min-height:48px;display:flex;align-items:center';
+  var inp=document.createElement('input');
+  inp.type='range';inp.id=id;inp.min=min;inp.max=max;inp.step=step;inp.value=val;
+  inp.style.cssText='flex:1;min-height:48px';
+  inp.setAttribute('aria-label',label);
+  var val162=el('span',null,'×'+(+val).toFixed(2));
+  val162.style.cssText='font-weight:800;min-width:52px;text-align:center';
+  inp.oninput=function(){val162.textContent=
+   (id==='mgSfxVol162'?Math.round(inp.value*100)+'%':'×'+(+inp.value).toFixed(2))};
+  inp.onchange=function(){preview162(false)};
+  row.appendChild(lab);row.appendChild(inp);row.appendChild(val162);
+  card.appendChild(row);return inp}
+ var pitchIn=slider162('mgSfxPitch162','الحدة',0.5,2,0.05,1);
+ var rateIn=slider162('mgSfxRate162','السرعة',0.5,2,0.05,1);
+ var volIn=slider162('mgSfxVol162','المستوى',0.1,1,0.05,0.85);
+ document.getElementById('mgSfxVol162').nextSibling.textContent='85%';
+ var row162=el('div','mergeRow');
+ var bPlay=el('button','mergeBtn2','▶️ اسمع المؤثر');bPlay.id='mgSfxPlay162';
+ var bDl=el('button','mergeBtn2','⬇️ نزّل WAV');bDl.id='mgSfxDl162';
+ [bPlay,bDl].forEach(function(b){b.type='button';b.style.minHeight='48px';
+  row162.appendChild(b)});
+ card.appendChild(row162);
+ var out162=el('div','mergeOut','دوس أي مؤثر فوق عشان تسمعه وتشوف موجته وذروته.');
+ out162.id='mgSfxOut162';out162.setAttribute('aria-live','polite');
+ card.appendChild(out162);
+ var holder162=el('div');holder162.id='mgSfxHolder162';
+ card.appendChild(holder162);
+ bPlay.onclick=function(){preview162(true)};
+ bDl.onclick=function(){
+  preview162(false).then(function(res){
+   if(!res)return;
+   var blob=wavBlob162(res.buf),a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);
+   a.download='sfx-'+cur162.id+'.wav';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+   out162.textContent+=' ⬇️ نزل sfx-'+cur162.id+'.wav ('+
+    Math.round(blob.size/1024)+'KB).'})};
+ U.r163={list:FX162.map(function(f){return f.id}),
+  render:function(id){var fx=FX162.filter(function(f){return f.id===id})[0];
+   if(fx)cur162=fx;return preview162(false)},
+  last:function(){return lastMeta162},
+  wavSize:function(){return lastBuf162?wavBlob162(lastBuf162).size:0}};
+}catch(e){}})();
