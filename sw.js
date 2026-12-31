@@ -2,11 +2,12 @@
    app/merge scripts, font and art library. Scripts carry ?v= so a new
    index.html (network-first) always points at fresh code, while repeat
    visits and offline use the cached copy instantly. */
-const CACHE = "animstudio-unified-v154";
+const CACHE = "animstudio-unified-v155";
 /* r68: merge/editor خارج قشرة التثبيت (386KB) — كانا ينزلان مع أول
    زيارة رغم تحميلهما الكسول؛ تدفئة الخمول بعد الإقلاع تجلبهما
    بأولوية منخفضة (وتحترم توفير البيانات)، وأي فتح لهما يُكاش. */
-const SHELL = ["./", "./index.html", "./app.js?v=r105",
+/* r151: app.js خارج قشرة التثبيت — معالج الجلب cache-first يكاشه عند أول تحميل فعلي، فلا يُعاد إضافته (1.9MB) مع كل تحديث SW، والأوفلاين بعد أول زيارة كما هو. */
+const SHELL = ["./", "./index.html",
   "./assets/kufi.woff2", "./manifest.webmanifest", "./icon.svg",
   "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {

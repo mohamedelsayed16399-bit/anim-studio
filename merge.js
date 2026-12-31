@@ -8207,3 +8207,150 @@ try{var __b=document.getElementById('bootR2');if(__b)__b.remove();window.__bootD
   last:function(){return last145},canUndo:function(){return !!undo145}};
 }catch(e){}})();
 
+
+
+/* ===== جولة 151: مقياس الفتح والمكتبة الحقيقي =====
+   أولوية المالك بطء الفتح وحجم المكتبة كانت تُقاس بالمحاكاة فقط.
+   هذا القسم يقيس على جهاز المستخدم نفسه: توقيت التنقل، وكل مورد
+   نزل فعلًا (حجم النقل والحجم بعد فك الضغط والمدة) مجمّعًا
+   (التطبيق/الدمج/المحرر/مكتبة الصور/الخط/أخرى)، وأبطأ الموارد،
+   ومخزون كاش الأوفلاين وحجم التخزين التقديري — بحكم صريح
+   وتقرير PNG. قياس حقيقي من Performance API لا نموذج تقديري،
+   وبلا مفاتيح حفظ جديدة وبلا أي إرسال خارجي. */
+(function(){try{
+ var U=window.__mergeUnified;if(!U)return;
+ var card=document.querySelector('.mergeCard');if(!card)return;
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(txt!=null)e.textContent=txt;return e}
+ function clean151(v,max){
+  return (U.r114&&U.r114.clean)?U.r114.clean(v,max):
+   String(v==null?'':v).replace(/<[^>]*>/g,' ').slice(0,max||90)}
+ function kb151(n){n=+n||0;return n>=1048576?(n/1048576).toFixed(2)+'MB':Math.round(n/1024)+'KB'}
+ function grp151(name){
+  if(/app\.js/.test(name))return 'التطبيق app.js';
+  if(/merge\.js/.test(name))return 'مركز الدمج merge.js';
+  if(/editor\.js/.test(name))return 'محرر المسارات editor.js';
+  if(/assets\/art\//.test(name))return 'مكتبة الصور';
+  if(/kufi\.woff2/.test(name))return 'خط كوفي';
+  if(/three\.min\.js|anim-depth3d/.test(name))return 'محرك 3D';
+  if(/icon|manifest/.test(name))return 'أيقونات وبيانات';
+  return 'أخرى'}
+ function measure151(){
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||null;
+  var res=(performance.getEntriesByType?performance.getEntriesByType('resource'):[])||[];
+  var groups={},totalT=0,totalD=0,items=[];
+  res.forEach(function(r){
+   var name=clean151(String(r.name||'').split('?')[0].split('/').slice(-2).join('/'),80);
+   var g=grp151(String(r.name||''));
+   var t=+r.transferSize||0,d=+r.decodedBodySize||0,dur=Math.round(+r.duration||0);
+   if(!groups[g])groups[g]={n:0,transfer:0,decoded:0,ms:0};
+   groups[g].n++;groups[g].transfer+=t;groups[g].decoded+=d;groups[g].ms+=dur;
+   totalT+=t;totalD+=d;
+   items.push({name:name,group:g,transfer:t,decoded:d,ms:dur,
+    cached:t===0&&d>0})});
+  items.sort(function(a,b){return b.ms-a.ms});
+  var dcl=nav?Math.round(nav.domContentLoadedEventEnd):null;
+  var load=nav?Math.round(nav.loadEventEnd):null;
+  var ttfb=nav?Math.round(nav.responseStart):null;
+  var score=100;
+  if(dcl!=null){if(dcl>4000)score-=35;else if(dcl>2500)score-=22;else if(dcl>1500)score-=12;else if(dcl>800)score-=5}
+  if(totalT>3000000)score-=25;else if(totalT>1500000)score-=15;else if(totalT>700000)score-=7;
+  var art=groups['مكتبة الصور'];
+  if(art&&art.transfer>2000000)score-=10;
+  score=Math.max(5,Math.min(100,score));
+  return {dcl:dcl,load:load,ttfb:ttfb,resources:res.length,
+   totalTransfer:totalT,totalDecoded:totalD,groups:groups,
+   slowest:items.slice(0,5),score:score,
+   verdict:score>=85?'فتح خفيف ✅':score>=65?'فتح مقبول — فيه مجال أخف':'فتح تقيل ⚠️ — شوف أبطأ الموارد تحت'}}
+ var last151=null,lastCv151=null;
+ var h=el('h3',null,'١٤) مقياس الفتح والمكتبة — أرقام حقيقية من جهازك');
+ card.appendChild(h);
+ card.appendChild(el('p',null,'بيقيس فعليًا على جهازك: وقت أول تفاعل واكتمال التحميل، وحجم كل جزء نزل (التطبيق والدمج والمحرر ومكتبة الصور والخط) من الشبكة أو الكاش، وأبطأ الموارد، وحجم كاش الأوفلاين. مفيش أي بيانات بتتبعت بره جهازك.'));
+ var row=el('div','mergeRow');
+ var bShow=el('button','mergeBtn2','⚡ قِس سرعة الفتح والحجم');bShow.id='mgPerf151';
+ var bDl=el('button','mergeBtn2','⬇️ نزّل التقرير PNG');bDl.id='mgPerfDl151';
+ [bShow,bDl].forEach(function(b){b.type='button';b.style.minHeight='48px';row.appendChild(b)});
+ card.appendChild(row);
+ var out=el('div','mergeOut','دوس «قِس سرعة الفتح والحجم» عشان تشوف أرقام جهازك الحقيقية.');
+ out.id='mgPerfOut151';out.setAttribute('aria-live','polite');
+ card.appendChild(out);
+ var holder=el('div');holder.id='mgPerfHolder151';card.appendChild(holder);
+ function draw151(a){
+  var W=720,H=460,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var c=cv.getContext('2d');
+  c.fillStyle='#fff7e6';c.fillRect(0,0,W,H);
+  c.direction='rtl';c.textAlign='center';
+  c.fillStyle='#3b2a12';c.font='800 27px Kufi110,sans-serif';
+  c.fillText('مقياس الفتح والمكتبة — '+a.score+'/100',W/2,40);
+  c.font='700 19px Kufi110,sans-serif';c.fillStyle='#8a6d3b';
+  c.fillText('أول تفاعل '+(a.dcl==null?'؟':a.dcl+'ms')+' · تحميل كامل '+(a.load==null?'؟':a.load+'ms')+
+   ' · نزل من الشبكة '+kb151(a.totalTransfer),W/2,72);
+  var names=Object.keys(a.groups).sort(function(x,y){
+   return a.groups[y].decoded-a.groups[x].decoded}).slice(0,6);
+  var maxD=Math.max.apply(null,names.map(function(n){return a.groups[n].decoded}).concat([1]));
+  names.forEach(function(n,i){
+   var g=a.groups[n],y=104+i*54;
+   c.textAlign='right';c.fillStyle='#3b2a12';c.font='800 19px Kufi110,sans-serif';
+   c.fillText(n,W-24,y+22);
+   var bw=Math.max(8,(g.decoded/maxD)*380);
+   c.fillStyle=i===0?'#dc2626':'#0f766e';
+   c.fillRect(W-24-250-bw,y,bw,26);
+   c.textAlign='left';c.fillStyle='#8a6d3b';c.font='700 17px Kufi110,sans-serif';
+   c.fillText(kb151(g.decoded)+(g.transfer===0&&g.decoded>0?' (كاش)':''),16,y+22)});
+  c.textAlign='center';c.fillStyle='#8a6d3b';c.font='700 17px Kufi110,sans-serif';
+  c.fillText(a.verdict+' · '+a.resources+' مورد',W/2,H-18);
+  cv.style.cssText='width:min(100%,560px);height:auto;border-radius:16px;border:1px solid #2b3263;display:block;margin:8px auto;background:#fff7e6';
+  cv.setAttribute('role','img');
+  cv.setAttribute('aria-label','تقرير سرعة فتح الاستوديو وحجم أجزائه، الدرجة '+a.score+' من 100');
+  holder.textContent='';holder.appendChild(cv);
+  lastCv151=cv;return cv}
+ function render151(){
+  var a=measure151();last151=a;draw151(a);
+  var lines=['⚡ درجة الفتح: '+a.score+'/100 — '+a.verdict,
+   'أول تفاعل (DCL): '+(a.dcl==null?'غير متاح':a.dcl+'ms')+
+   ' · تحميل كامل: '+(a.load==null?'غير متاح':a.load+'ms')+
+   ' · أول بايت: '+(a.ttfb==null?'غير متاح':a.ttfb+'ms'),
+   'الموارد: '+a.resources+' · نزل من الشبكة '+kb151(a.totalTransfer)+
+   ' · الحجم الكلي بعد الفك '+kb151(a.totalDecoded),'— الأجزاء:'];
+  Object.keys(a.groups).sort(function(x,y){return a.groups[y].decoded-a.groups[x].decoded})
+   .forEach(function(n){var g=a.groups[n];
+    lines.push('• '+n+': '+g.n+' ملف · '+kb151(g.decoded)+
+     (g.transfer===0&&g.decoded>0?' (من الكاش، صفر شبكة)':' · شبكة '+kb151(g.transfer))+
+     ' · '+g.ms+'ms')});
+  if(a.slowest.length){lines.push('— أبطأ الموارد:');
+   a.slowest.forEach(function(it){
+    lines.push('• '+it.name+' — '+it.ms+'ms · '+kb151(it.decoded)+(it.cached?' (كاش)':''))})}
+  if(!a.groups['مكتبة الصور'])
+   lines.push('✅ مكتبة الصور ما نزلتش مع الفتح — بتتحمل كسولًا عند الحاجة بس.');
+  if(!a.groups['محرر المسارات editor.js'])
+   lines.push('✅ محرر المسارات ما نزلش مع الفتح — كسول عند أول ضغطة.');
+  out.textContent=lines.join('\n');
+  /* كاش الأوفلاين والتخزين: قياس غير متزامن يُلحق بالنتيجة */
+  var extra=[];
+  var jobs=[];
+  if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(keys){
+   return Promise.all(keys.map(function(k){
+    return caches.open(k).then(function(cache){return cache.keys()})
+     .then(function(reqs){extra.push('كاش «'+clean151(k,60)+'»: '+reqs.length+' ملف')})
+     .catch(function(){})}))}).catch(function(){}));
+  if(navigator.storage&&navigator.storage.estimate)
+   jobs.push(navigator.storage.estimate().then(function(e){
+    if(e)extra.push('تخزين الموقع على جهازك: '+kb151(e.usage||0)+
+     (e.quota?' من '+kb151(e.quota)+' متاحة':'')+
+     ' (مشاريعك وكاش الأوفلاين معًا)')}).catch(function(){}));
+  Promise.all(jobs).then(function(){
+   if(extra.length&&last151===a)
+    out.textContent+='\n— التخزين والأوفلاين:\n'+extra.map(function(s){return '• '+s}).join('\n');
+   a.storageLines=extra});
+  return a}
+ bShow.onclick=function(){render151()};
+ bDl.onclick=function(){
+  if(!lastCv151)render151();
+  if(!lastCv151||!lastCv151.toBlob)return;
+  lastCv151.toBlob(function(blob){
+   if(!blob)return;var a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='anim-open-speed.png';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)},'image/png')};
+ U.r151={measure:measure151,render:render151,last:function(){return last151}};
+}catch(e){}})();
