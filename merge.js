@@ -7785,3 +7785,191 @@ try{var __b=document.getElementById('bootR2');if(__b)__b.remove();window.__bootD
  selS.onfocus=fillScenes;
  U.r134={zones:ZONES134,safe:SAFE134,coverage:coverage134,render:render134};
 }catch(e){}})();
+
+/* ===== جولة 145: منحنى الاحتفاظ المتوقع + إصلاح الإيقاع =====
+   بوابة الجاهزية تقول «جاهز/مش جاهز»، لكن المخرج لا يرى أين سيفقد
+   المشاهد بالضبط. هذا القسم يبني منحنى احتفاظ متوقعًا لكل نصف ثانية
+   من عوامل قابلة للقياس في مشاهدك نفسها: قوة هوك أول مشهد، طول كل
+   مشهد، سرعة قراءة الكابشن (حرف/ثانية)، تكرار الخلفية، الكاميرا
+   الثابتة في مشهد طويل، والفراغ (نص قليل في مشهد طويل) — ويحدد
+   أضعف مشهد وأكبر هبوط، ويرسم المنحنى بحدود المشاهد، وزر «صلّح
+   الإيقاع» يقصّر المشاهد الطويلة لحد قراءة مريح ويمدّ المزدحمة
+   بالكابشن عبر مخرج المشاهد نفسه (setSceneDir) مع تراجع كامل.
+   نموذج تقديري معلن لا قياس جمهور حقيقي، ولا مفاتيح حفظ جديدة:
+   المدد تُحفظ في مخزن المخرج القائم نفسه. */
+(function(){try{
+ var U=window.__mergeUnified;if(!U||!U.getScenes)return;
+ var card=document.querySelector('.mergeCard');if(!card)return;
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(txt!=null)e.textContent=txt;return e}
+ function clean145(v,max){
+  return (U.r114&&U.r114.clean)?U.r114.clean(v,max):
+   String(v==null?'':v).replace(/<[^>]*>/g,' ').slice(0,max||90)}
+ function capOf145(sc){return clean145(sc.capEff||sc.textEff||sc.text||'',220)}
+ function analyze145(scenes){
+  scenes=(scenes&&scenes.length)?scenes:(U.getScenes()||[]);
+  if(!scenes.length)return null;
+  var first=capOf145(scenes[0]);
+  var hookStrong=/[؟?!]/.test(first)||first.length<=45;
+  var r=hookStrong?100:94;
+  if((+scenes[0].dur||0)>5)r-=4;
+  var points=[{t:0,r:r,scene:0}],t=0,area=0,issues=[],perScene=[];
+  scenes.forEach(function(sc,i){
+   var dur=Math.max(0.5,Math.min(30,+sc.dur||4));
+   var cap=capOf145(sc),cps=cap.length/dur;
+   var sameBg=i>0&&sc.bg&&scenes[i-1].bg===sc.bg;
+   var statik=sc.cam==='static';
+   if(i>0)r=Math.min(100,r+1.2); /* تجديد بصري عند قطع المشهد */
+   var rStart=r,rate=0.012;
+   if(dur>5)rate+=(dur-5)*0.004;
+   if(statik&&dur>4)rate+=0.006;
+   if(sameBg)rate+=0.008;
+   if(cps>17)rate+=0.010;
+   if(cps<4&&dur>4)rate+=0.008;
+   var steps=Math.max(1,Math.round(dur*2));
+   for(var s=0;s<steps;s++){
+    var rr=rate;
+    if(i===0&&!hookStrong&&t<3)rr+=0.010;
+    r=Math.max(2,r*(1-rr*0.5));
+    t+=dur/steps;area+=r*(dur/steps);
+    points.push({t:Math.round(t*10)/10,r:Math.round(r*10)/10,scene:i})}
+   perScene.push({i:i,dur:dur,cps:Math.round(cps*10)/10,
+    drop:Math.round((rStart-r)*10)/10,start:Math.round((t-dur)*10)/10});
+   if(i===0&&!hookStrong)issues.push('الهوك: أول كابشن طويل بلا سؤال أو تعجب — أول ٣ ثوانٍ هي الأضعف');
+   if(dur>6.5)issues.push('مشهد '+(i+1)+' طويل ('+dur.toFixed(1)+'ث) — المشاهد بيملّ قبل القطع');
+   if(cps>17)issues.push('مشهد '+(i+1)+' كابشنه مزدحم ('+Math.round(cps)+' حرف/ث) — أسرع من القراءة');
+   if(cps<4&&dur>4)issues.push('مشهد '+(i+1)+' فراغ: نص قليل في '+dur.toFixed(1)+'ث');
+   if(sameBg)issues.push('مشهد '+(i+1)+' نفس خلفية اللي قبله — مفيش تجديد بصري');
+   if(statik&&dur>4)issues.push('مشهد '+(i+1)+' كاميرا ثابتة في مشهد طويل');
+  });
+  var total=Math.round(t*10)/10;
+  if(total>90)issues.push('المدة الكلية '+total+'ث — أطول من المعتاد لقصة عمودية');
+  var weak=perScene.slice().sort(function(a,b){return b.drop-a.drop})[0];
+  return {points:points,total:total,avg:Math.round(area/Math.max(t,0.1)*10)/10,
+   end:Math.round(r*10)/10,hookStrong:hookStrong,issues:issues,
+   perScene:perScene,weakest:weak,scenes:scenes.length}}
+ var last145=null,undo145=null,lastCv145=null;
+ var h=el('h3',null,'١٣) منحنى الاحتفاظ — شوف المشاهد هيسيبك إمتى وصلّح الإيقاع');
+ card.appendChild(h);
+ card.appendChild(el('p',null,'بنحسب منحنى احتفاظ متوقعًا لكل نصف ثانية من هوك أول مشهد وطول المشاهد وسرعة قراءة الكابشن وتكرار الخلفيات والفراغ، ونعلّم أضعف مشهد. «صلّح الإيقاع» يقصّر الطويل لحد قراءة مريح ويمدّ المزدحم، وتقدر تتراجع. النموذج تقديري من مشاهدك، مش قياس جمهور حقيقي.'));
+ var row=el('div','mergeRow');
+ var bShow=el('button','mergeBtn2','📉 ارسم منحنى الاحتفاظ');bShow.id='mgRet145';
+ var bFix=el('button','mergeBtn2','⏱️ صلّح الإيقاع');bFix.id='mgRetFix145';
+ var bUndo=el('button','mergeBtn2','↩️ تراجع عن الإصلاح');bUndo.id='mgRetUndo145';
+ bUndo.disabled=true;
+ var bDl=el('button','mergeBtn2','⬇️ نزّل المنحنى PNG');bDl.id='mgRetDl145';
+ [bShow,bFix,bUndo,bDl].forEach(function(b){
+  b.type='button';b.style.minHeight='48px';row.appendChild(b)});
+ card.appendChild(row);
+ var out=el('div','mergeOut','حوّل سكربتك لمشاهد الأول، وبعدين دوس «ارسم منحنى الاحتفاظ».');
+ out.id='mgRetOut145';out.setAttribute('aria-live','polite');
+ card.appendChild(out);
+ var holder=el('div');holder.id='mgRetHolder145';card.appendChild(holder);
+ function draw145(a){
+  var W=720,H=440,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var c=cv.getContext('2d');
+  c.fillStyle='#fff7e6';c.fillRect(0,0,W,H);
+  var L=64,R=24,T=56,B=52,pw=W-L-R,ph=H-T-B;
+  c.direction='rtl';c.textAlign='center';
+  c.fillStyle='#3b2a12';c.font='800 26px Kufi110,sans-serif';
+  c.fillText('منحنى الاحتفاظ المتوقع — متوسط '+a.avg+'٪',W/2,36);
+  c.strokeStyle='#e5d5b8';c.lineWidth=1;c.fillStyle='#8a6d3b';
+  c.font='700 17px Kufi110,sans-serif';
+  [0,25,50,75,100].forEach(function(v){
+   var y=T+ph-(v/100)*ph;
+   c.beginPath();c.moveTo(L,y);c.lineTo(L+pw,y);c.stroke();
+   c.fillText(v+'٪',L-30,y+6)});
+  /* حدود المشاهد */
+  var acc=0;
+  a.perScene.forEach(function(p,i){
+   var x=L+(acc/Math.max(a.total,0.1))*pw;
+   c.strokeStyle=i===a.weakest.i?'#dc2626':'#d8c49a';
+   c.lineWidth=i===a.weakest.i?3:1;
+   c.beginPath();c.moveTo(x,T);c.lineTo(x,T+ph);c.stroke();
+   c.fillStyle=i===a.weakest.i?'#dc2626':'#8a6d3b';
+   c.fillText(String(i+1),x+(p.dur/Math.max(a.total,0.1))*pw/2,H-26);
+   acc+=p.dur});
+  c.fillStyle='#8a6d3b';
+  c.fillText('رقم المشهد تحت كل جزء · المدة '+a.total+'ث',W/2,H-4);
+  /* المنحنى */
+  c.strokeStyle='#0f766e';c.lineWidth=5;c.lineJoin='round';
+  c.beginPath();
+  a.points.forEach(function(p,i){
+   var x=L+(p.t/Math.max(a.total,0.1))*pw,y=T+ph-(p.r/100)*ph;
+   if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});
+  c.stroke();
+  c.lineTo(L+pw,T+ph);c.lineTo(L,T+ph);c.closePath();
+  c.fillStyle='rgba(15,118,110,0.14)';c.fill();
+  /* علامة أضعف مشهد */
+  var wp=a.points.filter(function(p){return p.scene===a.weakest.i});
+  if(wp.length){
+   var last=wp[wp.length-1];
+   var wx=L+(last.t/Math.max(a.total,0.1))*pw,wy=T+ph-(last.r/100)*ph;
+   c.fillStyle='#dc2626';c.beginPath();c.arc(wx,wy,10,0,7);c.fill();
+   c.font='800 19px Kufi110,sans-serif';
+   c.fillText('أضعف مشهد '+(a.weakest.i+1)+' (−'+a.weakest.drop+'٪)',
+    Math.max(120,Math.min(W-120,wx)),Math.max(T+18,wy-20))}
+  cv.style.cssText='width:min(100%,560px);height:auto;border-radius:16px;border:1px solid #2b3263;display:block;margin:8px auto;background:#fff7e6';
+  cv.setAttribute('role','img');
+  cv.setAttribute('aria-label','منحنى احتفاظ متوقع متوسطه '+a.avg+' بالمئة وأضعف مشهد '+(a.weakest.i+1));
+  holder.textContent='';holder.appendChild(cv);
+  lastCv145=cv;return cv}
+ function render145(){
+  var a=analyze145();
+  if(!a){out.textContent='⚠️ لا مشاهد بعد — حوّل السكربت لمشاهد أو اختر قالبًا عموديًا الأول.';return null}
+  last145=a;draw145(a);
+  out.textContent='📉 متوسط الاحتفاظ المتوقع '+a.avg+'٪ · نهاية المنحنى '+a.end+
+   '٪ · المدة '+a.total+'ث · أضعف مشهد '+(a.weakest.i+1)+
+   ' (هبوط '+a.weakest.drop+'٪ في '+a.weakest.dur.toFixed(1)+'ث)'+
+   (a.hookStrong?' · الهوك قوي ✅':' · الهوك ضعيف ⚠️')+
+   (a.issues.length?'\n'+a.issues.map(function(s){return '• '+s}).join('\n'):
+    '\n✅ الإيقاع متوازن: لا مشهد طويل ولا كابشن مزدحم ولا فراغ.');
+  return a}
+ function fix145(){
+  var scenes=U.getScenes()||[];
+  if(!scenes.length){out.textContent='⚠️ لا مشاهد بعد — حوّل السكربت لمشاهد الأول.';return null}
+  var before=analyze145(scenes),changes=[];
+  var keepDir=(U.getDirScene?U.getDirScene():0);
+  scenes.forEach(function(sc,i){
+   var dur=+sc.dur||4,chars=capOf145(sc).length,target=null;
+   if(dur>6.5)target=Math.max(3.5,Math.min(6.5,Math.ceil(chars/13*10)/10));
+   else if(dur<1.8&&chars/dur>17)target=Math.min(6.5,Math.ceil(chars/14*10)/10);
+   if(target&&Math.abs(target-dur)>=0.3){
+    changes.push({i:i,prev:Math.round(dur*10)/10,next:target})}});
+  if(!changes.length){
+   out.textContent='✅ مفيش مشهد محتاج إصلاح إيقاع: لا طويل فوق ٦٫٥ث ولا مزدحم بالكابشن.';
+   return {changed:0,before:before,after:before}}
+  undo145=changes;
+  changes.forEach(function(ch){
+   U.setDirScene(ch.i);U.setSceneDir({dur:ch.next})});
+  U.setDirScene(keepDir);
+  bUndo.disabled=false;
+  var after=render145();
+  out.textContent='⏱️ اتصلح إيقاع '+changes.length+' مشهد ('+
+   changes.map(function(ch){return 'مشهد '+(ch.i+1)+': '+ch.prev+'ث ← '+ch.next+'ث'}).join(' · ')+
+   ')\nالمدة '+before.total+'ث ← '+after.total+'ث · متوسط الاحتفاظ المتوقع '+
+   before.avg+'٪ ← '+after.avg+'٪\n'+out.textContent;
+  return {changed:changes.length,before:before,after:after}}
+ function undoFix145(){
+  if(!undo145||!undo145.length)return {restored:0};
+  var keepDir=(U.getDirScene?U.getDirScene():0),n=undo145.length;
+  undo145.forEach(function(ch){U.setDirScene(ch.i);U.setSceneDir({dur:ch.prev})});
+  U.setDirScene(keepDir);undo145=null;bUndo.disabled=true;
+  var a=render145();
+  out.textContent='↩️ رجعنا مدد '+n+' مشهد زي ما كانت.\n'+out.textContent;
+  return {restored:n,after:a}}
+ bShow.onclick=function(){render145()};
+ bFix.onclick=function(){fix145()};
+ bUndo.onclick=function(){undoFix145()};
+ bDl.onclick=function(){
+  if(!lastCv145)render145();
+  if(!lastCv145||!lastCv145.toBlob)return;
+  lastCv145.toBlob(function(blob){
+   if(!blob)return;var a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='anim-retention-curve.png';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)},'image/png')};
+ U.r145={analyze:analyze145,render:render145,fix:fix145,undo:undoFix145,
+  last:function(){return last145},canUndo:function(){return !!undo145}};
+}catch(e){}})();
+
