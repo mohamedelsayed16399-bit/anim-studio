@@ -167,7 +167,7 @@
  var loaded=false,loading=false;
  function openMerge(){var r=document.getElementById('mergeRoot');if(r)r.classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r158';
+  var s=document.createElement('script');s.src='merge.js?v=r159';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -179,7 +179,7 @@
   document.head.appendChild(l)}catch(e){}}
  function intent114(b,u){['pointerenter','focus','touchstart'].forEach(function(ev){
   b.addEventListener(ev,function(){prefetch114(u)},{once:true,passive:true})})}
- function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج (اختياري)';b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';b.onclick=loadMerge;intent114(b,'merge.js?v=r158');host.appendChild(b)}
+ function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج (اختياري)';b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';b.onclick=loadMerge;intent114(b,'merge.js?v=r159');host.appendChild(b)}
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  var edLoaded=false,edLoading=false;
  function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
@@ -811,7 +811,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
      (conn.type||(mob134?'mobile-unknown':conn.effectiveType||'unknown'));
     window.__warmSkipped114=window.__warmSkipped134;return}
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r158','editor.js?v=r105'].forEach(function(u){
+    ['merge.js?v=r159','editor.js?v=r105'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
