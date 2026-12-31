@@ -53,6 +53,10 @@
  #panel{flex:1 1 0;max-height:none}
  #r40home{transform:scale(.82);transform-origin:top right}
  #apkBtnMerge{padding:7px 12px;font-size:12.5px;bottom:6px}
+ /* r150 محاكاة: أزرار الشريط العلوي لا تنكمش فلا يلتف نص التصدير ويُقص */
+ #topbar>*{flex:none}
+ #topbar button{white-space:nowrap;height:38px;padding-top:4px;padding-bottom:4px}
+ #topbar #exportBtn{height:38px!important;min-height:38px!important}
 }
 </style>
 </head>
