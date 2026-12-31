@@ -167,7 +167,7 @@
  var loaded=false,loading=false;
  function openMerge(){var r=document.getElementById('mergeRoot');if(r)r.classList.add('open')}
  function loadMerge(){if(loaded)return openMerge();if(loading)return;loading=true;
-  var s=document.createElement('script');s.src='merge.js?v=r151';
+  var s=document.createElement('script');s.src='merge.js?v=r152';
   s.onload=function(){loaded=true;loading=false;openMerge()};
   s.onerror=function(){loading=false;var t=document.getElementById('toast');if(t){t.textContent='تعذر تحميل مركز الدمج — حدّث الصفحة';t.style.opacity='1'}};
   document.body.appendChild(s)}
@@ -179,7 +179,7 @@
   document.head.appendChild(l)}catch(e){}}
  function intent114(b,u){['pointerenter','focus','touchstart'].forEach(function(ev){
   b.addEventListener(ev,function(){prefetch114(u)},{once:true,passive:true})})}
- function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج (اختياري)';b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';b.onclick=loadMerge;intent114(b,'merge.js?v=r151');host.appendChild(b)}
+ function addBtn(host){if(!host||host.querySelector('#mergeBtn'))return;var b=document.createElement('button');b.id='mergeBtn';b.type='button';b.textContent='🔀 الدمج (اختياري)';b.style.cssText='background:#2a1450;color:#c4b5e8;border:1px solid #4c2a8a;font-weight:700;border-radius:12px;padding:10px 14px;min-height:44px';b.onclick=loadMerge;intent114(b,'merge.js?v=r152');host.appendChild(b)}
  addBtn(document.getElementById('topbar'));addBtn(document.getElementById('projects'));
  var edLoaded=false,edLoading=false;
  function loadEditor(){if(edLoaded)return window.__proEditor.open();if(edLoading)return;edLoading=true;
@@ -562,20 +562,48 @@ window.__currentCache68=function(){return caches.keys().then(function(ks){
   bar.innerHTML+=' <span style="opacity:.85">(جولة ٤٢ — إصلاح متبقي #2)</span>';
 
  /* ---- مراقبة: إصلاح نص + طي قفل عند كل إعادة رسم ---- */
- var pending=false;
- function refresh(){
+ /* r152: كان كل تغيير DOM (حتى عدّاد وقت التشغيل كل إطار) يمشي
+    على كل نصوص body ويعيد طي القفل والتصدير — جهد كامل عند كل
+    إطار على موبايل ضعيف. الآن الإصلاح محصور في العقد المتغيرة
+    فعلًا، وطي القفل عند تغيّر اللوحة فقط، وطي بدائل التصدير عند
+    تغيّر حوار/زر التصدير فقط. المسح الكامل مرة واحدة عند الإقلاع. */
+ var pending=false,queue152=[],needLocks152=false,needExport152=false;
+ var stats152={full:0,scoped:0,roots:0,locks:0,exports:0};
+ function schedule152(){
   if(pending)return;pending=true;
   requestAnimationFrame(function(){
    pending=false;
-   fixNode(document.body);
-   foldLocks();
-   foldExportAlts();
+   var roots=queue152;queue152=[];
+   roots.forEach(function(r){if(r&&r.isConnected){fixNode(r);stats152.roots++;}});
+   if(roots.length)stats152.scoped++;
+   if(needLocks152){needLocks152=false;stats152.locks++;foldLocks();}
+   if(needExport152){needExport152=false;stats152.exports++;foldExportAlts();}
   });
  }
- new MutationObserver(refresh).observe(document.body,
+ function refresh(){
+  stats152.full++;fixNode(document.body);foldLocks();foldExportAlts();
+ }
+ new MutationObserver(function(muts){
+  var panel=document.getElementById('panel');
+  for(var i=0;i<muts.length;i++){
+   var m=muts[i],t=m.target;
+   var el=t.nodeType===1?t:t.parentElement;
+   if(m.type==='characterData'){if(el)queue152.push(el);}
+   else for(var j=0;j<m.addedNodes.length;j++){
+    var n=m.addedNodes[j];
+    if(n.nodeType===1)queue152.push(n);
+    else if(n.nodeType===3&&n.parentElement)queue152.push(n.parentElement);
+   }
+   if(el&&panel&&(el===panel||panel.contains(el)))needLocks152=true;
+   if(el&&el.closest&&el.closest('.modal,#mergeRoot,#proRoot,#doExport'))needExport152=true;
+  }
+  if(queue152.length>40)queue152=queue152.slice(-40);
+  schedule152();
+ }).observe(document.body,
   {childList:true,subtree:true,characterData:true});
  refresh();
  window.__fix38=true;
+ window.__fix152=stats152;
 }catch(e){}})();
 </script>
 <!-- r40: 3-button start, live preview, Arabic packs/examples, voice guide, export size check (original) -->
@@ -611,7 +639,7 @@ function panel(html){$('r40card').innerHTML=html+'<div><button id="r40close">إ�
 let prev={playing:true,t:0,theme:'مدينة عربية',emoji:'🏙️',caption:'مشهدك يتحرك هنا قبل ما تفتح المحرر'};
 function drawPrev(){
  const cv=$('r40prev');if(!cv)return;
- const ctx=cv.getContext('2d');const cw=cv.clientWidth*2;if(cv.width!==cw){cv.width=cw;cv.height=cw*9/16}const W=cv.width,H=cv.height;
+ const ctx=cv.getContext('2d');const cw=Math.min(cv.clientWidth*2,720);if(cv.width!==cw){cv.width=cw;cv.height=cw*9/16}const W=cv.width,H=cv.height;
  const t=prev.t;
  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#312e81');sky.addColorStop(.65,'#db2777');sky.addColorStop(1,'#f59e0b');
  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -627,8 +655,27 @@ function drawPrev(){
  ctx.fillStyle='#000000aa';ctx.fillRect(W*.08,H-48,W*.84,38);
  ctx.fillStyle='#fff';ctx.font='bold 25px system-ui';ctx.fillText(prev.caption,W/2,H-21);
 }
-let prevVisible=true;try{new IntersectionObserver(es=>{prevVisible=es[0].isIntersecting}).observe(document.getElementById('r40prev')||document.body)}catch(e){}
- setInterval(()=>{if(prev.playing&&prevVisible&&!document.hidden){prev.t+=0.05;drawPrev();}},50);
+/* r152: المراقب كان يراقب body لأن الكانفس لم يُحقن بعد، فالمعاينة
+   تُرسم كل 50ms حتى والمشاريع مخفية والمحرر مفتوح. الآن نراقب
+   الكانفس الحقيقي عند ظهوره، ولا رسم وهو خارج الشاشة أو مخفي،
+   وتقليل الحركة يبدأها واقفة. */
+let prevVisible=false,prevWatched=null,prevDraws152=0;
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)prev.playing=false;}catch(e){}
+const prevIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{prevVisible=es[0].isIntersecting}):null;
+function watchPrev152(){
+ const cv=$('r40prev');if(!cv||cv===prevWatched)return;
+ if(prevIO&&prevWatched)prevIO.unobserve(prevWatched);
+ prevWatched=cv;prevVisible=false;
+ if(prevIO)prevIO.observe(cv);else prevVisible=true;
+ const b=$('r40play');if(b)b.textContent=prev.playing?'⏸️ وقّف المعاينة':'▶️ شغّل المعاينة';
+}
+ setInterval(()=>{watchPrev152();
+  const proj=$('projects');
+  if(prev.playing&&prevVisible&&!document.hidden&&
+     !(proj&&proj.classList.contains('hidden'))){
+   prev.t+=0.05;prevDraws152++;drawPrev();}},50);
+window.__prev152={draws:()=>prevDraws152,visible:()=>prevVisible,
+ playing:()=>prev.playing,canvas:()=>!!prevWatched};
 const EXAMPLES=[
  {n:'📣 إعلان منتج',k:'إعلان',e:'🛍️',c:'منتجك يستاهل يتشاف'},
  {n:'📖 قصة قصيرة',k:'قصة',e:'📚',c:'كان يا ما كان في حارة صغيرة'},
@@ -718,7 +765,21 @@ function homeBtn(){
  b.onclick=()=>{const m=$('myProjectsBtn');if(m)m.click();setTimeout(()=>{const s=$('r40start');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});},600);};
  document.body.appendChild(b);
 }
-inject();homeBtn();setInterval(()=>{inject();homeBtn();},600);
+inject();homeBtn();
+/* r152: بدل فحص كل 600ms للأبد — مراقب على أبناء #projects وbody
+   المباشرين يعيد الحقن فورًا لو أُعيد رسم الشاشة، وفحص احتياطي
+   كل 5 ثوانٍ فقط. */
+let injectRuns152=0;
+const reinject152=()=>{injectRuns152++;inject();homeBtn();watchPrev152();};
+try{
+ const projEl=$('projects');
+ if(projEl)new MutationObserver(()=>{if(!$('r40start'))reinject152();})
+  .observe(projEl,{childList:true});
+ new MutationObserver(()=>{if(!$('r40home'))reinject152();})
+  .observe(document.body,{childList:true});
+}catch(e){}
+setInterval(()=>{if(!$('r40start')||!$('r40home'))reinject152();},5000);
+window.__inject152={runs:()=>injectRuns152};
 window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length};
 })();
 </script>
@@ -750,7 +811,7 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
      (conn.type||(mob134?'mobile-unknown':conn.effectiveType||'unknown'));
     window.__warmSkipped114=window.__warmSkipped134;return}
    window.__currentCache68().then(function(cn){if(!cn)return;caches.open(cn).then(function(c){
-    ['merge.js?v=r151','editor.js?v=r105'].forEach(function(u){
+    ['merge.js?v=r152','editor.js?v=r105'].forEach(function(u){
      c.match(u).then(function(hit){if(!hit)fetch(u,{priority:'low'}).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})});
     });}).catch(function(){});});
   }catch(e){}};
@@ -837,22 +898,30 @@ window.__r40={voiceGuide,exportCheck,examples:EXAMPLES.length,packs:PACKS.length
   var b=document.getElementById('playBtn');
   if(b&&/⏸|إيقاف|pause/i.test(b.textContent+' '+(b.getAttribute('aria-label')||''))){
    b.click();paused150=true}}
+ var guardRuns152=0,guardPending152=false;
  function guard(){
+  guardRuns152++;
   var c=card();if(!c)return;
-  c.style.zIndex='900';c.style.pointerEvents='auto';
+  if(c.style.zIndex!=='900')c.style.zIndex='900';
+  if(c.style.pointerEvents!=='auto')c.style.pointerEvents='auto';
   var spot=document.getElementById('tourSpot');
-  if(spot)spot.style.zIndex='899';
+  if(spot&&spot.style.zIndex!=='899')spot.style.zIndex='899';
   var el=c.parentElement;
   while(el){if(el.inert&&el.id!=='app'&&el.id!=='projects')el.inert=false;el=el.parentElement}
   pausePlay();
  }
- new MutationObserver(guard).observe(document.body,{childList:true,subtree:true});
+ /* r152: تجميع دفعات التغيير في تشغيلة واحدة لكل إطار بدل تشغيلة
+    عند كل تغيير DOM أثناء التشغيل والتصدير. */
+ new MutationObserver(function(){
+  if(guardPending152)return;guardPending152=true;
+  requestAnimationFrame(function(){guardPending152=false;guard();});
+ }).observe(document.body,{childList:true,subtree:true});
  guard();
  document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&card()){
    var sk=document.querySelector('#tourCard #tourSkip');
    if(sk)sk.click()}});
- window.__tourGuard150={card:card,paused:function(){return paused150}};
+ window.__tourGuard150={card:card,paused:function(){return paused150},runs:function(){return guardRuns152}};
 }catch(e){}})();
 </script>
 </body>
