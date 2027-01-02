@@ -2,7 +2,7 @@
    app/merge scripts, font and art library. Scripts carry ?v= so a new
    index.html (network-first) always points at fresh code, while repeat
    visits and offline use the cached copy instantly. */
-const CACHE = "animstudio-unified-v269";
+const CACHE = "animstudio-unified-v270";
 /* r68: merge/editor خارج قشرة التثبيت (386KB) — كانا ينزلان مع أول
    زيارة رغم تحميلهما الكسول؛ تدفئة الخمول بعد الإقلاع تجلبهما
    بأولوية منخفضة (وتحترم توفير البيانات)، وأي فتح لهما يُكاش. */
